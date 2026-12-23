@@ -1,0 +1,20 @@
+/* Vídeos i mapes sota demanda. */
+.tractat-video,.tractat-mapa.es-obert{position:relative;aspect-ratio:16/9;background:var(--wp--preset--color--umber);color:var(--wp--preset--color--paper);overflow:hidden}
+.wp-block-embed .wp-block-embed__wrapper{position:static}
+.wp-embed-responsive .wp-has-aspect-ratio .wp-block-embed__wrapper::before{content:none}
+.tractat-video iframe,.tractat-mapa iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.tractat-video__boto{position:absolute;inset:0;display:grid;place-items:center;color:inherit!important;text-decoration:none}
+.tractat-video__boto img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.tractat-video__boto::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgb(18 15 18/.72),rgb(18 15 18/.05) 55%)}
+.tractat-video__text{position:relative;z-index:1;display:inline-flex;align-items:center;gap:.8rem;background:var(--wp--preset--color--paper);color:var(--wp--preset--color--tinta);font-weight:600;padding:.85rem 1.3rem;border-radius:2px}
+.tractat-video__text::before{content:"";width:.8rem;height:.95rem;background:var(--wp--preset--color--borgonya);clip-path:polygon(0 0,100% 50%,0 100%)}
+.tractat-video__boto:hover .tractat-video__text{background:var(--wp--preset--color--borgonya);color:var(--wp--preset--color--paper)}
+.tractat-video__boto:hover .tractat-video__text::before{background:currentColor}
+.tractat-video__nota{position:absolute;z-index:1;inset:auto 0 0;margin:0;padding:.7rem 1rem;font-size:.875rem;line-height:1.35;pointer-events:none}
+.tractat-mapa{box-sizing:border-box;padding:clamp(1.5rem,4vw,2.5rem);background:var(--wp--preset--color--pergami);border:1px solid var(--filet)}
+.tractat-mapa.es-obert{padding:0;border:0}
+.tractat-mapa p{margin:0}
+.tractat-mapa__adreca{font-family:var(--wp--preset--font-family--titulars);font-size:var(--wp--preset--font-size--titol-3);font-weight:600;line-height:1.25}
+.tractat-mapa__accions{display:flex;flex-wrap:wrap;gap:.75rem 1.5rem;align-items:center;margin-block:1.25rem!important}
+.tractat-mapa__boto{cursor:pointer}
+.tractat-mapa__nota{font-size:var(--wp--preset--font-size--petita);color:var(--wp--preset--color--tinta-suau)}

@@ -1,0 +1,5 @@
+/* Versos del llibret, en Tangerine. El farciment evita que la «f» i la «q» isquen de la caixa. */
+.is-style-llibret{border:0;margin-inline:0;padding:0}
+.is-style-llibret p{font-family:var(--wp--preset--font-family--llibret);font-weight:700;font-size:clamp(2rem,1.45rem + 2.4vw,3rem);line-height:1.05;padding-inline-start:.4em;margin:0}
+.is-style-llibret cite{display:block;font-style:normal;font-size:var(--wp--preset--font-size--petita);margin-top:1rem;padding-inline-start:1.2rem}
+.wp-block-post-content>.is-style-llibret{margin-block:clamp(2rem,5vw,3.5rem)}

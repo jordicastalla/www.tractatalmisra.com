@@ -1,0 +1,36 @@
+/* Notícies: arxiu i entrada. */
+:is(.noticies,.noticies-portada) .wp-block-post-featured-image{margin:0;background:var(--wp--preset--color--pergami-fosc)}
+:is(.noticies,.noticies-portada) .wp-block-post-featured-image img{display:block;width:100%;height:100%;object-fit:cover}
+:is(.noticies,.noticies-portada) .wp-block-post-date{color:var(--wp--preset--color--tinta-suau);margin:.9rem 0 0}
+:is(.noticies,.noticies-portada) .wp-block-post-title{margin:.35rem 0 0;font-size:1.45rem;line-height:1.2}
+:is(.noticies,.noticies-portada) .wp-block-post-title a{color:inherit;text-decoration-color:transparent}
+:is(.noticies,.noticies-portada) .wp-block-post:hover .wp-block-post-title a{text-decoration-color:currentColor}
+:is(.noticies,.noticies-portada) .wp-block-post-excerpt{margin:.6rem 0 0;line-height:1.5}
+.noticies .wp-block-post-excerpt__more-text{display:none}
+.noticies .wp-block-post-template{list-style:none;padding:0;margin:0}
+.noticies .wp-block-post{display:grid;grid-template-columns:minmax(0,20rem) minmax(0,1fr);gap:clamp(1rem,3vw,2.5rem);align-items:start;margin:0;padding-block:clamp(1.5rem,3vw,2.5rem);border-top:1px solid var(--filet)}
+.noticies .wp-block-post:first-child{border:0;padding-top:0}
+.noticies .wp-block-post-date{margin:0}
+.noticies .wp-block-post-title,.noticies .wp-block-post-excerpt{max-width:42rem}
+.noticies .wp-block-post:not(.has-post-thumbnail){grid-template-columns:1fr}
+@media (min-width:60rem){
+	.blog:not(.paged) .noticies .wp-block-post:first-child{grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);align-items:end}
+	.blog:not(.paged) .noticies .wp-block-post:first-child .wp-block-post-title{font-size:clamp(1.8rem,1.2rem + 1.8vw,2.6rem);line-height:1.12}
+}
+@media (max-width:40rem){
+	.noticies .wp-block-post{grid-template-columns:1fr}
+}
+.wp-block-query-pagination{margin-top:2.5rem!important;padding-top:1.5rem;border-top:1px solid var(--filet);gap:.5rem 1.5rem}
+.wp-block-query-pagination .page-numbers{padding:.4rem .65rem}
+.wp-block-query-pagination .current{font-weight:700}
+
+.single-post .cap h1{font-size:clamp(1.9rem,1.35rem + 2.6vw,3.4rem);line-height:1.1}
+.single-post .cap .wp-block-post-date{margin-top:1rem}
+.noticia>.wp-block-post-featured-image{margin-block:0 clamp(2rem,4vw,3rem)}
+.noticia>.wp-block-post-featured-image img{display:block;margin-inline:auto;width:auto;max-width:100%;max-height:min(82vh,46rem)}
+.noticia .wp-block-post-content img{margin-block:.5rem}
+.noticia .wp-block-post-terms{margin-top:2.5rem;font-size:var(--wp--preset--font-size--petita)}
+.noticia blockquote:not([class]){margin-inline:0;padding-inline-start:1.5rem;border-inline-start:3px double var(--wp--preset--color--or)}
+.alignleft{float:left;margin:.4rem 1.5rem 1rem 0}
+.alignright{float:right;margin:.4rem 0 1rem 1.5rem}
+.aligncenter{display:block;margin-inline:auto}

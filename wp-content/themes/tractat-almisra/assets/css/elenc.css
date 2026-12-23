@@ -1,0 +1,36 @@
+/* Elenc: retrats, personatges i fitxa individual. */
+:is(.corona,.elenc) .wp-block-post-template{list-style:none;padding:0;margin:0;display:grid;gap:clamp(1.25rem,2.5vw,2.25rem) clamp(.9rem,1.6vw,1.5rem)}
+:is(.corona,.elenc) .wp-block-post{margin:0;position:relative}
+.corona .wp-block-post-template{grid-template-columns:repeat(3,1fr)}
+.elenc .wp-block-post-template{grid-template-columns:repeat(auto-fill,minmax(min(10rem,44%),1fr))}
+:is(.corona,.elenc,.fitxa-actor) .wp-block-post-featured-image{margin:0;aspect-ratio:4/5;background:var(--wp--preset--color--pergami-fosc)}
+.corona .wp-block-post-featured-image{background:var(--wp--preset--color--nit)}
+:is(.corona,.elenc,.fitxa-actor) .wp-block-post-featured-image img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 20%}
+:is(.corona,.elenc) .wp-block-post-title{font-size:1.15rem;line-height:1.2;margin:.8rem 0 0}
+:is(.corona,.elenc) .wp-block-post-title a{color:inherit;text-decoration-color:transparent}
+:is(.corona,.elenc) .wp-block-post:hover .wp-block-post-title a{text-decoration-color:currentColor}
+.personatge{font-size:1rem;line-height:1.35;margin:.25rem 0 0!important;color:var(--wp--preset--color--or-tinta)}
+.has-umber-background-color .personatge{color:var(--wp--preset--color--pergami-fosc)}
+.elenc__grup{grid-column:1/-1;margin:clamp(1.5rem,4vw,3rem) 0 0!important;padding-top:1.25rem;border-top:1px solid var(--wp--preset--color--or)}
+.elenc__grup:first-child{margin-top:0!important}
+.elenc__grup h2{margin:0;font-size:clamp(1.5rem,1.2rem + 1.2vw,2.1rem)}
+.elenc .estat-historic:not(.es-visible){display:none}
+.elenc{margin-block-end:clamp(3rem,7vw,6rem)!important}
+.foto-grup{margin-block:2rem 2.5rem!important}
+.foto-grup img{width:100%}
+.is-style-persones{list-style:none;padding:0;columns:19rem;column-gap:3rem}
+.is-style-persones li{break-inside:avoid;padding-block:.7rem;margin:0!important;border-top:1px solid var(--filet);line-height:1.4}
+.fulla--elenc .tractat-sincronitzat>:is(.is-style-persones){max-width:var(--wp--style--global--wide-size)}
+
+.fulla--fitxa{padding-top:clamp(3.5rem,2.5rem + 4vw,6rem)}
+.fitxa-actor{display:grid;grid-template-columns:minmax(0,26rem) minmax(0,39rem);gap:clamp(1.75rem,5vw,5rem);align-items:start;margin-top:1.75rem}
+.fitxa-actor>*{margin:0}
+.fitxa-actor h1{margin:0;font-size:clamp(2.2rem,1.6rem + 2.6vw,3.6rem)}
+.fitxa-actor .personatge{font-family:var(--wp--preset--font-family--titulars);font-size:clamp(1.35rem,1.1rem + 1vw,1.8rem);font-weight:500;margin-top:.75rem!important}
+.fitxa-actor .anys{margin:.5rem 0 0;color:var(--wp--preset--color--tinta-suau)}
+.fitxa-actor .wp-block-post-content{margin-top:2rem}
+.fitxa-actor .wp-block-post-content h2{font-size:var(--wp--preset--font-size--titol-3)}
+.fitxa-actor .wp-block-buttons{margin-top:2.5rem}
+@media (min-width:60rem){.fitxa-actor .wp-block-post-featured-image{position:sticky;top:2rem}}
+@media (max-width:60rem){.corona .wp-block-post-template{grid-template-columns:1fr}}
+@media (max-width:48rem){.fitxa-actor{grid-template-columns:1fr}.fitxa-actor .wp-block-post-featured-image{max-width:22rem}}

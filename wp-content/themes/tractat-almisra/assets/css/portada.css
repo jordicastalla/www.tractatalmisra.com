@@ -1,0 +1,78 @@
+/* Portada: imatge principal i franges. */
+.portada.wp-block-cover{align-items:flex-end;justify-content:flex-start;max-height:62rem;padding:9rem var(--marge) clamp(2.5rem,7vh,5rem);color:var(--wp--preset--color--paper)}
+.portada .wp-block-cover__background{background:linear-gradient(to top,rgb(18 15 18/.94) 0,rgb(18 15 18/.62) 32%,rgb(18 15 18/.12) 66%,rgb(18 15 18/.62) 100%)!important;opacity:1!important}
+.portada .wp-block-cover__image-background{object-position:50% 30%}
+.portada.portada .wp-block-cover__inner-container{width:100%!important;max-width:var(--wp--style--global--wide-size);margin-inline:auto!important;color:inherit}
+.portada .wp-block-cover__inner-container>*{margin-inline:0!important}
+.portada h1{font-size:var(--wp--preset--font-size--portada);line-height:.94;letter-spacing:-.025em;max-width:11ch;margin:0;color:inherit}
+.portada__lema{font-size:var(--wp--preset--font-size--entrada);margin-block:1.1rem 1.75rem;max-width:34ch;line-height:1.4}
+
+.franja{padding-block:var(--wp--preset--spacing--60);margin-block:0!important;position:relative}
+.franja h2{margin:0}
+.franja h2+p{margin-top:1rem}
+.franja__cap{margin-bottom:clamp(1.75rem,4vw,3rem)!important}
+.franja__cap>p{max-width:36rem}
+.franja__cap--fila{display:flex;flex-wrap:wrap;gap:.5rem 2rem;align-items:baseline;justify-content:space-between}
+.franja__cap--fila>p{margin:0}
+.franja .wp-block-columns{gap:clamp(2rem,6vw,5.5rem);align-items:center!important;margin:0}
+.franja--arxiu .wp-block-columns{align-items:end!important}
+.franja .wp-block-buttons{margin-top:1.75rem}
+
+/* El Tractat */
+.franja--tractat .emblema{margin:0}
+.franja--tractat .emblema img{width:100%;max-width:26rem;display:block;margin-inline:auto}
+.franja--tractat .wp-block-embed{margin-block:1.75rem 0}
+
+/* Les dues corones, separades per la frontera */
+.corones{display:grid;grid-template-columns:1fr 1fr;gap:clamp(1.5rem,7vw,6.5rem);position:relative}
+.corones>*{margin:0!important}
+.corones::before,.corones::after{content:"";position:absolute;left:50%;top:0;bottom:0}
+.corones::before{width:4px;margin-left:-2px;border-inline:1px solid var(--wp--preset--color--or);-webkit-mask:linear-gradient(#000 calc(50% - 20px),#0000 0 calc(50% + 20px),#000 0);mask:linear-gradient(#000 calc(50% - 20px),#0000 0 calc(50% + 20px),#000 0)}
+.corones::after{width:26px;margin-left:-13px;background:var(--wp--preset--color--or);-webkit-mask:var(--rombe) center/26px no-repeat;mask:var(--rombe) center/26px no-repeat}
+.corona__nom{margin:0}
+.corona>.wp-block-post-template{margin-top:1.25rem!important}
+.corona--corona-darago .corona__nom{text-align:end}
+
+/* Notícies: una de gran i dues al costat */
+.noticies-portada .wp-block-post-template{display:grid;grid-template-columns:1.45fr 1fr;grid-template-rows:auto auto;gap:clamp(1.75rem,3.5vw,3.25rem) clamp(1.75rem,5vw,4.5rem);list-style:none;padding:0;margin:0}
+.noticies-portada .wp-block-post{margin:0}
+.noticies-portada .wp-block-post:first-child{grid-row:1/3}
+.noticies-portada .wp-block-post:first-child .wp-block-post-title{font-size:clamp(1.55rem,1.2rem + 1.5vw,2.3rem);line-height:1.14}
+.noticies-portada .wp-block-post:not(:first-child) .wp-block-post-excerpt{display:none}
+.noticies-portada .wp-block-post:not(:first-child) .wp-block-post-title{font-size:1.25rem}
+
+/* Arxiu: els tres cartells creixen de 1976 a hui */
+.franja--arxiu .is-style-llibret{margin-block:0 2.5rem}
+.trio-cartells{display:grid;grid-template-columns:2.4fr 2.9fr 3.7fr;gap:clamp(.75rem,2vw,1.75rem);align-items:end}
+.trio-cartells>*{margin:0!important}
+
+/* Museu */
+.franja--museu{padding-block:var(--wp--preset--spacing--50)}
+.franja--museu .wp-block-image{margin:0}
+.franja--museu .wp-block-image img{width:100%}
+
+/* Imatges, amb el gravat del Tractat de fons */
+.franja--imatges{overflow:clip;isolation:isolate}
+.franja--imatges .marca-aigua{position:absolute;inset:auto 0 0;margin:0!important;max-width:none!important;z-index:-1;opacity:.13;mix-blend-mode:luminosity;-webkit-mask:linear-gradient(#0000,#000 55%);mask:linear-gradient(#0000,#000 55%)}
+.franja--imatges .marca-aigua img{width:100%;height:22rem;object-fit:cover;object-position:50% 35%;display:block}
+.franja--imatges .wp-block-gallery{margin-block:0!important}
+
+@media (max-width:781px){
+	.franja--tractat .emblema img{max-width:15rem}
+	.franja--museu .wp-block-column:first-child{order:2}
+}
+@media (max-width:60rem){
+	.noticies-portada .wp-block-post-template{grid-template-columns:1fr 1fr}
+	.noticies-portada .wp-block-post:first-child{grid-row:auto;grid-column:1/-1}
+}
+@media (min-width:40.01rem) and (max-width:60rem){
+	.corona .wp-block-post{display:grid;grid-template-columns:7.5rem 1fr;gap:0 1rem;grid-template-rows:auto auto 1fr}
+	.corona .wp-block-post-featured-image{grid-row:1/4}
+	.corona .wp-block-post-title{margin-top:.25rem}
+}
+@media (max-width:40rem){
+	.corona__nom.corona__nom{font-size:1.2rem;min-height:2lh;display:flex;align-items:flex-end}
+	.corona--corona-darago .corona__nom{justify-content:flex-end}
+	.noticies-portada .wp-block-post-template{grid-template-columns:1fr}
+	.portada .wp-block-button,.portada .wp-block-button__link{width:100%}
+}

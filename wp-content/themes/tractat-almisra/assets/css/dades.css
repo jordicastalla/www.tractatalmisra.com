@@ -1,0 +1,7 @@
+/* Dades pràctiques: adreça, horari, telèfon. */
+.dades{display:grid;grid-template-columns:repeat(auto-fit,minmax(12rem,1fr));gap:1.25rem 2.25rem;margin-block:1.75rem!important}
+.dades>*,.dada>*{margin:0!important}
+.dades--columna{grid-template-columns:1fr}
+.dades--marc{padding-block:1.5rem;border-block:4px double var(--wp--preset--color--or)}
+.dada .dada__nom{font:400 var(--wp--preset--font-size--petita)/1.4 var(--wp--preset--font-family--cos);color:var(--wp--preset--color--tinta-suau);letter-spacing:0}
+.dada p{font-weight:600;line-height:1.4;overflow-wrap:anywhere}

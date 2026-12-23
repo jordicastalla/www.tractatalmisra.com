@@ -1,0 +1,32 @@
+<!-- wp:template-part {"slug":"header","tagName":"header","className":"lloc-capcalera"} /-->
+<!-- wp:group {"tagName":"main","className":"contingut","layout":{"type":"constrained"}} -->
+<main class="wp-block-group contingut"><!-- wp:group {"align":"full","className":"cap","layout":{"type":"constrained"}} -->
+<div class="wp-block-group alignfull cap"><!-- wp:group {"align":"wide","className":"cap__dins","layout":{"type":"default"}} -->
+<div class="wp-block-group alignwide cap__dins"><!-- wp:tractat/molles /-->
+<!-- wp:query-title {"type":"archive","showPrefix":false} /--></div>
+<!-- /wp:group --></div>
+<!-- /wp:group -->
+<!-- wp:group {"align":"full","className":"fulla fulla\u002d\u002dampla","layout":{"type":"constrained"}} -->
+<div class="wp-block-group alignfull fulla fulla--ampla"><!-- wp:query {"queryId":1,"query":{"perPage":10,"pages":0,"offset":0,"postType":"post","order":"desc","orderBy":"date","author":"","search":"","exclude":[],"sticky":"","inherit":true},"align":"wide","className":"noticies"} -->
+<div class="wp-block-query alignwide noticies"><!-- wp:post-template -->
+<!-- wp:post-featured-image {"isLink":true,"aspectRatio":"16/10","sizeSlug":"large"} /-->
+<!-- wp:group {"className":"noticia__text","layout":{"type":"default"}} -->
+<div class="wp-block-group noticia__text"><!-- wp:post-date {"format":"j \\d\\e F \\d\\e Y"} /-->
+<!-- wp:post-title {"isLink":true} /-->
+<!-- wp:post-excerpt {"excerptLength":32} /--></div>
+<!-- /wp:group -->
+<!-- /wp:post-template -->
+<!-- wp:query-pagination {"layout":{"type":"flex","justifyContent":"space-between"}} -->
+<!-- wp:query-pagination-previous {"label":"Més recents"} /-->
+<!-- wp:query-pagination-numbers /-->
+<!-- wp:query-pagination-next {"label":"Més antigues"} /-->
+<!-- /wp:query-pagination -->
+<!-- wp:query-no-results -->
+<!-- wp:paragraph -->
+<p>No hi ha res publicat ací.</p>
+<!-- /wp:paragraph -->
+<!-- /wp:query-no-results --></div>
+<!-- /wp:query --></div>
+<!-- /wp:group --></main>
+<!-- /wp:group -->
+<!-- wp:template-part {"slug":"footer","tagName":"footer","className":"lloc-peu"} /-->

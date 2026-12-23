@@ -1,0 +1,6 @@
+/* Mapa web. */
+.tractat-mapa-web{max-width:var(--wp--style--global--wide-size)!important;display:grid;grid-template-columns:repeat(auto-fit,minmax(17rem,1fr));gap:2.5rem 3.5rem}
+.tractat-mapa-web h2{font-size:var(--wp--preset--font-size--titol-3);margin:0 0 .9rem;padding-top:1rem;border-top:4px double var(--wp--preset--color--or)}
+.tractat-mapa-web ul{list-style:none;padding:0;margin:0}
+.tractat-mapa-web ul ul{padding-inline-start:1.1rem;margin-top:.5rem}
+.tractat-mapa-web a{color:inherit;text-decoration-color:var(--filet)}

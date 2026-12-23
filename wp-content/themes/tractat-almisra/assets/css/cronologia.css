@@ -1,0 +1,10 @@
+/* Cronologia: l'any al costat del text, amb la línia de frontera entre els dos. */
+.cronologia{position:relative;--col:clamp(4.6rem,14vw,7.5rem)}
+.cronologia::before{content:"";position:absolute;inset-block:.9rem 0;left:calc(var(--col) + .6rem);width:4px;border-inline:1px solid var(--wp--preset--color--or)}
+.cronologia__fita{display:grid;grid-template-columns:var(--col) 1fr;gap:0 clamp(2rem,5vw,3rem);align-items:baseline;position:relative;margin:0!important;padding-block:.85rem}
+.cronologia__fita::before{content:"";position:absolute;left:calc(var(--col) + .6rem + 2px - 8px);top:1.45rem;width:16px;height:16px;background:var(--wp--preset--color--borgonya);-webkit-mask:var(--rombe) center/contain no-repeat;mask:var(--rombe) center/contain no-repeat}
+.cronologia__fita::after{content:"";position:absolute;left:calc(var(--col) + .6rem - 1px);top:1.2rem;width:6px;height:1.7rem;background:var(--wp--preset--color--paper);z-index:0}
+.cronologia__fita::before{z-index:1}
+.cronologia__fita>*{margin:0!important}
+.cronologia__fita :is(h2,h3,h4){font-size:clamp(1.45rem,1.1rem + 1.4vw,2.1rem);line-height:1.1;font-variant-numeric:lining-nums;text-align:end}
+.cronologia__fita p{grid-column:2}

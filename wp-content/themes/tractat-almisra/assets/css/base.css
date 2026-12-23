@@ -1,0 +1,149 @@
+/* Base: fonts de reserva, ritme general, línia de frontera, capçalera i peu. */
+@font-face{font-family:"Texturina reserva";src:local("Times New Roman"),local("Liberation Serif");size-adjust:112.4%;ascent-override:112.1%;descent-override:26.7%;line-gap-override:0%}
+@font-face{font-family:"Source Sans reserva";src:local("Arial"),local("Liberation Sans");size-adjust:93.9%;ascent-override:109%;descent-override:42.6%;line-gap-override:0%}
+
+:root{
+	--filet:var(--wp--custom--filet);
+	--rombe:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M10 0 20 10 10 20 0 10Z M10 4.5 4.5 10 10 15.5 15.5 10Z' fill-rule='evenodd'/%3E%3C/svg%3E");
+	--marge:clamp(1.25rem,4vw,3rem);
+	accent-color:var(--wp--preset--color--borgonya);
+	scroll-padding-top:1.5rem;
+}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{overflow-wrap:break-word;-webkit-font-smoothing:antialiased}
+.wp-site-blocks>*+*,.contingut>*+*{margin-block-start:0!important}
+:is(h1,h2,h3,h4){text-wrap:balance}
+:where(figure){margin:0}
+:where(.wp-block-image,.wp-block-embed){margin-inline:0}
+p,li,figcaption{text-wrap:pretty}
+img{max-width:100%;height:auto}
+a{text-decoration-thickness:1px;text-underline-offset:.18em}
+a:hover{text-decoration-thickness:2px}
+:focus-visible{outline:3px solid var(--wp--preset--color--borgonya);outline-offset:3px}
+:is(.has-nit-background-color,.has-umber-background-color,.portada) :focus-visible{outline-color:var(--wp--preset--color--or)}
+::selection{background:var(--wp--preset--color--borgonya);color:var(--wp--preset--color--paper)}
+.screen-reader-text{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.skip-link.screen-reader-text:focus{clip-path:none;width:auto;height:auto;padding:.75rem 1.25rem;background:var(--wp--preset--color--paper);color:var(--wp--preset--color--tinta);z-index:100;top:.5rem;left:.5rem}
+:is(.has-umber-background-color,.has-nit-background-color) a:where(:not(.wp-element-button)){color:var(--wp--preset--color--pergami)}
+
+/* Text */
+.is-style-entrada{font-size:var(--wp--preset--font-size--entrada);line-height:1.45}
+.is-style-nota{font-size:var(--wp--preset--font-size--petita);padding-block:.9rem;border-block:1px solid var(--filet);color:var(--wp--preset--color--tinta-suau)}
+.contingut :where(ul:not([class]),.wp-block-list:not(.is-style-persones)){padding-inline-start:1.3em}
+.contingut :where(.wp-block-list:not(.is-style-persones)) li::marker{content:"◆  ";font-size:.55em;color:var(--wp--preset--color--or-tinta)}
+.contingut li+li{margin-top:.5rem}
+.wp-block-post-content>h2{margin-block-start:clamp(2.5rem,5vw,4rem)}
+.wp-block-post-content>h2:first-child{margin-block-start:0}
+.wp-block-post-content>h3{margin-block-start:2rem}
+.wp-block-image figcaption,.wp-block-embed figcaption{margin-top:.6rem;text-align:start}
+.signatura{margin-top:2rem}
+.fulla .wp-block-columns{gap:clamp(2rem,6vw,5.5rem);margin-bottom:clamp(2.5rem,5vw,4rem)}
+
+/* Botons amb contorn */
+.wp-block-button.is-style-outline>.wp-block-button__link{background:transparent;color:inherit;border:1px solid currentColor}
+.wp-block-button.is-style-outline>.wp-block-button__link:hover{background:var(--wp--preset--color--tinta);color:var(--wp--preset--color--paper);border-color:var(--wp--preset--color--tinta)}
+:is(.has-umber-background-color,.has-nit-background-color,.portada) .wp-block-button.is-style-outline>.wp-block-button__link:hover{background:var(--wp--preset--color--paper);color:var(--wp--preset--color--tinta);border-color:var(--wp--preset--color--paper)}
+.wp-block-buttons{gap:.75rem}
+
+/* La línia de frontera: doble filet i el rombe de l'emblema al mig. */
+.wp-block-separator.is-style-frontera,.lloc-peu .peu::before{border:0;height:18px;width:100%;max-width:none;opacity:1;background:
+	linear-gradient(var(--wp--preset--color--or) 0 0) 0 7px/calc(50% - 20px) 1px,
+	linear-gradient(var(--wp--preset--color--or) 0 0) 0 10px/calc(50% - 20px) 1px,
+	linear-gradient(var(--wp--preset--color--or) 0 0) 100% 7px/calc(50% - 20px) 1px,
+	linear-gradient(var(--wp--preset--color--or) 0 0) 100% 10px/calc(50% - 20px) 1px;
+	background-repeat:no-repeat;position:relative}
+.wp-block-separator.is-style-frontera::before,.lloc-peu .peu::after{content:"";position:absolute;inset:0;margin:auto;width:18px;height:18px;background:var(--wp--preset--color--or);-webkit-mask:var(--rombe) center/contain no-repeat;mask:var(--rombe) center/contain no-repeat}
+.wp-block-separator.is-style-frontera{margin-block:clamp(2.5rem,6vw,4.5rem)}
+
+/* Capçalera */
+.capcalera{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:clamp(1rem,2.5vw,2.5rem);max-width:90rem;margin-inline:auto;padding:.75rem var(--marge) 0;position:relative;z-index:10}
+.capcalera>*{margin-block:0!important}
+.capcalera .wp-block-site-logo{grid-column:2;margin-bottom:-1.9rem!important;line-height:0}
+.capcalera .wp-block-site-logo img{width:clamp(4.75rem,8vw,6.5rem);height:auto;aspect-ratio:1;object-fit:contain}
+.lloc-capcalera{position:relative}
+.lloc-capcalera::after{content:"";position:absolute;inset:auto 0 0;height:4px;border-block:1px solid var(--wp--preset--color--or);
+	-webkit-mask:linear-gradient(90deg,#000 calc(50% - 4.6rem),#0000 0 calc(50% + 4.6rem),#000 0);mask:linear-gradient(90deg,#000 calc(50% - 4.6rem),#0000 0 calc(50% + 4.6rem),#000 0)}
+.menu ul,.menu-mobil ul,.menu-llista{list-style:none;margin:0;padding:0}
+.menu>ul{display:flex;flex-wrap:wrap;gap:.25rem clamp(1rem,2vw,2rem)}
+.menu--esquerra>ul{justify-content:flex-end}
+.menu a{color:inherit;text-decoration:none;font-weight:600;font-size:1.0625rem;padding-block:.65rem;display:inline-block}
+.menu a:hover,.menu a[aria-current]{text-decoration:underline;text-decoration-color:var(--wp--preset--color--or);text-decoration-thickness:2px;text-underline-offset:.4em}
+.menu .te-fills{position:relative;display:flex;align-items:center}
+.menu .te-fills>button{appearance:none;background:none;border:0;padding:0;width:1.75rem;height:2.75rem;color:inherit;cursor:pointer;display:grid;place-items:center}
+.menu .te-fills>button::after{content:"";width:.45rem;height:.45rem;border:solid currentColor;border-width:0 1.5px 1.5px 0;transform:translateY(-2px) rotate(45deg)}
+.menu .te-fills>ul{position:absolute;top:100%;left:-1.1rem;min-width:13.5rem;padding:.6rem 0;background:var(--wp--preset--color--paper);color:var(--wp--preset--color--tinta);border-top:2px solid var(--wp--preset--color--or);box-shadow:0 14px 30px rgb(18 15 18/.22);visibility:hidden;opacity:0;transition:opacity .15s,visibility .15s;z-index:5}
+.menu .te-fills>ul a{display:block;padding:.55rem 1.1rem;font-weight:400}
+.menu .te-fills:is(:hover,.es-obert)>ul{visibility:visible;opacity:1}
+.menu-obri,.menu-tanca{appearance:none;background:none;border:1px solid currentColor;border-radius:2px;color:inherit;font:600 1.0625rem/1 var(--wp--preset--font-family--cos);padding:.8rem 1.1rem;cursor:pointer}
+.menu-obri{display:none;grid-column:3;justify-self:end}
+.menu-mobil{box-sizing:border-box;border:0;margin:0 0 0 auto;width:min(26rem,100vw);max-width:none;height:100dvh;max-height:none;padding:1rem var(--marge) 3rem;background:var(--wp--preset--color--nit);color:var(--wp--preset--color--paper);overflow-y:auto;overscroll-behavior:contain}
+.menu-mobil::backdrop{background:rgb(18 15 18/.6)}
+.menu-mobil .menu-tanca{display:block;margin-inline-start:auto}
+.menu-mobil a{color:inherit;text-decoration:none;display:block;padding-block:.7rem}
+.menu-mobil nav>ul>li{border-bottom:1px solid var(--wp--custom--filet-clar);padding-block:.35rem}
+.menu-mobil nav>ul>li>a{font-family:var(--wp--preset--font-family--titulars);font-size:1.6rem;font-weight:600;line-height:1.2}
+.menu-mobil nav ul ul{padding:0 0 .6rem 1rem}
+.menu-mobil a[aria-current=page]{text-decoration:underline;text-decoration-color:var(--wp--preset--color--or);text-decoration-thickness:2px;text-underline-offset:.35em}
+.menu-mobil :focus-visible{outline-color:var(--wp--preset--color--or)}
+@media (max-width:67.99rem){
+	.capcalera{grid-template-columns:auto 1fr auto;padding-block-start:.6rem}
+	.capcalera .wp-block-site-logo{grid-column:1;margin-bottom:-1.4rem!important}
+	.capcalera .menu{display:none}
+	.menu-obri{display:block}
+	.lloc-capcalera::after{-webkit-mask:linear-gradient(90deg,#0000 calc(var(--marge) + 5.4rem),#000 0);mask:linear-gradient(90deg,#0000 calc(var(--marge) + 5.4rem),#000 0)}
+	.capcalera .menu-obri{margin-bottom:.8rem!important}
+}
+/* En la portada la capçalera va damunt de la foto. */
+.home .lloc-capcalera{position:absolute;inset:0 0 auto;color:var(--wp--preset--color--paper);z-index:10}
+.admin-bar.home .lloc-capcalera{top:var(--wp-admin--admin-bar--height,0)}
+.home .lloc-capcalera::after{opacity:.75}
+
+/* Banda del títol i full de lectura */
+.cap{padding-block:clamp(3.25rem,2.4rem + 4vw,6rem) clamp(2rem,1.4rem + 2.6vw,3.5rem)}
+.cap__dins>*{max-width:56rem}
+.cap__dins>.is-style-entrada{max-width:40rem}
+/* El títol comença on comença el text: centrat en les pàgines de lectura, a l'esquerra en els arxius. */
+.cap--text .cap__dins{box-sizing:border-box;padding-inline-start:max(0px,(min(100%,var(--wp--style--global--wide-size)) - var(--wp--style--global--content-size))/2)}
+.fulla:is(.fulla--ampla,.fulla--elenc)>.tractat-sincronitzat,.fulla--ampla .wp-block-post-content>:not(.alignwide,.alignfull){max-width:var(--wp--style--global--wide-size)!important}
+.fulla:is(.fulla--ampla,.fulla--elenc)>.tractat-sincronitzat>:is(p,h2,h3,ul,details),.fulla--ampla .wp-block-post-content>:is(p,h2,h3,ul,blockquote){box-sizing:border-box;padding-inline-end:max(0px,100% - 44rem)}
+.cap h1{margin-block:.6rem 0}
+.molles ol{list-style:none;display:flex;flex-wrap:wrap;margin:0;padding:0;font-size:var(--wp--preset--font-size--petita)}
+.molles li+li{margin:0}
+.molles li+li::before{content:"◆";font-size:.5em;margin-inline:.9em;color:var(--wp--preset--color--or-tinta);vertical-align:.25em}
+.molles li[aria-current]{overflow:hidden;text-overflow:ellipsis;max-width:min(100%,34ch);white-space:nowrap}
+.fulla{background:var(--wp--preset--color--paper);padding-block:clamp(2.5rem,1.8rem + 3.6vw,5rem) clamp(3.5rem,2rem + 6.2vw,7rem)}
+.contingut--curt .cap{min-height:52vh}
+.veines{display:grid;grid-template-columns:1fr 1fr;gap:1rem 2rem;margin-top:3.5rem;padding-top:1.5rem;border-top:1px solid var(--filet)}
+.veines>*{margin:0!important}
+.veines>.post-navigation-link-next{text-align:end;grid-column:2}
+.veines .post-navigation-link__label{display:block;font-size:var(--wp--preset--font-size--petita);color:var(--wp--preset--color--tinta-suau)}
+.veines a{color:inherit}
+.veines .post-navigation-link__title a{font-family:var(--wp--preset--font-family--titulars);font-weight:600;line-height:1.25}
+
+/* Peu */
+.peu{padding-block:1.75rem 2rem;position:relative;overflow:clip}
+.lloc-peu .peu::before{content:"";display:block;position:absolute;inset:1.75rem 0 auto;width:auto;margin:0!important;max-width:none!important}
+.lloc-peu .peu::after{inset:1.75rem 0 auto}
+.peu__graella{margin-top:18px!important;display:grid;grid-template-columns:1.5fr .8fr .6fr 1.3fr;gap:2.5rem clamp(1.5rem,4vw,4rem);padding-block:clamp(2.5rem,5vw,4rem)}
+.peu__graella>*,.peu__legal>*,.peu__col>*{margin:0!important}
+.peu .tractat-sincronitzat>*{margin-block:0 .5rem}
+.peu__emblema img{width:6rem;height:6rem;object-fit:contain}
+.peu__nom{font-family:var(--wp--preset--font-family--titulars);font-size:1.4rem;line-height:1.2;color:var(--wp--preset--color--paper);max-width:20ch}
+.peu .retol{font:600 var(--wp--preset--font-size--petita)/1.3 var(--wp--preset--font-family--cos)!important;letter-spacing:.1em;text-transform:uppercase;margin-block:0 .9rem!important}
+.peu__marca p{margin:0!important;padding-block:.25rem}
+.peu__marca p a{padding-block:0!important}
+.peu__marca .peu__nom{margin-block:.75rem .9rem!important;padding:0}
+.peu a{text-decoration-color:transparent;padding-block:.25rem;display:inline-block}
+.peu a:hover{text-decoration-color:currentColor}
+.peu__logos{display:flex;flex-wrap:wrap;gap:1.25rem;align-items:center}
+.peu__logos>*{margin:0!important}
+.peu__logos img{max-height:4.5rem;width:auto}
+.peu__legal{display:flex;align-items:center;flex-wrap:wrap;gap:.5rem 2rem;justify-content:space-between;padding-top:1.5rem;border-top:1px solid var(--wp--custom--filet-clar);font-size:var(--wp--preset--font-size--petita)}
+.peu__legal .menu-llista{display:flex;flex-wrap:wrap;gap:.25rem 1.5rem}
+.peu__legal li+li{margin:0}
+@media (max-width:60rem){.peu__graella{grid-template-columns:1fr 1fr}}
+@media (max-width:34rem){.peu__graella{grid-template-columns:1fr 1fr;gap:2.25rem 1.5rem}.peu__marca,.peu__entitats{grid-column:1/-1}}
+
+@media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+@media (prefers-reduced-motion:reduce){*,::before,::after{transition-duration:.01ms!important;animation-duration:.01ms!important}}
+@media print{.lloc-capcalera,.lloc-peu,.filtres,.veines{display:none}body{background:#fff}}
