@@ -23,11 +23,13 @@ add_filter( 'emoji_svg_url', '__return_false' );
 // Sense comentaris no fan falta els feeds de comentaris.
 add_filter( 'feed_links_show_comments_feed', '__return_false' );
 
-/** Les dos fonts de base es precarreguen. Tangerine només es demana on hi ha una cita. */
+/** Les fonts de base es precarreguen. Tangerine només es demana on hi ha una cita. */
 add_action(
 	'wp_head',
 	static function () {
-		foreach ( array( 'texturina-latin-wght-normal', 'source-sans-3-latin-wght-normal' ) as $f ) {
+		// En la portada, la font del text s'espera un instant perquè la foto gran arribe abans.
+		$fonts = is_front_page() ? array( 'texturina-titols-wght-normal' ) : array( 'texturina-titols-wght-normal', 'source-sans-3-latin-wght-normal' );
+		foreach ( $fonts as $f ) {
 			printf( '<link rel="preload" href="%s" as="font" type="font/woff2" crossorigin>' . "\n", esc_url( get_theme_file_uri( "assets/fonts/$f.woff2" ) ) );
 		}
 		echo '<meta name="theme-color" content="' . ( is_front_page() ? '#120f12' : '#f2e0c8' ) . '">' . "\n";
@@ -50,7 +52,8 @@ add_action(
 
 /**
  * La imatge de la portada és la més gran de la pantalla: es demana la primera i amb la mida justa.
- * L'altura és de 88svh: en vertical, l'amplària que cal depén de l'alçària i no de l'ample de la pantalla.
+ * En vertical, l'amplària que cal depén de l'alçària (88svh) i no de l'ample de la pantalla. Es declara un poc
+ * menys (52): la foto va davall d'un degradat fosc i en mòbils mitjans n'hi ha prou amb la còpia de 1024 px.
  */
 add_filter(
 	'render_block_core/cover',
@@ -70,7 +73,7 @@ add_filter(
 			$p->remove_attribute( 'loading' );
 			if ( $srcset ) {
 				$p->set_attribute( 'srcset', $srcset );
-				$p->set_attribute( 'sizes', '(orientation: portrait) ' . (int) round( 88 * $dim[0] / max( 1, $dim[1] ) ) . 'svh, 100vw' );
+				$p->set_attribute( 'sizes', '(orientation: portrait) ' . (int) round( 52 * $dim[0] / max( 1, $dim[1] ) ) . 'svh, 100vw' );
 			}
 			$html = $p->get_updated_html();
 		}
@@ -79,6 +82,9 @@ add_filter(
 	20,
 	2
 );
+
+// En la portada, la foto gran ompli la primera pantalla: la resta d'imatges esperen a fer falta i no li lleven velocitat.
+add_filter( 'wp_omit_loading_attr_threshold', static fn( $n ) => is_front_page() ? 0 : $n );
 
 /** En català, «de abril» s'escriu «d'abril» també amb el paquet «Català (Valencià)». */
 add_filter( 'wp_date', static fn( string $d ) => str_starts_with( get_locale(), 'ca' ) ? preg_replace( '/\bde ([ao])/iu', "d'$1", $d ) : $d );

@@ -41,6 +41,8 @@ Amb WP-CLI: `wp tractat prepara`, `wp tractat imatges`, `wp tractat publica`, `w
 
 - Sense compilació, jQuery ni dependències. CSS i JS són els fitxers que hi ha.
 - `assets/css/base.css` va en totes les pàgines. Cada component té el seu fitxer i només es carrega si apareix (`inc/recursos.php`).
+- Els estils van dins de la pàgina (`styles_inline_size_limit` en `inc/recursos.php`): cap fitxer CSS bloqueja la vista.
+- Els títols usen un retall de Texturina amb els pesos del 500 al 700. Un pes fora d'eixe interval no es veurà bé.
 - L'or `#bd8d51` és per a filets i fons foscos. Com a text sobre pergamí no arriba al contrast AA; useu `or-tinta`.
 - L'ornament és un i prou: la línia de frontera, doble filet amb el rombe de l'emblema.
 - Les funcions porten el prefix `tractat_`. El text va escapat i és traduïble.

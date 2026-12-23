@@ -60,6 +60,16 @@ function tractat_titol_seo(): string {
 	return '';
 }
 
+/** Posa punt als subtítols i paràgrafs que no en porten, perquè en els resums no s'enganxen amb la frase següent. */
+function tractat_tanca_paragrafs( string $html ): string {
+	return (string) preg_replace( '#([\p{L}\p{N}»")\]])((?:\s|&nbsp;|</(?:strong|b|em|i|span)>)*</(?:p|h[1-6])>)#u', '$1.$2', $html );
+}
+
+// Resums automàtics de les notícies (la portada, l'arxiu i la cerca).
+add_filter( 'the_content', static fn( $html ) => doing_filter( 'get_the_excerpt' ) ? tractat_tanca_paragrafs( (string) $html ) : $html, 30 );
+// «25 d'agost.…» o «Almisrà,…» queden malament: el signe d'abans dels punts suspensius se'n va.
+add_filter( 'wp_trim_words', static fn( $text ) => preg_replace( '/[\s.,;:]+(…|&hellip;|\[…\]|\[&hellip;\])\s*$/u', '$1', (string) $text ) );
+
 /** Descripció de la vista actual a partir de contingut real. */
 function tractat_descripcio_seo(): string {
 	if ( is_post_type_archive( 'actor' ) ) {
@@ -95,6 +105,7 @@ function tractat_descripcio_seo(): string {
 		return sprintf( "Cartell de la representació del Tractat d'Almisrà de l'any %s%s. Col·lecció de l'Associació Cultural, al Camp de Mirra.", get_post_meta( $post->ID, 'any_edicio', true ), $a ? ' (' . $a . ')' : '' );
 	}
 	$text = $post->post_excerpt ?: $post->post_content;
+	$text = tractat_tanca_paragrafs( $post->post_excerpt ? $text : wpautop( $text ) );
 	$text = preg_replace( '#\[embed\].*?\[/embed\]#s', ' ', $text );
 	$text = html_entity_decode( wp_strip_all_tags( strip_shortcodes( excerpt_remove_blocks( $text ) ) ), ENT_QUOTES, 'UTF-8' );
 	$text = trim( preg_replace( '/\s+/u', ' ', $text ) );

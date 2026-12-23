@@ -44,8 +44,7 @@ add_filter(
 
 /** Imatge gran per al visor: la còpia més gran que hi haja, no l'original. */
 function tractat_imatge_gran( int $id ): array {
-	$meta = wp_get_attachment_metadata( $id );
-	$i    = wp_get_attachment_image_src( $id, ( $meta['width'] ?? 0 ) > 2048 || ( $meta['height'] ?? 0 ) > 2048 ? '2048x2048' : 'full' );
+	$i = function_exists( 'tractat_imatge_ple' ) ? tractat_imatge_ple( $id ) : wp_get_attachment_image_src( $id, 'full' );
 	return $i ?: array( '', 0, 0 );
 }
 

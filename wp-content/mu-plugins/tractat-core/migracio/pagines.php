@@ -387,6 +387,7 @@ function tractat_pagina_camp(): string {
 /** Centre d'Interpretació. */
 function tractat_pagina_museu(): string {
 	return tb_p( "Un museu històric i etnogràfic on pots documentar-te sobre la signatura del Tractat d'Almisrà i veure col·leccions de materials de treballs i costums tradicionals.", array( 'className' => 'is-style-entrada' ) )
+	. tb_h( 'Prepara la visita' )
 	. tb_grup( tb_dada_pratica( 'Adreça', 'museu_adreca' ) . tb_dada_pratica( 'Horari', 'museu_horari' ) . tb_dada_pratica( 'Telèfon', 'telefon' ) . tb_dada_pratica( 'Correu', 'correu' ), array( 'className' => 'dades dades--marc' ) )
 	. tb_img( 'CentreIterpretacio.jpg', array( 'mida' => 'full' ) )
 	. tb_h( 'Obert un 26 de març' )
@@ -480,7 +481,19 @@ function tractat_pagina_altres(): string {
 		4
 	)
 	. tb_h( 'Gravats i motius' )
-	. tb_galeria( array( 'Gravat01.jpg', 'Gravat02.jpg', 'Motius01.jpg', 'Motius02.jpg', 'Motius03.jpg', 'Motius04.jpg', 'Motius05.jpg' ), $g, 4 )
+	. tb_galeria(
+		array(
+			'Gravat01.jpg' => 'Dibuix del castell i la vall d\'Almiçra.',
+			'Gravat02.jpg' => 'Jaume I, el Conqueridor. Riera, editor, Barcelona.',
+			'Motius01.jpg' => 'Panell ceràmic de la partida del Real.',
+			'Motius02.jpg' => 'Panell ceràmic del Tractat, 1244-1984.',
+			'Motius03.jpg' => 'Monument al Tractat.',
+			'Motius04.jpg' => 'Monòlit amb placa commemorativa.',
+			'Motius05.jpg' => 'Retaule del Tractat.',
+		),
+		$g,
+		4
+	)
 	. tb_h( "L'edifici i els reconeixements" )
 	. tb_galeria(
 		array(
@@ -631,7 +644,7 @@ function tractat_pagina_cookies(): string {
 
 /** Fotos que ixen en la portada. */
 function tractat_fotos_portada(): array {
-	return array( '2019/01/12.jpg', '2019/01/20.jpg', '2019/01/28.jpg', '2019/01/33.jpg' );
+	return array( '2019/01/03.jpg', '2019/01/29.jpg', '2019/01/17.jpg', '2019/01/06.jpg' );
 }
 
 /** Text de presentació de «Qui ho fem», compartit com a patró. */

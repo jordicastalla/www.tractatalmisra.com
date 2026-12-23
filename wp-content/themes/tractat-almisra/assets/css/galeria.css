@@ -8,8 +8,8 @@
 .wp-block-gallery.galeria-gran{gap:clamp(1.25rem,3vw,2.5rem);--alt:22rem}
 .wp-block-gallery.galeria-gran img{box-shadow:0 0 0 1px var(--filet)}
 .wp-block-gallery.galeria-portada{--alt:15rem}
+@media (min-width:60rem){.wp-block-gallery.galeria-portada{flex-wrap:nowrap}.wp-block-gallery.has-nested-images.galeria-portada figure.wp-block-image:not(#individual-image){flex:var(--ar,1.4) 1 0;max-width:none}}
 @media (max-width:40rem){.wp-block-gallery.has-nested-images{--alt:9.5rem}.wp-block-gallery.galeria-gran{--alt:16rem}}
-.galeria-arxiu>figure:nth-child(n+13){content-visibility:auto;contain-intrinsic-size:auto 17rem}
 
 /* Portada de l'arxiu */
 .graella-arxiu{display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(2rem,4vw,3.5rem) clamp(1.25rem,3vw,2.5rem);margin-top:clamp(2rem,4vw,3rem)!important}

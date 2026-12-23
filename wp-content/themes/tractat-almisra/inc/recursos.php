@@ -85,6 +85,9 @@ add_action(
 // Sense patrons externs de WordPress.org en l'editor.
 add_filter( 'should_load_remote_block_patterns', '__return_false' );
 
+// Tots els estils dins de la pàgina: sumen uns 60 KB (12 KB comprimits) i s'estalvien cinc peticions que bloquegen la vista.
+add_filter( 'styles_inline_size_limit', static fn( $limit ) => max( (int) $limit, 120000 ) );
+
 add_action( 'wp_enqueue_scripts', static fn() => wp_enqueue_style( 'tractat-base' ), 5 );
 
 /** Activa el CSS i el JS d'un component quan un dels seus blocs apareix en la pàgina. */

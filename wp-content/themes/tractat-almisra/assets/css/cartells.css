@@ -7,7 +7,7 @@
 .cartells .wp-block-post-title a{color:inherit;text-decoration-color:transparent}
 .cartells .wp-block-post-title a:hover{text-decoration-color:currentColor}
 .cartells .autoria{font-size:var(--wp--preset--font-size--petita);line-height:1.35;margin:.2rem 0 0;min-height:2.7em}
-.autoria a{color:inherit;text-decoration-color:var(--filet)}
+.autoria a{color:inherit;text-decoration-color:var(--filet);display:inline-block;padding-block:.15rem}
 .trio-cartells figcaption{line-height:1.35}
 
 .assaig{margin-block:1.5rem 0}
