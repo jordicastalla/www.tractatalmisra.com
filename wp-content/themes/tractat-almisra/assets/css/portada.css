@@ -1,78 +1,220 @@
-/* Portada: imatge principal i franges. */
-.portada.wp-block-cover{align-items:flex-end;justify-content:flex-start;max-height:62rem;padding:9rem var(--marge) clamp(2.5rem,7vh,5rem);color:var(--wp--preset--color--paper)}
-.portada .wp-block-cover__background{background:linear-gradient(to top,rgb(18 15 18/.94) 0,rgb(18 15 18/.62) 32%,rgb(18 15 18/.12) 66%,rgb(18 15 18/.62) 100%)!important;opacity:1!important}
-.portada .wp-block-cover__image-background{object-position:50% 30%}
-.portada.portada .wp-block-cover__inner-container{width:100%!important;max-width:var(--wp--style--global--wide-size);margin-inline:auto!important;color:inherit}
-.portada .wp-block-cover__inner-container>*{margin-inline:0!important}
-.portada h1{font-size:var(--wp--preset--font-size--portada);line-height:.94;letter-spacing:-.025em;max-width:11ch;margin:0;color:inherit}
-.portada__lema{font-size:var(--wp--preset--font-size--entrada);margin-block:1.1rem 1.75rem;max-width:34ch;line-height:1.4}
+/* Portada: l'escena del pacte i les franges. */
+.portada.wp-block-cover{background-color:var(--wp--preset--color--nit);align-items:flex-end;justify-content:flex-start;max-height:70rem;padding:9rem var(--marge) calc(var(--estrip) + clamp(1.5rem,4vh,3rem));color:var(--wp--preset--color--paper);overflow:clip;isolation:isolate}
+.portada .wp-block-cover__image-background{object-position:44% 38%;transform-origin:44% 45%}
+.portada .wp-block-cover__background{opacity:1!important;background:linear-gradient(to top,rgb(18 15 18) 3%,rgb(18 15 18/.82) 20%,rgb(18 15 18/.1) 44%,#0000 70%,rgb(18 15 18/.86) 100%)!important}
+/* Llum de torxa als dos costats i purnes que pugen */
+.portada::before,.portada::after{content:"";position:absolute;pointer-events:none;z-index:0}
+.portada::before{inset:0;background:radial-gradient(ellipse 34% 60% at 2% 88%,rgb(255 150 50/.42),#0000),radial-gradient(ellipse 34% 60% at 98% 88%,rgb(255 150 50/.42),#0000);mix-blend-mode:screen}
+.portada::after{inset:0 0 -100%;opacity:.85;background:
+	radial-gradient(circle at 12% 18%,#ffd08a 0 1.6px,#0000 2.4px),radial-gradient(circle at 27% 64%,#ffb45e 0 1.2px,#0000 2px),
+	radial-gradient(circle at 63% 41%,#ffc477 0 1.5px,#0000 2.2px),radial-gradient(circle at 81% 83%,#ffd9a0 0 1.1px,#0000 1.8px),
+	radial-gradient(circle at 92% 29%,#ffb45e 0 1.7px,#0000 2.6px),radial-gradient(circle at 46% 92%,#ffd08a 0 1.2px,#0000 2px);background-size:100% 50%;
+	-webkit-mask:linear-gradient(90deg,#000 4%,#0000 34% 66%,#000 96%);mask:linear-gradient(90deg,#000 4%,#0000 34% 66%,#000 96%)}
+.portada.portada .wp-block-cover__inner-container{width:100%!important;max-width:86rem;margin-inline:auto!important;color:inherit;position:relative;z-index:1}
+.portada .wp-block-cover__inner-container>*{margin-block:0!important}
+.portada__titol{display:flex;align-items:flex-end;justify-content:space-between;gap:clamp(1rem,2vw,2.5rem)}
+.portada__titol>*{margin:0!important}
+.portada h1{font-size:min(8vw,7.5rem);line-height:.98;color:var(--wp--preset--color--pergami);white-space:nowrap;--o:clamp(2px,.28vw,4px);--t:var(--wp--preset--color--nit);text-shadow:var(--o) 0 var(--t),calc(-1*var(--o)) 0 var(--t),0 var(--o) var(--t),0 calc(-1*var(--o)) var(--t),var(--o) var(--o) var(--t),calc(-1*var(--o)) var(--o) var(--t),var(--o) calc(-1*var(--o)) var(--t),calc(-1*var(--o)) calc(-1*var(--o)) var(--t),calc(2.4*var(--o)) calc(2.6*var(--o)) var(--t)}
+.portada .mot{display:inline-block;padding:.22em .1em .3em;margin:-.22em -.1em -.3em}
+.manetes{line-height:0}
+.manetes svg{width:100%;height:auto;overflow:visible}
+.manetes__daurada{fill:#e6ba6b}
+.manetes__roja{fill:#a02c38}
+.portada .manetes{flex:0 0 clamp(8rem,17vw,16rem);filter:drop-shadow(0 6px 18px rgb(18 15 18/.7));margin-bottom:.6rem!important}
+.portada .portada__peu.portada__peu{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:1.25rem 3rem;margin-top:clamp(1.5rem,3.3vw,3rem)!important;padding-top:clamp(1.1rem,2vw,1.6rem);background:linear-gradient(90deg,var(--wp--preset--color--or-clar),rgb(230 186 107/.15)) 0 0/100% 1px no-repeat}
+.portada__peu>*{margin:0!important}
+.portada__lema{font-size:clamp(1.3rem,1.1rem + .8vw,1.75rem);max-width:27ch;transform:rotate(-.8deg)}
 
-.franja{padding-block:var(--wp--preset--spacing--60);margin-block:0!important;position:relative}
+.franja{padding-block:var(--wp--preset--spacing--60) calc(var(--wp--preset--spacing--60) + var(--estrip));margin-block:0!important}
+:where(.franja){background-color:var(--wp--preset--color--pergami)}
 .franja h2{margin:0}
-.franja h2+p{margin-top:1rem}
+.franja h2+p{margin-top:1.6rem!important}
 .franja__cap{margin-bottom:clamp(1.75rem,4vw,3rem)!important}
-.franja__cap>p{max-width:36rem}
+.franja__cap>p{max-width:40rem}
 .franja__cap--fila{display:flex;flex-wrap:wrap;gap:.5rem 2rem;align-items:baseline;justify-content:space-between}
 .franja__cap--fila>p{margin:0}
+.franja__peu{margin-top:clamp(2rem,4vw,3.25rem)!important}
+.franja__peu .wp-block-buttons{justify-content:center;margin:0}
 .franja .wp-block-columns{gap:clamp(2rem,6vw,5.5rem);align-items:center!important;margin:0}
-.franja--arxiu .wp-block-columns{align-items:end!important}
 .franja .wp-block-buttons{margin-top:1.75rem}
+.franja__peu.franja__peu .wp-block-buttons{margin-top:0}
 
-/* El Tractat */
+/* La història en sis vinyetes, amb els carrers en diagonal com en una pàgina de còmic */
+.franja--comic .franja__cap{text-align:center}
+.franja--comic .franja__cap>*{margin-inline:auto!important}
+.vinyetes{--s:2.6rem;--b:5px;--c:.7rem;display:grid;grid-template-columns:repeat(12,1fr);grid-auto-rows:clamp(17rem,31vw,29rem);gap:var(--c) 0}
+.vinyetes.vinyetes{box-sizing:border-box;width:min(88rem,100vw - 2*var(--marge));max-width:none!important;margin-inline:calc(50% - min(44rem,50vw - var(--marge)))!important}
+.vinyeta.vinyeta{position:relative;margin:0!important;max-width:none;--e:0px;--d:0px;--x:0px;--y:0px;filter:drop-shadow(0 10px 14px rgb(45 35 33/.28))}
+/* --e i --d: retall de dalt i de baix a l'esquerra; --x i --y, a la dreta */
+.vinyeta::before{content:"";position:absolute;inset:0;background:var(--wp--preset--color--nit);clip-path:polygon(var(--e) 0,calc(100% - var(--x)) 0,calc(100% - var(--y)) 100%,var(--d) 100%)}
+.vinyeta.vinyeta img{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:cover;clip-path:polygon(calc(var(--e) + var(--b)) var(--b),calc(100% - var(--x) - var(--b)) var(--b),calc(100% - var(--y) - var(--b)) calc(100% - var(--b)),calc(var(--d) + var(--b)) calc(100% - var(--b)))}
+.vinyeta:nth-child(1){grid-column:1/8;margin-inline-end:calc((var(--c) - var(--s))/2)!important;--y:var(--s)}
+.vinyeta:nth-child(2){grid-column:8/13;margin-inline-start:calc((var(--c) - var(--s))/2)!important;--e:var(--s)}
+.vinyeta:nth-child(3){grid-column:1/5;margin-inline-end:calc((var(--c) - var(--s))/2)!important;--x:var(--s)}
+.vinyeta:nth-child(4){grid-column:5/13;margin-inline-start:calc((var(--c) - var(--s))/2)!important;--d:var(--s)}
+.vinyeta:nth-child(5){grid-column:1/6;margin-inline-end:calc((var(--c) - var(--s))/2)!important;--y:var(--s)}
+.vinyeta:nth-child(6){grid-column:6/13;margin-inline-start:calc((var(--c) - var(--s))/2)!important;--e:var(--s)}
+.vinyeta:nth-child(4) img{object-position:50% 22%}
+.vinyeta figcaption{position:absolute;z-index:1;inset:-.5rem auto auto -.5rem;max-width:min(21rem,82%);font-size:clamp(1.2rem,1.05rem + .5vw,1.5rem);transform:rotate(-.7deg)}
+.vinyeta:nth-child(even) figcaption{inset:auto -.5rem -.5rem auto;transform:rotate(.6deg)}
+.vinyeta:nth-child(5) figcaption{inset:auto auto -.5rem -.5rem}
+.vinyeta:nth-child(6) figcaption{inset:-.5rem -.5rem auto auto}
+/* Globus de Jaume I */
+.vinyeta.vinyeta--globus figcaption{inset:6% 3% auto auto;max-width:none;padding:2rem 3.1rem 2.2rem;text-align:center;font-size:clamp(1.3rem,.95rem + 1.1vw,2rem);border-radius:50%/46%;box-shadow:none;transform:none}
+@media (min-width:782px) and (max-width:75rem){
+	.vinyetes{grid-auto-rows:clamp(18.5rem,36vw,27rem)}
+	.vinyeta.vinyeta--globus figcaption{padding:1.5rem 2.2rem 1.7rem;font-size:clamp(1.1rem,1.9vw,1.4rem)}
+}
+.vinyeta--globus figcaption::before,.vinyeta--globus figcaption::after{content:"";position:absolute;z-index:-1;left:-2.3rem;bottom:2rem;width:5rem;height:3rem;background:var(--wp--preset--color--nit);clip-path:polygon(0 78%,100% 0,88% 88%)}
+.vinyeta--globus figcaption::after{background:#fdf5e3;clip-path:polygon(9% 74%,100% 4%,100% 60%,84% 78%)}
+.vinyetes__nota{text-align:center;font-size:var(--wp--preset--font-size--petita);color:var(--wp--preset--color--tinta-suau);margin:0 auto 1.5rem!important}
+
+/* El Tractat: el casc en un medalló que se n'ix de la caixa, i l'orla al marge */
 .franja--tractat .emblema{margin:0}
-.franja--tractat .emblema img{width:100%;max-width:26rem;display:block;margin-inline:auto}
-.franja--tractat .wp-block-embed{margin-block:1.75rem 0}
+.franja--tractat .emblema img{width:100%;display:block;margin-inline:auto;filter:drop-shadow(0 18px 30px rgb(45 35 33/.35))}
+.franja--tractat .wp-block-embed{margin-block:1.9rem 0}
+@media (min-width:80rem){
+	.franja--tractat::after{content:"";position:absolute;inset-block:3rem calc(var(--estrip) + 1rem);right:max(.5rem,50vw - 48rem);width:min(9vw,150px);background:url(../img/orla.svg) 50% 0/100% auto repeat-y;pointer-events:none}
+	.franja--tractat>.wp-block-columns{padding-inline-end:clamp(4rem,8vw,7rem);box-sizing:border-box}
+	.franja--tractat .emblema{margin-inline-start:clamp(-7rem,-6vw,-2rem)!important;margin-block:-3rem!important}
+}
 
-/* Les dues corones, separades per la frontera */
-.corones{display:grid;grid-template-columns:1fr 1fr;gap:clamp(1.5rem,7vw,6.5rem);position:relative}
+/* Les dos corones, cara a cara, i l'espasa plantada al mig */
+.franja--corones{background-image:radial-gradient(ellipse 34% 46% at 22% 62%,rgb(255 160 60/.17),#0000),radial-gradient(ellipse 34% 46% at 78% 62%,rgb(255 160 60/.17),#0000)}
+.franja--corones .franja__cap{text-align:center}
+.franja--corones .franja__cap>*{margin-inline:auto!important}
+.franja--corones h2{color:var(--wp--preset--color--pergami)}
+.corones{display:grid;grid-template-columns:1fr 1fr;gap:clamp(3.25rem,9vw,8.5rem);position:relative;margin-top:clamp(2.5rem,5vw,4rem)!important}
+.corones.corones{box-sizing:border-box;width:min(88rem,100vw - 2*var(--marge));max-width:none!important;margin-inline:calc(50% - min(44rem,50vw - var(--marge)))!important}
 .corones>*{margin:0!important}
-.corones::before,.corones::after{content:"";position:absolute;left:50%;top:0;bottom:0}
-.corones::before{width:4px;margin-left:-2px;border-inline:1px solid var(--wp--preset--color--or);-webkit-mask:linear-gradient(#000 calc(50% - 20px),#0000 0 calc(50% + 20px),#000 0);mask:linear-gradient(#000 calc(50% - 20px),#0000 0 calc(50% + 20px),#000 0)}
-.corones::after{width:26px;margin-left:-13px;background:var(--wp--preset--color--or);-webkit-mask:var(--rombe) center/26px no-repeat;mask:var(--rombe) center/26px no-repeat}
-.corona__nom{margin:0}
-.corona>.wp-block-post-template{margin-top:1.25rem!important}
-.corona--corona-darago .corona__nom{text-align:end}
+.corones::before{content:"";position:absolute;inset:-1rem auto auto 50%;height:calc(100% + 2rem);max-height:46rem;aspect-ratio:90/620;transform:translateX(-50%);background:url(../img/espasa.svg) 50% 0/contain no-repeat}
+.corona{text-align:center}
+.corona::before{content:"";display:block;width:clamp(4.5rem,9vw,8rem);aspect-ratio:3/5;margin:0 auto 1rem;background:url(../img/pendo-castella.svg) center/contain no-repeat;transform-origin:50% 0}
+.corona--corona-darago::before{background-image:url(../img/pendo-arago.svg)}
+.corona__nom{margin:0;font-family:var(--wp--preset--font-family--titulars);font-size:clamp(1.5rem,1.05rem + 1.7vw,2.5rem);line-height:1.08;color:var(--wp--preset--color--or-clar)}
+.corona>.wp-block-post-template{margin-top:1.75rem!important}
 
-/* Notícies: una de gran i dues al costat */
+/* El segell de 1976 i el vers */
+.franja--segell{overflow-x:clip;display:grid;align-items:center;min-height:clamp(30rem,50vw,44rem)}
+.franja--segell .segell__text{width:100%;box-sizing:border-box;padding-inline-end:46%;position:relative;z-index:1}
+.franja--segell .is-style-llibret p{font-size:clamp(2.6rem,1.6rem + 3.1vw,4.6rem);line-height:.98;color:var(--wp--preset--color--sang)}
+.franja--segell .is-style-llibret cite{max-width:34ch}
+.gravat{position:absolute;inset:0;margin:0!important;max-width:none!important;overflow:clip;mix-blend-mode:darken;pointer-events:none}
+.gravat.gravat img{position:absolute;right:max(0px,50vw - 46rem);top:50%;height:218%;width:auto;max-width:none;transform:translateY(-50%);transform-origin:87% 50%;-webkit-mask:linear-gradient(90deg,#0000 30%,#000 55%);mask:linear-gradient(90deg,#0000 30%,#000 55%)}
+
+/* La paret dels cartells */
+.franja--arxiu{background-color:var(--wp--preset--color--sang)}
+.franja--arxiu .franja__cap{text-align:center}
+.franja--arxiu .franja__cap>*{margin-inline:auto!important}
+.paret-cartells{display:grid;grid-template-columns:repeat(6,1fr);gap:clamp(.9rem,2vw,1.9rem);align-items:start;padding-top:1.4rem;background:linear-gradient(#0000 .3rem,rgb(18 15 18/.55) 0 .45rem,var(--wp--preset--color--or) 0 .6rem,#0000 0)}
+.paret-cartells>*{margin:0!important;transform-origin:50% -1rem;position:relative;transition:transform .5s cubic-bezier(.3,1.6,.5,1)}
+.paret-cartells>*::before{content:"";position:absolute;left:50%;top:-1.15rem;width:.7rem;height:1.7rem;margin-left:-.35rem;background:linear-gradient(90deg,#8a6431,#f0cd85 45%,#9a6f35);border-radius:1px;z-index:1;box-shadow:0 2px 4px rgb(18 15 18/.5)}
+.paret-cartells>:nth-child(3n+1){transform:rotate(-.9deg)}
+.paret-cartells>:nth-child(3n+2){transform:rotate(.7deg)}
+.paret-cartells>:nth-child(4n){transform:rotate(1.1deg)}
+.paret-cartells>:is(:hover,:focus-within){transform:rotate(0) scale(1.03)}
+.paret-cartells img{display:block;width:100%;height:auto;box-shadow:0 16px 28px -10px rgb(18 15 18/.75)}
+.paret-cartells figcaption{text-align:center;line-height:1.3;margin-top:1rem!important}
+.paret-cartells figcaption strong{font:600 1.75rem/1.1 var(--wp--preset--font-family--retols);color:var(--wp--preset--color--or-clar)}
+
+/* Notícies: una de gran i dos al costat */
 .noticies-portada .wp-block-post-template{display:grid;grid-template-columns:1.45fr 1fr;grid-template-rows:auto auto;gap:clamp(1.75rem,3.5vw,3.25rem) clamp(1.75rem,5vw,4.5rem);list-style:none;padding:0;margin:0}
 .noticies-portada .wp-block-post{margin:0}
 .noticies-portada .wp-block-post:first-child{grid-row:1/3}
 .noticies-portada .wp-block-post:first-child .wp-block-post-title{font-size:clamp(1.55rem,1.2rem + 1.5vw,2.3rem);line-height:1.14}
 .noticies-portada .wp-block-post:not(:first-child) .wp-block-post-excerpt{display:none}
-.noticies-portada .wp-block-post:not(:first-child) .wp-block-post-title{font-size:1.25rem}
+.noticies-portada .wp-block-post:not(:first-child) .wp-block-post-title{font-size:1.35rem}
 
-/* Arxiu: els tres cartells creixen de 1976 a hui */
-.franja--arxiu .is-style-llibret{margin-block:0 2.5rem}
-.trio-cartells{display:grid;grid-template-columns:2.4fr 2.9fr 3.7fr;gap:clamp(.75rem,2vw,1.75rem);align-items:end}
-.trio-cartells>*{margin:0!important}
+/* Imatges: mosaic a tota amplària */
+.franja--imatges h2{color:var(--wp--preset--color--pergami)}
+.franja--imatges .wp-block-gallery{margin-block:0!important}
+@media (min-width:48rem){
+	.franja--imatges .galeria-portada.galeria-portada{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:clamp(9rem,17vw,16rem);gap:clamp(.5rem,1vw,.9rem)}
+	.franja--imatges .galeria-portada.galeria-portada>.wp-block-image{width:auto!important;height:100%!important;margin:0!important;aspect-ratio:auto}
+	.franja--imatges .galeria-portada.galeria-portada>.wp-block-image:nth-child(1){grid-area:1/1/3/3}
+	.franja--imatges .galeria-portada.galeria-portada>.wp-block-image:nth-child(3){grid-area:1/4/3/5}
+	.franja--imatges .galeria-portada.galeria-portada>.wp-block-image:nth-child(n+5){grid-column:span 2}
+	.franja--imatges .galeria-portada .wp-block-image :is(a,img){display:block!important;width:100%!important;height:100%!important;aspect-ratio:auto!important}
+	.franja--imatges .galeria-portada .wp-block-image img{object-fit:cover!important;object-position:50% 30%}
+	.franja--imatges .galeria-portada>.wp-block-image:nth-child(n+7){display:none!important}
+}
 
 /* Museu */
-.franja--museu{padding-block:var(--wp--preset--spacing--50)}
 .franja--museu .wp-block-image{margin:0}
-.franja--museu .wp-block-image img{width:100%}
+.franja--museu .wp-block-image img{width:100%;box-sizing:border-box;padding:.5rem;border:1px solid var(--wp--preset--color--or);outline:1px solid var(--wp--preset--color--or);outline-offset:.3rem}
 
-/* Imatges, amb el gravat del Tractat de fons */
-.franja--imatges{overflow:clip;isolation:isolate}
-.franja--imatges .marca-aigua{position:absolute;inset:auto 0 0;margin:0!important;max-width:none!important;z-index:-1;opacity:.13;mix-blend-mode:luminosity;-webkit-mask:linear-gradient(#0000,#000 55%);mask:linear-gradient(#0000,#000 55%)}
-.franja--imatges .marca-aigua img{width:100%;height:22rem;object-fit:cover;object-position:50% 35%;display:block}
-.franja--imatges .wp-block-gallery{margin-block:0!important}
+/* Butlletí, amb el pergamí dels escuts */
+.franja--butlleti{overflow-x:clip}
+.butlleti__pergami{position:absolute;inset:0;margin:0!important;max-width:none!important;pointer-events:none}
+.butlleti__pergami.butlleti__pergami img{position:absolute;left:max(-3rem,50vw - 44rem);top:50%;height:min(118%,30rem);width:auto;max-width:none;transform:translateY(-54%)}
+@media (min-width:64rem){.franja--butlleti .butlleti{box-sizing:border-box;padding-inline-start:34%}}
+@media (max-width:63.99rem){.butlleti__pergami{display:none}}
 
-@media (max-width:781px){
-	.franja--tractat .emblema img{max-width:15rem}
-	.franja--museu .wp-block-column:first-child{order:2}
+@media (max-width:64rem){
+	.paret-cartells{display:flex;overflow-x:auto;scroll-snap-type:x proximity;margin-inline:calc(-1*var(--marge))!important;padding:1.4rem var(--marge) 1.25rem;max-width:none!important;width:auto;gap:1.4rem;scrollbar-color:var(--wp--preset--color--or) transparent}
+	.paret-cartells>*{flex:0 0 min(13rem,58vw);scroll-snap-align:center}
 }
 @media (max-width:60rem){
 	.noticies-portada .wp-block-post-template{grid-template-columns:1fr 1fr}
 	.noticies-portada .wp-block-post:first-child{grid-row:auto;grid-column:1/-1}
 }
-@media (min-width:40.01rem) and (max-width:60rem){
-	.corona .wp-block-post{display:grid;grid-template-columns:7.5rem 1fr;gap:0 1rem;grid-template-rows:auto auto 1fr}
-	.corona .wp-block-post-featured-image{grid-row:1/4}
-	.corona .wp-block-post-title{margin-top:.25rem}
+@media (max-width:781px){
+	.franja--tractat .emblema img{max-width:19rem}
+	.franja--museu .wp-block-column:first-child{order:2}
+	.portada__titol{display:block;position:relative}
+	.portada .manetes.manetes{position:absolute;right:0;top:100%;width:clamp(5.4rem,23vw,9rem);margin:2.6rem 0 0!important;z-index:1}
+	.portada .portada__lema{max-width:calc(100% - clamp(6rem,25vw,10rem))}
+	.portada h1{white-space:normal;font-size:min(17vw,8.5rem);line-height:.95}
+	.vinyetes.vinyetes{grid-template-columns:1fr;grid-auto-rows:auto;gap:1.5rem 0;--c:0rem;--s:0rem}
+	.vinyeta.vinyeta:nth-child(n){grid-column:1;aspect-ratio:1/.86;margin:0!important}
+	.vinyeta.vinyeta:nth-child(odd){--y:1rem}
+	.vinyeta.vinyeta:nth-child(even){--e:1rem}
+	.vinyeta.vinyeta--globus:nth-child(n){aspect-ratio:1/1.12}
+	.vinyeta.vinyeta--globus img{object-position:0 0}
+	.vinyeta.vinyeta--globus figcaption{inset:auto 3% 2.5% auto;padding:1.5rem 2rem 1.7rem;font-size:min(1.3rem,5.1vw)}
+	.vinyeta--globus figcaption::before,.vinyeta--globus figcaption::after{left:2.6rem;bottom:auto;top:-2.2rem;width:2.6rem;height:3.4rem;clip-path:polygon(40% 0,100% 72%,18% 100%)}
+	.vinyeta--globus figcaption::after{clip-path:polygon(42% 14%,88% 74%,88% 100%,28% 100%)}
+	.franja--segell{padding-bottom:calc(92vw + var(--estrip));min-height:0}
+	.franja--segell .segell__text{padding-inline-end:0}
+	.gravat{inset:auto 0 0;height:calc(96vw + var(--estrip))}
+	.gravat.gravat img{right:4vw;top:50%;height:255vw}
+}
+/* En vertical, la foto ocupa la part de dalt perquè es vegen els dos reis i l'encaixada sencers */
+@media (max-width:781px) and (orientation:portrait){
+	.portada.portada .wp-block-cover__image-background{height:66%;bottom:auto;object-position:42% 40%}
+	.portada .wp-block-cover__background{background:linear-gradient(to top,rgb(18 15 18) 36%,rgb(18 15 18/.72) 47%,rgb(18 15 18/.08) 66%,rgb(18 15 18/.05) 80%,rgb(18 15 18/.7) 100%)!important}
 }
 @media (max-width:40rem){
-	.corona__nom.corona__nom{font-size:1.2rem;min-height:2lh;display:flex;align-items:flex-end}
-	.corona--corona-darago .corona__nom{justify-content:flex-end}
+	.corona__nom.corona__nom{min-height:2.2em;display:flex;align-items:center;justify-content:center}
 	.noticies-portada .wp-block-post-template{grid-template-columns:1fr}
-	.portada .wp-block-button,.portada .wp-block-button__link{width:100%}
+	.portada__peu{padding-top:1rem}
+	.portada .wp-block-buttons,.portada .wp-block-button,.portada .wp-block-button__link{width:100%}
 }
+
+/* Entrada en escena: el títol s'escriu, cada mà ix pel seu costat i es troben al mig */
+@media (prefers-reduced-motion:no-preference){
+	.portada .wp-block-cover__image-background{animation:escena 9s cubic-bezier(.2,.6,.2,1) both}
+	.portada .mot{-webkit-mask:linear-gradient(100deg,#000 40%,#0000 60%) 0 0/260% 100% no-repeat;mask:linear-gradient(100deg,#000 40%,#0000 60%) 0 0/260% 100% no-repeat;animation:escriu .85s calc(.35s + var(--i)*.38s) cubic-bezier(.5,.1,.4,1) both}
+	.portada .manetes__daurada{transform-box:fill-box;transform-origin:20% 80%;animation:ma-esquerra 1.25s .9s cubic-bezier(.2,1.1,.35,1) both,saluda 5.5s 2.6s ease-in-out infinite alternate}
+	.portada .manetes__roja{transform-box:fill-box;transform-origin:80% 80%;animation:ma-dreta 1.25s .9s cubic-bezier(.2,1.1,.35,1) both,saluda 5.5s 2.6s ease-in-out infinite alternate-reverse}
+	.portada__peu{animation:puja .8s 1.75s ease-out both}
+	.portada::before{animation:torxa 3.4s ease-in-out infinite}
+	.portada::after{animation:purnes 22s linear infinite}
+	@supports (animation-timeline:view()){
+		.vinyeta,.franja__cap>*,.corona .wp-block-post,.franja--tractat .wp-block-column,.franja--museu .wp-block-column,.noticies-portada .wp-block-post{animation:puja linear both;animation-timeline:view();animation-range:entry 0% entry 55%}
+		.corona::before{animation:pendo linear both;animation-timeline:view();animation-range:entry 10% cover 34%}
+		.corones::before{animation:espasa linear both;animation-timeline:view();animation-range:entry 0% cover 26%}
+		.gravat.gravat img{animation:segell linear both;animation-timeline:view();animation-range:cover 12% cover 38%}
+	}
+}
+@keyframes escena{from{transform:scale(1.09)}to{transform:none}}
+@keyframes escriu{from{-webkit-mask-position:100% 0;mask-position:100% 0}to{-webkit-mask-position:0 0;mask-position:0 0}}
+@keyframes ma-esquerra{from{opacity:0;transform:translate(-70%,8%) rotate(-24deg)}40%{opacity:1}to{opacity:1;transform:none}}
+@keyframes ma-dreta{from{opacity:0;transform:translate(70%,-10%) rotate(24deg)}40%{opacity:1}to{opacity:1;transform:none}}
+@keyframes saluda{from{transform:none}to{transform:translateY(-2.5%) rotate(-2.5deg)}}
+@keyframes puja{from{opacity:0;transform:translateY(1.75rem)}to{opacity:1;transform:none}}
+@keyframes torxa{0%,100%{opacity:.75}18%{opacity:1}34%{opacity:.68}52%{opacity:.95}71%{opacity:.8}86%{opacity:1}}
+@keyframes purnes{to{transform:translateY(-50%)}}
+@keyframes pendo{from{transform:scaleY(.12)}to{transform:none}}
+@keyframes espasa{from{opacity:0;transform:translate(-50%,-7%)}to{opacity:1;transform:translate(-50%,0)}}
+@keyframes segell{from{transform:translateY(-50%) scale(1.12) rotate(-7deg)}to{transform:translateY(-50%)}}

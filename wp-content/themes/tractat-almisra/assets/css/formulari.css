@@ -2,7 +2,7 @@
 .tractat-formulari{scroll-margin-top:2rem}
 .tractat-camp{margin:0 0 1.25rem}
 .tractat-camp label,.wp-block-search__label,.butlleti label{display:block;font-weight:600;margin-bottom:.4rem}
-:is(.tractat-camp,.butlleti) :is(input,textarea):not([type=checkbox],[type=submit],[type=hidden]),.wp-block-search__input{width:100%;box-sizing:border-box;font:inherit;color:inherit;background:#fffdf9;border:1px solid #7d6c5b;border-radius:2px;padding:.75rem .85rem;min-height:3rem}
+:is(.tractat-camp,.butlleti) :is(input,textarea):not([type=checkbox],[type=submit],[type=hidden]),.wp-block-search__input{width:100%;box-sizing:border-box;font:inherit;color:var(--wp--preset--color--tinta);background:#fffdf9;border:1px solid #7d6c5b;border-radius:2px;padding:.75rem .85rem;min-height:3rem}
 .tractat-camp textarea{resize:vertical;line-height:1.5}
 :is(.tractat-camp,.butlleti) :is(input,textarea):focus-visible,.wp-block-search__input:focus-visible{outline:3px solid var(--wp--preset--color--borgonya);outline-offset:1px}
 .tractat-camp :user-invalid{border-color:#9b1c1c;box-shadow:inset 0 0 0 1px #9b1c1c}
@@ -18,4 +18,5 @@
 .butlleti{max-width:44rem!important}
 .butlleti .mc4wp-form-fields{display:flex;flex-wrap:wrap;gap:.75rem;align-items:flex-end}
 .butlleti .mc4wp-form-fields p{margin:0;flex:1 1 16rem}
-.butlleti input[type=submit]{font:600 1.0625rem/1.3 var(--wp--preset--font-family--cos);color:var(--wp--preset--color--paper);background:var(--wp--preset--color--borgonya);border:1px solid var(--wp--preset--color--borgonya);border-radius:2px;padding:.8rem 1.4rem;min-height:3rem;cursor:pointer}
+.butlleti input[type=submit]{font:600 1.125rem/1.3 var(--wp--preset--font-family--retols);color:var(--wp--preset--color--paper);background:none;border:1px solid transparent;border-image:var(--boto) 14 fill/14px;padding:.95rem 1.75rem;min-height:3rem;cursor:pointer}
+.butlleti input[type=submit]:is(:hover,:focus-visible){border-image-source:var(--boto-actiu);color:var(--wp--preset--color--or-clar)}

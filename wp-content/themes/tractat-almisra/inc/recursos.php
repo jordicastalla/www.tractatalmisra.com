@@ -13,11 +13,11 @@ defined( 'ABSPATH' ) || exit;
 /** Component => marques (classe CSS o nom de bloc) que el necessiten. */
 function tractat_components(): array {
 	return array(
-		'portada'    => array( 'portada', 'franja', 'franja--corones', 'franja--noticies', 'franja--arxiu', 'franja--museu', 'franja--imatges', 'franja--butlleti', 'franja--tractat' ),
+		'portada'    => array( 'portada', 'franja', 'franja--corones', 'franja--noticies', 'franja--arxiu', 'franja--segell', 'franja--museu', 'franja--imatges', 'franja--butlleti', 'franja--tractat' ),
 		'elenc'      => array( 'corona', 'elenc', 'fitxa-actor', 'is-style-persones' ),
 		'noticies'   => array( 'noticies', 'noticies-portada', 'noticia' ),
 		'galeria'    => array( 'core/gallery', 'graella-arxiu', 'ampliable', 'cartells', 'fitxa-cartell' ),
-		'cartells'   => array( 'cartells', 'fitxa-cartell', 'trio-cartells', 'assaig' ),
+		'cartells'   => array( 'cartells', 'fitxa-cartell', 'trio-cartells', 'paret-cartells', 'assaig' ),
 		'filtres'    => array( 'tractat/filtres' ),
 		'cronologia' => array( 'cronologia' ),
 		'dades'      => array( 'dades' ),
@@ -63,6 +63,7 @@ add_action(
 		);
 
 		register_block_style( 'core/separator', array( 'name' => 'frontera', 'label' => __( 'Línia de frontera', 'tractat-almisra' ) ) );
+		register_block_style( 'core/button', array( 'name' => 'or', 'label' => __( 'Or', 'tractat-almisra' ) ) );
 		register_block_style( 'core/quote', array( 'name' => 'llibret', 'label' => __( 'Vers del llibret', 'tractat-almisra' ) ) );
 		register_block_style( 'core/paragraph', array( 'name' => 'entrada', 'label' => __( 'Text d\'entrada', 'tractat-almisra' ) ) );
 		register_block_style( 'core/paragraph', array( 'name' => 'nota', 'label' => __( 'Nota', 'tractat-almisra' ) ) );

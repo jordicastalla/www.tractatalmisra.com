@@ -38,6 +38,9 @@ function tractat_camps_dades(): array {
 		'domicili'          => array( __( 'Domicili social', 'tractat-core' ), '', 'text', __( 'Ix en l\'avís legal i en la política de privadesa.', 'tractat-core' ) ),
 		'registre'          => array( __( 'Registre d\'associacions', 'tractat-core' ), '', 'text', __( 'Exemple: Registre d\'Associacions de la Comunitat Valenciana, número i secció.', 'tractat-core' ) ),
 		'iban'              => array( __( 'Compte bancari per a quotes i aportacions', 'tractat-core' ), '', 'text', __( 'Es mostra en «Col·labora» i «Fes-te soci o sòcia».', 'tractat-core' ) ),
+		'quota_adult'       => array( __( 'Quota anual de soci: persones adultes', 'tractat-core' ), '26,03 €', 'text', __( 'Escriu només la xifra (26,03) i l\'euro s\'afig tot sol. Apareix en «Fes-te soci o sòcia».', 'tractat-core' ) ),
+		'quota_jove'        => array( __( 'Quota anual de soci: jóvens', 'tractat-core' ), '12,44 €', 'text', __( 'Si la deixes buida, no es mostra.', 'tractat-core' ) ),
+		'aportacio_amics'   => array( __( 'Aportació anual dels Amics del Tractat', 'tractat-core' ), '12,44 €', 'text', __( 'Apareix en «Col·labora». Si canvies l\'import, revisa la frase d\'eixa pàgina que el relaciona amb l\'any 1244.', 'tractat-core' ) ),
 		'proxima_data'      => array( __( 'Pròxima representació: data i hora', 'tractat-core' ), '', 'datetime-local', __( 'Ompli-ho quan estiga confirmada. Si està buit o ja ha passat, Google no rep cap data concreta.', 'tractat-core' ) ),
 		'proxima_lloc'      => array( __( 'Pròxima representació: lloc', 'tractat-core' ), 'Plaça de l\'Església', 'text', '' ),
 		'facebook'          => array( 'Facebook', 'https://www.facebook.com/TractatAlmisra', 'url', '' ),
@@ -83,10 +86,20 @@ function tractat_neteja_dades( $entrada ): array {
 			'url' === $camp[2]             => esc_url_raw( $valor ),
 			'email' === $camp[2]           => sanitize_email( $valor ),
 			'correu_formularis' === $clau  => implode( ', ', array_filter( array_map( 'sanitize_email', explode( ',', $valor ) ) ) ),
+			in_array( $clau, array( 'quota_adult', 'quota_jove', 'aportacio_amics' ), true ) => tractat_import( $valor ),
 			default                        => sanitize_text_field( $valor ),
 		};
 	}
 	return $net;
+}
+
+/** «26.03», «26,03» o «26,03€» es guarden com a «26,03 €». Un text («gratuïta») es respecta. */
+function tractat_import( string $valor ): string {
+	$valor = sanitize_text_field( $valor );
+	if ( ! preg_match( '/^(\d+)(?:[.,](\d{1,2}))?\s*(?:€|euros?)?$/iu', $valor, $m ) ) {
+		return $valor;
+	}
+	return $m[1] . ( empty( $m[2] ) ? '' : ',' . str_pad( $m[2], 2, '0' ) ) . "\u{00A0}€";
 }
 
 /** Pantalla d'ajustos. */
@@ -94,7 +107,7 @@ function tractat_pantalla_dades(): void {
 	?>
 	<div class="wrap">
 		<h1><?php esc_html_e( 'Dades del Tractat', 'tractat-core' ); ?></h1>
-		<p><?php esc_html_e( 'Estes dades apareixen en el peu, la portada, la pàgina de contacte i el museu. Canvia-les ací i s\'actualitzaran pertot arreu.', 'tractat-core' ); ?></p>
+		<p><?php esc_html_e( 'Estes dades apareixen en el peu, la portada, la pàgina de contacte, el museu i les pàgines de socis i col·laboració. Canvia-les ací i s\'actualitzaran pertot arreu.', 'tractat-core' ); ?></p>
 		<form method="post" action="options.php">
 			<?php settings_fields( 'tractat_dades' ); ?>
 			<table class="form-table" role="presentation">
@@ -121,6 +134,8 @@ function tractat_pantalla_dades(): void {
  *
  * - tractat/dada   {"clau":"telefon"}   → una dada de la pantalla d'ajustos.
  * - tractat/compte {"clau":"cartells"}  → nombre real de peces de l'arxiu.
+ *
+ * Enmig d'una frase, la dada s'escriu amb un codi curt: [tractat_dada clau="quota_adult"].
  */
 add_action(
 	'init',
@@ -159,6 +174,9 @@ add_action(
 		);
 	}
 );
+
+/** La mateixa dada enmig d'una frase, en pàgines i notícies: [tractat_dada clau="quota_adult"]. */
+add_shortcode( 'tractat_dada', static fn( $a ) => esc_html( str_replace( "'", '’', tractat_dada( sanitize_key( $a['clau'] ?? '' ) ) ) ) );
 
 /** Un paràgraf vinculat a una dada buida no es mostra (ni l'etiqueta que l'acompanya en el mateix grup «dada»). */
 add_filter(

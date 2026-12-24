@@ -20,7 +20,7 @@
 	const buit = {
 		'tractat/molles': __( 'Molles de pa', 'tractat-almisra' ),
 	};
-	[ 'tractat/menu', 'tractat/molles', 'tractat/filtres', 'tractat/xarxes' ].forEach( ( nom ) => {
+	[ 'tractat/menu', 'tractat/molles', 'tractat/filtres', 'tractat/xarxes', 'tractat/manetes' ].forEach( ( nom ) => {
 		blocks.registerBlockType( nom, {
 			edit( props ) {
 				return el(

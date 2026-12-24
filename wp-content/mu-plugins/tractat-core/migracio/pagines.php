@@ -28,7 +28,7 @@ function tractat_pagines_noves(): array {
 		'arxiu/recull-de-premsa'                 => array( 'Recull de premsa', 'page-ample', "Articles i entrevistes sobre el Tractat d'Almisrà en Información, El Grat, Les Muntanyes i altres publicacions.", 'tractat_pagina_premsa' ),
 		'arxiu/altres'                           => array( 'Altres materials', 'page-ample', "Facsímils del Tractat d'Almisrà en llatí, valencià i castellà, gravats, motius decoratius i l'edifici de l'Associació.", 'tractat_pagina_altres' ),
 		'contacte'                               => array( 'Contacte', 'page-ample', "Escriu a l'Associació Cultural del Tractat d'Almisrà, telefona'ns o vine al Camp de Mirra.", 'tractat_pagina_contacte' ),
-		'contacte/collabora'                     => array( "Col·labora amb el Tractat d'Almisrà", '', "Fes-te amic o amiga del Tractat d'Almisrà amb una aportació anual de 12,44 €, en record de l'any de la signatura.", 'tractat_pagina_collabora' ),
+		'contacte/collabora'                     => array( "Col·labora amb el Tractat d'Almisrà", '', "Fes-te amic o amiga del Tractat d'Almisrà amb una aportació anual i ajuda a fer possible la representació del Camp de Mirra.", 'tractat_pagina_collabora' ),
 		'inscripcio-socis'                       => array( 'Fes-te soci o sòcia', '', "Sol·licita l'alta com a soci o sòcia de l'Associació Cultural del Tractat d'Almisrà. Només et demanem nom, correu i telèfon.", 'tractat_pagina_socis' ),
 		'mapa-web'                               => array( 'Mapa web', '', "Totes les pàgines, notícies, fitxes i cartells del web del Tractat d'Almisrà.", 'tractat_pagina_mapa' ),
 		'avis-legal'                             => array( 'Avís legal', '', "Titularitat, condicions d'ús i propietat intel·lectual del web del Tractat d'Almisrà.", 'tractat_pagina_avis' ),
@@ -52,10 +52,13 @@ function tractat_text_antic( string $cami, string $marca ): string {
 
 /** Portada. */
 function tractat_pagina_inici(): string {
-	$foto   = tractat_adjunt( '2019/01/01.jpg' );
-	$hero   = tb_h( "El Tractat d'Almisrà", 1 )
-		. tb_p( 'El Camp de Mirra, 1244. Teatre històric des de 1976.', array( 'className' => 'portada__lema' ) )
-		. tb_botons( array( array( 'Descobreix el Tractat', tractat_url( 'que-es-el-tractat-dalmisra' ) ), array( "Visita el Centre d'Interpretació", tractat_url( 'centre-dinterpretacio' ), 'outline' ) ) );
+	$foto   = tractat_art( 'comic-pacte', "Il·lustració de còmic de la representació: l'infant Alfons i Jaume I s'encaixen la mà davant del teló de barres" );
+	$hero   = tb_grup( tb_h( "El Tractat d'Almisrà", 1 ) . tb_din( 'tractat/manetes' ), array( 'className' => 'portada__titol' ) )
+		. tb_grup(
+			tb_p( "El pacte de dos corones, fet teatre pel Camp de Mirra. Cada 25 d'agost.", array( 'className' => 'portada__lema' ) )
+			. tb_botons( array( array( 'Descobreix el Tractat', tractat_url( 'que-es-el-tractat-dalmisra' ) ), array( "Visita el Centre d'Interpretació", tractat_url( 'centre-dinterpretacio' ), 'outline' ) ) ),
+			array( 'className' => 'portada__peu' )
+		);
 	$atr    = array(
 		'url'             => $foto ? wp_get_attachment_image_url( $foto, 'full' ) : '',
 		'id'              => $foto,
@@ -63,7 +66,7 @@ function tractat_pagina_inici(): string {
 		'dimRatio'        => 30,
 		'overlayColor'    => 'nit',
 		'isUserOverlayColor' => true,
-		'minHeight'       => 88,
+		'minHeight'       => 100,
 		'minHeightUnit'   => 'svh',
 		'contentPosition' => 'bottom left',
 		'sizeSlug'        => 'full',
@@ -73,7 +76,57 @@ function tractat_pagina_inici(): string {
 	$h      = tb(
 		'cover',
 		$atr,
-		'<div class="wp-block-cover alignfull has-custom-content-position is-position-bottom-left portada" style="min-height:88svh"><img class="wp-block-cover__image-background wp-image-' . $foto . ' size-full" alt="' . esc_attr( tractat_alt( $foto ) ) . '" src="' . esc_url( $atr['url'] ) . '" data-object-fit="cover"/><span aria-hidden="true" class="wp-block-cover__background has-nit-background-color has-background-dim-30 has-background-dim"></span><div class="wp-block-cover__inner-container">' . trim( $hero ) . '</div></div>'
+		'<div class="wp-block-cover alignfull has-custom-content-position is-position-bottom-left portada" style="min-height:100svh"><img class="wp-block-cover__image-background wp-image-' . $foto . ' size-full" alt="' . esc_attr( tractat_alt( $foto ) ) . '" src="' . esc_url( $atr['url'] ) . '" data-object-fit="cover"/><span aria-hidden="true" class="wp-block-cover__background has-nit-background-color has-background-dim-30 has-background-dim"></span><div class="wp-block-cover__inner-container">' . trim( $hero ) . '</div></div>'
+	);
+
+	// La història en vinyetes. El text ix de la pàgina «Què és el Tractat d'Almisrà?».
+	$vinyetes = array(
+		array( 'comic-1-xativa', 'El castell de Xàtiva dalt de la serra i, al peu, la vila emmurallada i les tendes del setge', '', 'Hivern de 1244. El castell i la vila de Xàtiva estan assetjats.' ),
+		array( 'comic-2-castella', "Soldats d'esquena amb llances i banderes de Castella davant d'un castell, al capvespre", '', "Forces castellanes s'apoderen de Moixent i Énguera, de la jurisdicció de Xàtiva." ),
+		array( 'comic-3-almisra', "El castell d'Almisrà de nit, entre una tenda amb la senyera i una altra amb la bandera de Castella", '', "Els dos mandataris acorden una entrevista al castell fronterer d'Almisrà." ),
+		array( 'comic-4-jaume-i', 'Primer pla de Jaume I amb la corona i les barres al pit', 'vinyeta--globus', '«E que ho sàpiga tothom:<br>qui en Xàtiva volrà entrar<br>sobre nós e nostres hòmens<br>ben cert que haurà de passar!»' ),
+		array( 'comic-5-violant', "La reina Violant i el rei, d'esquena, davant d'un finestral gòtic amb el campament al fons", '', 'La reina Violant intervé per la concòrdia.' ),
+		array( 'comic-6-tractat', "Primer pla de l'encaixada entre l'infant Alfons i Jaume I, que porta el document del Tractat", '', "26 de març de 1244, vespra del Diumenge de Rams: se signa el Tractat d'Almisrà." ),
+	);
+	$tira     = '';
+	foreach ( $vinyetes as [ $nom, $alt, $classe, $text ] ) {
+		$tira .= tb_img( '', array( 'id' => tractat_art( $nom, $alt ), 'alt' => $alt, 'classe' => trim( 'vinyeta ' . $classe ), 'peu' => $text ) );
+	}
+	$h .= tb_franja(
+		'franja--comic',
+		tb_grup(
+			tb_h( 'El pacte de 1244, en vinyetes' )
+			. tb_p( "El Tractat d'Almisrà està considerat un dels pactes medievals més rellevants entre els dos antics estats peninsulars de Castella i la Corona d'Aragó." ),
+			array( 'align' => 'wide', 'className' => 'franja__cap' )
+		)
+		. tb_grup( $tira, array( 'align' => 'wide', 'className' => 'vinyetes' ) )
+		. tb_grup(
+			tb_p( "Recreació il·lustrada. Els versos de Jaume I són de l'obra que es representa al Camp de Mirra.", array( 'className' => 'vinyetes__nota' ) )
+			. tb_botons( array( array( 'Llig tota la història', tractat_url( 'que-es-el-tractat-dalmisra' ) ), array( 'Mig segle de representacions', tractat_url( 'la-nostra-historia' ), 'outline' ) ) ),
+			array( 'align' => 'wide', 'className' => 'franja__peu' )
+		)
+	);
+
+	$h .= tb_franja(
+		'franja--corones',
+		tb_grup(
+			tb_h( 'Dos corones, cara a cara' ) . tb_p( 'Darrere de cada personatge hi ha una persona que fa possible la representació.' ),
+			array( 'align' => 'wide', 'className' => 'franja__cap' )
+		)
+		. tb_grup( tractat_consulta_corona( 'corona-darago', "Corona d'Aragó" ) . tractat_consulta_corona( 'corona-de-castella', 'Corona de Castella' ), array( 'align' => 'wide', 'className' => 'corones' ) )
+		. tb_grup( tb_botons( array( array( "Coneix tot l'elenc", tractat_url( 'qui-ho-fem' ) ) ) ), array( 'align' => 'wide', 'className' => 'franja__peu' ) ),
+		'nit',
+		'paper'
+	);
+
+	$h .= tb_franja(
+		'franja--segell',
+		tb_grup(
+			tb_cita( array( '«Que el rei En Jaume,', 'per si e pels seus successors,', 'arbitra, concedeix e determina', "a l'esmentat infant N'Alfons,", 'e als seus successors,', 'a perpetuïtat…»' ), "Jaume I, en l'obra que es representa al Camp de Mirra" )
+			. tb_botons( array( array( 'On quedà la frontera', tractat_url( 'que-es-el-tractat-dalmisra' ), 'outline' ) ) ),
+			array( 'align' => 'wide', 'className' => 'segell__text' )
+		)
+		. tb_img( 'Fons-Tractat-Galeria.jpg', array( 'mida' => 'full', 'classe' => 'gravat', 'alt' => 'Gravat en forma de segell amb la signatura del Tractat: els reis, les banderes i el campament' ) )
 	);
 
 	$h .= tb_franja(
@@ -82,12 +135,12 @@ function tractat_pagina_inici(): string {
 			array(
 				array( tb_img( 'Tractat-Almisrà-Camp-de-Mirra.png', array( 'mida' => 'large', 'classe' => 'emblema' ) ), '38%' ),
 				array(
-					tb_h( 'Una frontera pactada en 1244' )
+					tb_h( "La representació, cada 25 d'agost" )
 					. tb_p( "El Camp de Mirra celebra cada any la representació d'un fet històric esdevingut ací: el tractat que subscrigueren Jaume I, rei de catalans i aragonesos, i l'infant Alfons de Castella i Lleó, en nom del seu pare, Ferran III.", array( 'className' => 'is-style-entrada' ) )
 					. tb_video( 'https://vimeo.com/137372841' )
 					. tb_botons(
 						array(
-							array( 'Què és el Tractat', tractat_url( 'que-es-el-tractat-dalmisra' ), 'outline' ),
+							array( 'Fotos de la representació', tractat_url( 'arxiu/les-fotos-del-tractat-dalmisra' ), 'outline' ),
 							array( 'La nostra història', tractat_url( 'la-nostra-historia' ), 'outline' ),
 							array( 'Qui ho fem', tractat_url( 'qui-ho-fem' ), 'outline' ),
 						)
@@ -99,15 +152,28 @@ function tractat_pagina_inici(): string {
 		)
 	);
 
+	$cartells = '';
+	foreach ( array( '1976' => 'Pedro Marco', '1980' => 'Rafael Guarinos Blanes', '1990' => 'Josep Navarro Ferrero', '2003' => 'Antoni Miró', '2015' => 'Sergi Gómez i Soler i Juanjo Alcaide', '2026' => 'Jesús Guillem Gisbert' ) as $any => $autor ) {
+		$cartells .= tb_img(
+			$any . '.jpg',
+			array(
+				'mida'   => 'medium_large',
+				'peu'    => "<strong>$any</strong><br>$autor",
+				'enllac' => tractat_url( 'arxiu/cartelleria/' . $any ),
+				'alt'    => "Cartell del Tractat d'Almisrà $any, obra de $autor",
+			)
+		);
+	}
 	$h .= tb_franja(
-		'franja--corones',
+		'franja--arxiu',
 		tb_grup(
-			tb_h( 'Qui ho fem' ) . tb_p( 'Les dues corones del pacte, cara a cara. Darrere de cada personatge hi ha una persona que fa possible la representació.' ),
+			tb_h( 'Mig segle de cartells' )
+			. tb_p( "La col·lecció reunix els cartells que han anunciat el Tractat des de 1976. Segons Sergi Gómez i Soler, mai no s'ha fet cap concurs i cap artista no ha cobrat per la seua obra." ),
 			array( 'align' => 'wide', 'className' => 'franja__cap' )
 		)
-		. tb_grup( tractat_consulta_corona( 'corona-darago', "Corona d'Aragó" ) . tractat_consulta_corona( 'corona-de-castella', 'Corona de Castella' ), array( 'align' => 'wide', 'className' => 'corones' ) )
-		. tb_grup( tb_botons( array( array( "Coneix tot l'elenc", tractat_url( 'qui-ho-fem' ), 'outline' ) ) ), array( 'align' => 'wide' ) ),
-		'umber',
+		. tb_grup( $cartells, array( 'align' => 'wide', 'className' => 'paret-cartells' ) )
+		. tb_grup( tb_botons( array( array( 'Mira tota la cartelleria', tractat_url( 'arxiu/cartelleria' ), 'or' ) ) ), array( 'align' => 'wide', 'className' => 'franja__peu' ) ),
+		'sang',
 		'paper'
 	);
 
@@ -120,34 +186,14 @@ function tractat_pagina_inici(): string {
 		'paper'
 	);
 
-	$cartells = '';
-	foreach ( array( '1976' => 'Pedro Marco', '1980' => 'Rafael Guarinos Blanes', '2026' => 'Jesús Guillem Gisbert' ) as $any => $autor ) {
-		$cartells .= tb_img(
-			$any . '.jpg',
-			array(
-				'mida'   => 'medium_large',
-				'peu'    => "$any, $autor",
-				'enllac' => tractat_url( 'arxiu/cartelleria/' . $any ),
-				'alt'    => "Cartell del Tractat d'Almisrà $any, obra de $autor",
-			)
-		);
-	}
 	$h .= tb_franja(
-		'franja--arxiu',
-		tb_cols(
-			array(
-				array(
-					tb_cita( array( '«Heus ací els personatges', 'que en aquells llunyans moments', 'foren els protagonistes', "d'uns ben memorables fets.", 'Ara reviuran de nou', "aquells succeïts d'Almiçra,", 'que feren una gran pàgina', "de la història d'esta vila.»" ) )
-					. tb_h( 'Mig segle de cartells' )
-					. tb_p( "La col·lecció reunix els cartells que han anunciat el Tractat des de 1976. Segons Sergi Gómez i Soler, mai no s'ha fet cap concurs i cap artista no ha cobrat per la seua obra." )
-					. tb_botons( array( array( 'Mira tota la cartelleria', tractat_url( 'arxiu/cartelleria' ) ) ) ),
-					'42%',
-				),
-				array( tb_grup( $cartells, array( 'className' => 'trio-cartells' ) ), '58%' ),
-			),
-			array( 'align' => 'wide' )
-		),
-		'pergami-fosc'
+		'franja--imatges',
+		tb_grup(
+			tb_h( 'Imatges de la representació' ) . tb_p( '<a href="' . esc_url( tractat_url( 'arxiu/les-fotos-del-tractat-dalmisra' ) ) . '">Totes les fotos</a>' ),
+			array( 'align' => 'wide', 'className' => 'franja__cap franja__cap--fila' )
+		) . tb_galeria( tractat_fotos_portada(), 'galeria-portada', 4 ),
+		'nit',
+		'paper'
 	);
 
 	$h .= tb_franja(
@@ -167,23 +213,13 @@ function tractat_pagina_inici(): string {
 		)
 	);
 
-	$h .= tb_franja(
-		'franja--imatges',
-		tb_grup(
-			tb_h( 'Imatges de la representació' ) . tb_p( '<a href="' . esc_url( tractat_url( 'arxiu/les-fotos-del-tractat-dalmisra' ) ) . '">Totes les fotos</a>' ),
-			array( 'align' => 'wide', 'className' => 'franja__cap franja__cap--fila' )
-		) . tb_galeria( tractat_fotos_portada(), 'galeria-portada', 4 )
-		. tb_img( 'Fons-Tractat-Galeria.jpg', array( 'mida' => 'large', 'classe' => 'marca-aigua', 'alt' => '' ) ),
-		'nit',
-		'paper'
-	);
-
 	// Només es mostra si el plugin de Mailchimp (MC4WP) està actiu: vegeu tractat_amaga_butlleti().
 	$form = get_posts( array( 'post_type' => 'mc4wp-form', 'numberposts' => 1, 'fields' => 'ids' ) );
 	if ( $form ) {
 		$h .= tb_franja(
 			'franja--butlleti',
-			tb_grup(
+			tb_img( 'Subscriute.png', array( 'mida' => 'full', 'classe' => 'butlleti__pergami', 'alt' => '' ) )
+			. tb_grup(
 				tb_h( 'Subscriu-te al butlletí' )
 				. tb_p( "Rebràs per correu les notícies del Tractat d'Almisrà. Pots donar-te de baixa quan vulgues." )
 				. tb( 'shortcode', array(), '[mc4wp_form id="' . $form[0] . '"]' ),
@@ -283,8 +319,10 @@ function tractat_consulta_noticies(): string {
 function tractat_pagina_que_es(): string {
 	return tb_p( "La representació anual del Tractat, que té lloc al Camp de Mirra cada 25 d'agost, a més de ser possiblement l'única mostra de teatre històric de tot el País Valencià, té una transcendència molt important per a la història dels valencians d'estes comarques.", array( 'className' => 'is-style-entrada' ) )
 	. tb_p( "El Tractat d'Almisrà està considerat un dels pactes medievals més rellevants entre els dos antics estats peninsulars de Castella i la Corona d'Aragó. I encara adquirix més importància perquè va establir la primera frontera estable pel sud de l'antic Regne de València." )
+	. tb_img( 'Tractat-Almisrà-1984.png', array( 'mida' => 'full', 'align' => 'right', 'classe' => 'lamina', 'alt' => 'Composició geomètrica en forma de flor amb els colors i els escuts de les dos corones', 'peu' => 'Cartell de 1984, de Mario Martínez Francés.' ) )
 	. tb_h( 'Xàtiva, el motiu del conflicte' )
 	. tb_p( "Mentre s'assetjava el castell i la vila de Xàtiva, a l'hivern de 1244, un contingent de forces castellanes comandades pel cavaller Pedro Núñez de Guzmán s'apoderava de les viles de Moixent i Énguera, que pertanyien a la jurisdicció de Xàtiva. El conflicte es va agreujar quan es descobrí un espia de la part castellana que pretenia negociar secretament amb els musulmans l'entrega de Xàtiva a l'infant de Castella." )
+	. tb_img( 'Tractat-Almisrà-1989.png', array( 'mida' => 'full', 'align' => 'right', 'classe' => 'lamina', 'alt' => "Auca de 1989 amb els dos reis a cavall, el castell, l'entrevista i la signatura, davall del rètol «Any MCCXLIV»", 'peu' => 'Cartell de 1989, de Francesc Gascón Navarro.' ) )
 	. tb_h( "L'entrevista al castell d'Almisrà" )
 	. tb_p( "Estos altercats fan reaccionar els dos mandataris, que acorden una entrevista al castell fronterer d'Almisrà a les darreries del mes de març. En les converses, la indignació de Jaume I arriba a l'extrem quan els emissaris de l'infant li diuen que Xàtiva es rendirà a les forces castellanes." )
 	. tb_cita( array( '«E que ho sàpiga tothom:', 'qui en Xàtiva volrà entrar', 'sobre nós e nostres hòmens', 'ben cert que haurà de passar!»' ) )
@@ -344,7 +382,7 @@ function tractat_pagina_historia(): string {
 			array( '2026', tb_enllac_post( 'el-tractat-fa-la-seua-posada-de-llarg-el-25-dagost-amb-la-celebracio-del-seu-50-aniversari', '50 aniversari de la representació' ) . ". El 22 de març se celebra el " . tb_enllac_post( 'desenes-de-persones-participen-en-els-actes-commemoratius-del-tractat-i-en-el-i-aplec-dalmisra', "I Aplec d'Almisrà" ) . '.' ),
 		)
 	)
-	. tb_frontera()
+	. tb_img( 'Festes-Camp-Mirra-Cartell-78.jpg', array( 'mida' => 'full', 'align' => 'full', 'classe' => 'banda', 'alt' => "Representació del Tractat en la foto del cartell de 1978: els dos reis s'encaixen la mà davant de la cort" ) )
 	. ( $text ? tb_h( "La història contada des de dins" ) . tb_de_text( $text ) : '' )
 	. tb_cita( array( '«Feu allò que més us plaga', 'que nós tenim decidit:', 'alçar el camp en un punt', 'e seguir nostre camí»' ) )
 	. tb_de_text( $text2 )
@@ -357,6 +395,7 @@ function tractat_pagina_historia(): string {
 function tractat_pagina_camp(): string {
 	return tb_p( "El Camp de Mirra és un municipi del País Valencià que pertany a la comarca de l'Alcoià i la Vall de Biar. Ací se signà el Tractat d'Almisrà en 1244 i ací es representa cada estiu.", array( 'className' => 'is-style-entrada' ) )
 	. tb_img( 'Campet.jpg', array( 'mida' => 'large', 'align' => 'wide' ) )
+	. tb_img( 'PERGAMI-TRACTAT-2005-CAMP-DE-MIRRA.png', array( 'mida' => 'full', 'align' => 'right', 'classe' => 'lamina', 'alt' => "Casc amb un drac alat damunt d'un mapa antic, dibuixat sobre pergamí", 'peu' => 'Pergamí de 2005.' ) )
 	. tb_h( 'Un passeig pel poble' )
 	. tb_p( "Al recinte urbà es conserven alguns elements d'arquitectura rural interessants: cases-masos fortificades dels segles XVI i XVII, com la Torre dels Marco o la casa de llaurança dels Colomer, i la residencial dels Ferrís López. En el conjunt de cases que formaven el Parador es troba hui el Centre Municipal de Cultura." )
 	. tb_p( "També cal destacar la casa amb jardí del número 4 del carrer Arxipreste Ferrandis i la de llaurança, d'arquitectura popular del segle XVIII, del número 5 del mateix carrer, així com la senyorial modernista del número 6 de la plaça de l'Església. Pel camí vell cap a la Canyada hi ha masos de llaurança grans que recorden l'esplendor agrícola dels segles XVIII i XIX, com el caseriu de Taboné, la Casa dels Solers, la del Pi, la de les Monges, Penyetes i Casa Fonda." )
@@ -532,7 +571,7 @@ function tractat_pagina_contacte(): string {
 function tractat_pagina_collabora(): string {
 	return tb_p( "Per a fer-te amic o amiga de l'Associació Cultural del Tractat d'Almisrà només cal fer un ingrés anual al compte de l'Associació.", array( 'className' => 'is-style-entrada' ) )
 	. tb_grup(
-		tb_grup( tb_h( 'Aportació voluntària', 3, array( 'className' => 'dada__nom' ) ) . tb_p( "12,44 € a l'any" ), array( 'className' => 'dada' ) )
+		tb_dada_pratica( 'Aportació voluntària, a l’any', 'aportacio_amics' )
 		. tb_grup( tb_h( 'Concepte', 3, array( 'className' => 'dada__nom' ) ) . tb_p( 'Amics del Tractat' ), array( 'className' => 'dada' ) )
 		. tb_dada_pratica( 'Compte (Banc Sabadell)', 'iban' ),
 		array( 'className' => 'dades dades--marc' )
@@ -549,8 +588,8 @@ function tractat_pagina_socis(): string {
 	return tb_p( "Ompli esta sol·licitud i et contactarem per a completar l'alta. Per seguretat, ací no et demanem ni el DNI ni cap dada bancària.", array( 'className' => 'is-style-entrada' ) )
 	. tb_h( 'Quotes anuals' )
 	. tb_grup(
-		tb_grup( tb_h( 'Persones adultes', 3, array( 'className' => 'dada__nom' ) ) . tb_p( '26,03 €' ), array( 'className' => 'dada' ) )
-		. tb_grup( tb_h( 'Jóvens', 3, array( 'className' => 'dada__nom' ) ) . tb_p( '12,44 €' ), array( 'className' => 'dada' ) )
+		tb_dada_pratica( 'Persones adultes', 'quota_adult' )
+		. tb_dada_pratica( 'Jóvens', 'quota_jove' )
 		. tb_dada_pratica( "Compte de l'Associació", 'iban' ),
 		array( 'className' => 'dades dades--marc' )
 	)
@@ -644,7 +683,7 @@ function tractat_pagina_cookies(): string {
 
 /** Fotos que ixen en la portada. */
 function tractat_fotos_portada(): array {
-	return array( '2019/01/03.jpg', '2019/01/29.jpg', '2019/01/17.jpg', '2019/01/06.jpg' );
+	return array( '2019/01/17.jpg', '2019/01/03.jpg', '2019/01/29.jpg', '2019/01/06.jpg', '2019/01/15.jpg', '2019/01/22.jpg' );
 }
 
 /** Text de presentació de «Qui ho fem», compartit com a patró. */

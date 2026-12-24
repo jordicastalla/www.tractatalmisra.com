@@ -18,12 +18,14 @@
 			"palette": [
 				{ "slug": "pergami", "name": "Pergamí", "color": "#f2e0c8" },
 				{ "slug": "pergami-fosc", "name": "Pergamí fosc", "color": "#e8d3b6" },
-				{ "slug": "paper", "name": "Paper", "color": "#faf3e8" },
+				{ "slug": "paper", "name": "Paper", "color": "#f9efde" },
 				{ "slug": "tinta", "name": "Tinta", "color": "#1e1915" },
 				{ "slug": "tinta-suau", "name": "Tinta suau", "color": "#3a3028" },
 				{ "slug": "nit", "name": "Nit", "color": "#120f12" },
 				{ "slug": "umber", "name": "Terra", "color": "#2d2321" },
 				{ "slug": "borgonya", "name": "Borgonya", "color": "#5e2124" },
+				{ "slug": "sang", "name": "Roig del segell", "color": "#7a2329" },
+				{ "slug": "or-clar", "name": "Or clar (sobre fons foscos)", "color": "#e6ba6b" },
 				{ "slug": "or", "name": "Or (filets; mai per a text sobre pergamí)", "color": "#bd8d51" },
 				{ "slug": "or-tinta", "name": "Or per a text", "color": "#7a5220" }
 			]
@@ -49,7 +51,12 @@
 			"fontFamilies": [
 				{
 					"slug": "titulars",
-					"name": "Texturina",
+					"name": "Lletra del Tractat (títols)",
+					"fontFamily": "\"Tractat Camp de Mirra\", Texturina, \"Texturina reserva\", \"Times New Roman\", serif"
+				},
+				{
+					"slug": "retols",
+					"name": "Texturina (subtítols, menú i botons)",
 					"fontFamily": "Texturina, \"Texturina reserva\", \"Times New Roman\", serif",
 					"fontFace": [
 						{ "fontFamily": "Texturina", "fontWeight": "500 700", "fontStyle": "normal", "fontDisplay": "swap", "src": [ "file:./assets/fonts/texturina-titols-wght-normal.woff2" ], "unicodeRange": "U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD" },
@@ -58,12 +65,20 @@
 				},
 				{
 					"slug": "cos",
-					"name": "Source Sans 3",
-					"fontFamily": "\"Source Sans 3\", \"Source Sans reserva\", Arial, sans-serif",
+					"name": "Alegreya",
+					"fontFamily": "Alegreya, \"Alegreya reserva\", Georgia, serif",
 					"fontFace": [
-						{ "fontFamily": "Source Sans 3", "fontWeight": "200 900", "fontStyle": "normal", "fontDisplay": "swap", "src": [ "file:./assets/fonts/source-sans-3-latin-wght-normal.woff2" ], "unicodeRange": "U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD" },
-						{ "fontFamily": "Source Sans 3", "fontWeight": "200 900", "fontStyle": "italic", "fontDisplay": "swap", "src": [ "file:./assets/fonts/source-sans-3-latin-wght-italic.woff2" ], "unicodeRange": "U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD" },
-						{ "fontFamily": "Source Sans 3", "fontWeight": "200 900", "fontStyle": "normal", "fontDisplay": "swap", "src": [ "file:./assets/fonts/source-sans-3-latin-ext-wght-normal.woff2" ], "unicodeRange": "U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF" }
+						{ "fontFamily": "Alegreya", "fontWeight": "400 700", "fontStyle": "normal", "fontDisplay": "swap", "src": [ "file:./assets/fonts/alegreya-wght-normal.woff2" ], "unicodeRange": "U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD" },
+						{ "fontFamily": "Alegreya", "fontWeight": "400 700", "fontStyle": "italic", "fontDisplay": "swap", "src": [ "file:./assets/fonts/alegreya-wght-italic.woff2" ], "unicodeRange": "U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD" },
+						{ "fontFamily": "Alegreya", "fontWeight": "400 700", "fontStyle": "normal", "fontDisplay": "swap", "src": [ "file:./assets/fonts/alegreya-latin-ext-wght-normal.woff2" ], "unicodeRange": "U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF" }
+					]
+				},
+				{
+					"slug": "comic",
+					"name": "Còmic (cartel·les i globus)",
+					"fontFamily": "\"Caveat Brush\", \"Comic Sans MS\", cursive",
+					"fontFace": [
+						{ "fontFamily": "Caveat Brush", "fontWeight": "400", "fontStyle": "normal", "fontDisplay": "swap", "src": [ "file:./assets/fonts/caveat-brush-latin.woff2" ] }
 					]
 				},
 				{
@@ -76,12 +91,12 @@
 				}
 			],
 			"fontSizes": [
-				{ "slug": "petita", "name": "Petita", "size": "0.9375rem", "fluid": false },
-				{ "slug": "base", "name": "Normal", "size": "1.125rem", "fluid": false },
-				{ "slug": "entrada", "name": "Entrada", "size": "1.4rem", "fluid": { "min": "1.25rem", "max": "1.5rem" } },
+				{ "slug": "petita", "name": "Petita", "size": "1.0625rem", "fluid": false },
+				{ "slug": "base", "name": "Normal", "size": "1.25rem", "fluid": false },
+				{ "slug": "entrada", "name": "Entrada", "size": "1.6rem", "fluid": { "min": "1.4rem", "max": "1.7rem" } },
 				{ "slug": "titol-3", "name": "Títol 3", "size": "1.5rem", "fluid": { "min": "1.3rem", "max": "1.55rem" } },
-				{ "slug": "titol-2", "name": "Títol 2", "size": "2.5rem", "fluid": { "min": "1.85rem", "max": "2.75rem" } },
-				{ "slug": "titol-1", "name": "Títol 1", "size": "4rem", "fluid": { "min": "2.4rem", "max": "4.25rem" } },
+				{ "slug": "titol-2", "name": "Títol 2", "size": "3.4rem", "fluid": { "min": "2.3rem", "max": "3.75rem" } },
+				{ "slug": "titol-1", "name": "Títol 1", "size": "5rem", "fluid": { "min": "2.9rem", "max": "5.75rem" } },
 				{ "slug": "portada", "name": "Portada", "size": "7rem", "fluid": { "min": "3.1rem", "max": "7.25rem" } }
 			]
 		},
@@ -92,7 +107,7 @@
 	},
 	"styles": {
 		"color": { "background": "var:preset|color|pergami", "text": "var:preset|color|tinta" },
-		"typography": { "fontFamily": "var:preset|font-family|cos", "fontSize": "var:preset|font-size|base", "lineHeight": "1.6" },
+		"typography": { "fontFamily": "var:preset|font-family|cos", "fontSize": "var:preset|font-size|base", "lineHeight": "1.55" },
 		"spacing": {
 			"blockGap": "1.25rem",
 			"padding": { "left": "clamp(1.25rem, 4vw, 3rem)", "right": "clamp(1.25rem, 4vw, 3rem)", "top": "0", "bottom": "0" }
@@ -105,15 +120,15 @@
 			"heading": {
 				"typography": { "fontFamily": "var:preset|font-family|titulars", "fontWeight": "600", "lineHeight": "1.12" }
 			},
-			"h1": { "typography": { "fontSize": "var:preset|font-size|titol-1", "fontWeight": "650", "lineHeight": "1.04", "letterSpacing": "-0.015em" } },
-			"h2": { "typography": { "fontSize": "var:preset|font-size|titol-2", "letterSpacing": "-0.01em" } },
-			"h3": { "typography": { "fontSize": "var:preset|font-size|titol-3", "lineHeight": "1.2" } },
-			"h4": { "typography": { "fontSize": "var:preset|font-size|titol-3", "lineHeight": "1.2" } },
+			"h1": { "typography": { "fontSize": "var:preset|font-size|titol-1", "fontWeight": "600", "lineHeight": "1.02" } },
+			"h2": { "typography": { "fontSize": "var:preset|font-size|titol-2", "lineHeight": "1.06" } },
+			"h3": { "typography": { "fontFamily": "var:preset|font-family|retols", "fontSize": "var:preset|font-size|titol-3", "lineHeight": "1.2" } },
+			"h4": { "typography": { "fontFamily": "var:preset|font-family|retols", "fontSize": "var:preset|font-size|titol-3", "lineHeight": "1.2" } },
 			"button": {
-				"color": { "background": "var:preset|color|borgonya", "text": "var:preset|color|paper" },
-				"border": { "radius": "2px", "width": "1px", "style": "solid", "color": "var:preset|color|borgonya" },
-				"typography": { "fontFamily": "var:preset|font-family|cos", "fontSize": "var:preset|font-size|base", "fontWeight": "600", "lineHeight": "1.3", "textDecoration": "none" },
-				"spacing": { "padding": { "top": "0.8rem", "bottom": "0.8rem", "left": "1.4rem", "right": "1.4rem" } },
+				"color": { "background": "var:preset|color|sang", "text": "var:preset|color|paper" },
+				"border": { "radius": "0", "width": "1px", "style": "solid", "color": "var:preset|color|sang" },
+				"typography": { "fontFamily": "var:preset|font-family|retols", "fontSize": "1.125rem", "fontWeight": "600", "lineHeight": "1.3", "textDecoration": "none" },
+				"spacing": { "padding": { "top": "0.8rem", "bottom": "0.8rem", "left": "1.6rem", "right": "1.6rem" } },
 				":hover": { "color": { "background": "var:preset|color|tinta", "text": "var:preset|color|paper" }, "border": { "color": "var:preset|color|tinta" } },
 				":focus": { "color": { "background": "var:preset|color|tinta", "text": "var:preset|color|paper" } }
 			},

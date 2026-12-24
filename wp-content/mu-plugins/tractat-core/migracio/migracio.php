@@ -59,6 +59,43 @@ function tractat_crea( string $clau, array $post, array $metes = array() ): int 
 }
 
 /**
+ * Il·lustració de còmic (carpeta art/) passada a la Galeria una sola vegada. Així es pot canviar des de
+ * l'editor com qualsevol altra imatge.
+ */
+function tractat_art( string $nom, string $alt ): int {
+	$r = tractat_registre();
+	$c = 'art:' . $nom;
+	if ( isset( $r['creats'][ $c ] ) && wp_attachment_is_image( $r['creats'][ $c ] ) ) {
+		return $r['creats'][ $c ];
+	}
+	$origen = __DIR__ . '/art/' . $nom . '.webp';
+	$pujat  = is_readable( $origen ) ? wp_upload_bits( $nom . '.webp', null, file_get_contents( $origen ) ) : array( 'error' => 'no hi és' ); // phpcs:ignore WordPress.WP.AlternativeFunctions
+	if ( ! empty( $pujat['error'] ) ) {
+		throw new RuntimeException( esc_html( $c . ': ' . $pujat['error'] ) );
+	}
+	$id = wp_insert_attachment(
+		array(
+			'post_title'     => str_replace( '-', ' ', $nom ),
+			'post_mime_type' => 'image/webp',
+			'post_status'    => 'inherit',
+		),
+		$pujat['file'],
+		0,
+		true
+	);
+	if ( is_wp_error( $id ) ) {
+		throw new RuntimeException( esc_html( $c . ': ' . $id->get_error_message() ) );
+	}
+	require_once ABSPATH . 'wp-admin/includes/image.php';
+	wp_update_attachment_metadata( $id, wp_generate_attachment_metadata( $id, $pujat['file'] ) );
+	update_post_meta( $id, '_wp_attachment_image_alt', wp_slash( $alt ) );
+	$r                 = tractat_registre();
+	$r['creats'][ $c ] = $id;
+	tractat_desa_registre( $r );
+	return $id;
+}
+
+/**
  * wp_update_post() conservant la plantilla de la pàgina. WordPress la canvia per «default» si el tema
  * actiu no la coneix, i ací es treballa amb pàgines de dos temes.
  */

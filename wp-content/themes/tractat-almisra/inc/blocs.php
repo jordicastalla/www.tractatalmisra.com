@@ -38,6 +38,7 @@ add_action(
 		);
 		register_block_type( 'tractat/molles', $comu + array( 'title' => __( 'Molles de pa', 'tractat-almisra' ), 'icon' => 'arrow-right-alt2', 'render_callback' => 'tractat_bloc_molles' ) );
 		register_block_type( 'tractat/xarxes', $comu + array( 'title' => __( 'Xarxes del Tractat', 'tractat-almisra' ), 'icon' => 'share', 'render_callback' => 'tractat_bloc_xarxes' ) );
+		register_block_type( 'tractat/manetes', $comu + array( 'title' => __( 'Les dos mans del pacte', 'tractat-almisra' ), 'icon' => 'heart', 'render_callback' => 'tractat_bloc_manetes' ) );
 		register_block_type(
 			'tractat/filtres',
 			$comu + array(

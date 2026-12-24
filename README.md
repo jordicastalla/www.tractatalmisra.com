@@ -33,6 +33,8 @@ Amb WP-CLI: `wp tractat prepara`, `wp tractat imatges`, `wp tractat publica`, `w
 - **Persona de l'elenc:** Qui ho fem → Afig una persona. El retrat és la imatge destacada. El personatge, els anys i l'estat es posen al costat. Si algú ja no hi participa, trieu «Històric» i no l'esborreu.
 - **Cartell nou:** Cartells → Afig un cartell. El títol és l'any. Trieu-ne l'autoria i la imatge. L'arxiu, els filtres i el comptador s'actualitzen sols.
 - **Telèfon, horari, compte, xarxes:** Ajustos → Dades del Tractat. Canvien alhora en la portada, el peu, el museu i les dades per a Google.
+- **Quota de soci, quota jove i aportació d'amics:** també en Ajustos → Dades del Tractat. En canviar-les s'actualitzen soles en «Fes-te soci» i «Col·labora». Per a posar-les en un altre text, useu el codi curt `[tractat_dada clau="quota_adult"]` (o `quota_jove`, `aportacio_amics`).
+- **Vinyetes i coberta de la portada:** són imatges de la Galeria (`comic-…`). En l'editor, premeu la imatge i «Reemplaça». El text de cada cartel·la és el peu de la imatge.
 - **Menú:** Aparença → Editor → Navegació.
 - **Textos compartits** (introducció de l'elenc, Comissió Consultiva, assaig de la cartelleria, peu): Aparença → Editor → Patrons.
 - **Vídeos:** apegueu l'enllaç de YouTube o Vimeo en una línia. No es connecta amb YouTube o Vimeo fins que la persona prem «Reprodueix».
@@ -44,11 +46,13 @@ Amb WP-CLI: `wp tractat prepara`, `wp tractat imatges`, `wp tractat publica`, `w
 - Els estils van dins de la pàgina (`styles_inline_size_limit` en `inc/recursos.php`): cap fitxer CSS bloqueja la vista.
 - Els títols usen un retall de Texturina amb els pesos del 500 al 700. Un pes fora d'eixe interval no es veurà bé.
 - L'or `#bd8d51` és per a filets i fons foscos. Com a text sobre pergamí no arriba al contrast AA; useu `or-tinta`.
-- L'ornament és un i prou: la línia de frontera, doble filet amb el rombe de l'emblema.
+- La portada és una pàgina de còmic: coberta il·lustrada, sis vinyetes (`.vinyetes`) i cartel·les amb la lletra `comic`. Els carrers en diagonal es fan amb `clip-path` en `portada.css`.
+- Les il·lustracions són en `mu-plugins/tractat-core/migracio/art/` i l'assistent les passa a la Galeria una sola vegada. El teló i el campament del peu són en `assets/img/` del tema.
+- **La lletra dels títols no va en este repositori.** `tractat-campmirra.woff2` (la que ja usava el web, «Crusades», © Fontsmith) té drets reservats i està en `.gitignore`. Si el fitxer és en `assets/fonts/`, el tema l'usa; si no, els títols ixen en Texturina. No s'ha pogut confirmar cap llicència lliure: comproveu que l'Associació en té permís d'ús.
 - Les funcions porten el prefix `tractat_`. El text va escapat i és traduïble.
 - Res no depén d'ID numèrics: tot es resol per *slug* o nom de fitxer.
 - Este repositori és públic: no hi pugeu l'exportació XML ni dades bancàries o personals.
 
 ## Llicències
 
-Codi: GPL-2.0-or-later. Fonts (Texturina, Source Sans 3 i Tangerine): SIL Open Font License, amb la llicència en `assets/fonts/`.
+Codi: GPL-2.0-or-later. Fonts (Texturina, Alegreya, Tangerine i Caveat Brush): SIL Open Font License, amb la llicència en `assets/fonts/`. Les il·lustracions de la coberta i de les vinyetes 4 i 6 estan fetes a partir de la foto `01.jpg` de l'Associació; la resta són dibuixos nous.

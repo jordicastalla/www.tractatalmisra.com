@@ -14,7 +14,7 @@
 .tractat-mapa{box-sizing:border-box;padding:clamp(1.5rem,4vw,2.5rem);background:var(--wp--preset--color--pergami);border:1px solid var(--filet)}
 .tractat-mapa.es-obert{padding:0;border:0}
 .tractat-mapa p{margin:0}
-.tractat-mapa__adreca{font-family:var(--wp--preset--font-family--titulars);font-size:var(--wp--preset--font-size--titol-3);font-weight:600;line-height:1.25}
+.tractat-mapa__adreca{font-family:var(--wp--preset--font-family--retols);font-size:var(--wp--preset--font-size--titol-3);font-weight:600;line-height:1.25}
 .tractat-mapa__accions{display:flex;flex-wrap:wrap;gap:.75rem 1.5rem;align-items:center;margin-block:1.25rem!important}
 .tractat-mapa__boto{cursor:pointer}
 .tractat-mapa__nota{font-size:var(--wp--preset--font-size--petita);color:var(--wp--preset--color--tinta-suau)}

@@ -27,12 +27,15 @@ add_filter( 'feed_links_show_comments_feed', '__return_false' );
 add_action(
 	'wp_head',
 	static function () {
-		// En la portada, la font del text s'espera un instant perquè la foto gran arribe abans.
-		$fonts = is_front_page() ? array( 'texturina-titols-wght-normal' ) : array( 'texturina-titols-wght-normal', 'source-sans-3-latin-wght-normal' );
+		// La lletra dels títols, la primera. En la portada, la del text s'espera un instant perquè la foto gran arribe abans.
+		$fonts = array( tractat_te_lletra() ? 'tractat-campmirra' : 'texturina-titols-wght-normal' );
+		if ( ! is_front_page() ) {
+			$fonts[] = 'alegreya-wght-normal';
+		}
 		foreach ( $fonts as $f ) {
 			printf( '<link rel="preload" href="%s" as="font" type="font/woff2" crossorigin>' . "\n", esc_url( get_theme_file_uri( "assets/fonts/$f.woff2" ) ) );
 		}
-		echo '<meta name="theme-color" content="' . ( is_front_page() ? '#120f12' : '#f2e0c8' ) . '">' . "\n";
+		echo '<meta name="theme-color" content="#120f12">' . "\n";
 	},
 	2
 );
@@ -52,7 +55,7 @@ add_action(
 
 /**
  * La imatge de la portada és la més gran de la pantalla: es demana la primera i amb la mida justa.
- * En vertical, l'amplària que cal depén de l'alçària (88svh) i no de l'ample de la pantalla. Es declara un poc
+ * En vertical, l'amplària que cal depén de l'alçària (la foto ocupa el 66 %) i no de l'ample de la pantalla. Es declara un poc
  * menys (52): la foto va davall d'un degradat fosc i en mòbils mitjans n'hi ha prou amb la còpia de 1024 px.
  */
 add_filter(
@@ -73,7 +76,7 @@ add_filter(
 			$p->remove_attribute( 'loading' );
 			if ( $srcset ) {
 				$p->set_attribute( 'srcset', $srcset );
-				$p->set_attribute( 'sizes', '(orientation: portrait) ' . (int) round( 52 * $dim[0] / max( 1, $dim[1] ) ) . 'svh, 100vw' );
+				$p->set_attribute( 'sizes', '(orientation: portrait) ' . (int) round( 66 * $dim[0] / max( 1, $dim[1] ) ) . 'svh, 100vw' );
 			}
 			$html = $p->get_updated_html();
 		}

@@ -128,7 +128,7 @@ function tractat_alt( int $id ): string {
  * Si el fitxer no existix en la biblioteca, no escriu res.
  */
 function tb_img( string $fitxer, array $o = array() ): string {
-	$id = tractat_adjunt( $fitxer );
+	$id = $o['id'] ?? tractat_adjunt( $fitxer );
 	if ( ! $id ) {
 		return '';
 	}
@@ -205,7 +205,7 @@ function tb_cita( array $versos, string $font = '' ): string {
 	);
 }
 
-/** Separador amb el rombe de l'escut. */
+/** Línia de frontera amb les dos mans al mig. */
 function tb_frontera(): string {
 	return tb( 'separator', array( 'className' => 'is-style-frontera' ), '<hr class="wp-block-separator has-alpha-channel-opacity is-style-frontera"/>' );
 }
