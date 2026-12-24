@@ -178,6 +178,8 @@ a:hover{text-decoration-thickness:2px}
 .wp-block-post-content>:is(.alignwide,.alignfull,.wp-block-separator,.cronologia){clear:both}
 @media (min-width:35rem){.lamina.alignright{margin-inline-end:max(0px,50vw - 39rem - var(--marge))!important}}
 @media (max-width:34.99rem){.lamina:is(.alignleft,.alignright){float:none!important;width:min(17rem,78%);margin:2rem auto!important}}
+.wp-block-post-content>h2+.wp-block-image{margin-top:1.75rem}
+
 /* Foto a tota amplària amb les vores estripades */
 .banda{position:relative;margin-block:clamp(3rem,7vw,6rem)!important;clear:both}
 .banda.banda img{display:block;width:100%;height:clamp(17rem,44vw,38rem);object-fit:cover;object-position:50% 60%}

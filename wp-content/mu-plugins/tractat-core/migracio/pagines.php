@@ -124,7 +124,9 @@ function tractat_pagina_inici(): string {
 		'franja--comic',
 		tb_grup(
 			tb_h( 'El pacte de 1244, en vinyetes' )
-			. tb_p( "El Tractat d'Almisrà està considerat un dels pactes medievals més rellevants entre els dos antics estats peninsulars de Castella i la Corona d'Aragó." ),
+			. tb_p( "El Tractat d'Almisrà està considerat un dels pactes medievals més rellevants entre els dos antics estats peninsulars de Castella i la Corona d'Aragó." )
+			. tb_ninot( 'pj-bertomeu', "Bertomeu, el trobador aragonés, amb la barba roja i un llaüt penjat, allarga el braç com qui comença a contar una història", 'bertomeu' )
+			. tb_ninot( 'pj-petra', 'Petra, la joglaressa castellana, balla amb una pandereta alçada', 'petra' ),
 			array( 'align' => 'wide', 'className' => 'franja__cap' )
 		)
 		. tb_grup( $tira, array( 'align' => 'wide', 'className' => 'vinyetes' ) )
@@ -160,6 +162,10 @@ function tractat_pagina_inici(): string {
 		)
 		. tb_img( 'Fons-Tractat-Galeria.jpg', array( 'mida' => 'full', 'classe' => 'gravat', 'alt' => 'Gravat en forma de segell amb la signatura del Tractat: els reis, les banderes i el campament' ) )
 	);
+
+	// El moment de la senyera, de banda a banda.
+	$senyera = 'De nit, un cavaller agenollat fa voleiar la senyera davant del poble, que mira amb torxes a la mà';
+	$h      .= tb_img( '', array( 'id' => tractat_art( 'banda-senyera', $senyera ), 'mida' => 'full', 'align' => 'full', 'classe' => 'banda banda--senyera', 'alt' => $senyera ) );
 
 	$h .= tb_franja(
 		'franja--tractat',
@@ -364,6 +370,7 @@ function tractat_consulta_noticies(): string {
 
 /** Què és el Tractat. */
 function tractat_pagina_que_es(): string {
+	$mapa = "Mapa de la frontera del Tractat, dibuixat en un pergamí. La línia passa entre Villena i Biar i ix a la mar per l'est d'Aigües. Almisrà, Biar, Castalla i Xixona queden en la Corona d'Aragó; Villena, Sax, Petrer, Busot, Aigües i Alacant, en la de Castella";
 	return tb_p( "La representació anual del Tractat, que té lloc al Camp de Mirra cada 25 d'agost, a més de ser possiblement l'única mostra de teatre històric de tot el País Valencià, té una transcendència molt important per a la història dels valencians d'estes comarques.", array( 'className' => 'is-style-entrada' ) )
 	. tb_p( "El Tractat d'Almisrà està considerat un dels pactes medievals més rellevants entre els dos antics estats peninsulars de Castella i la Corona d'Aragó. I encara adquirix més importància perquè va establir la primera frontera estable pel sud de l'antic Regne de València." )
 	. tb_img( 'Tractat-Almisrà-1984.png', array( 'mida' => 'full', 'align' => 'right', 'classe' => 'lamina', 'alt' => 'Composició geomètrica en forma de flor amb els colors i els escuts de les dos corones', 'peu' => 'Cartell de 1984, de Mario Martínez Francés.' ) )
@@ -377,7 +384,18 @@ function tractat_pagina_que_es(): string {
 	. tb_h( 'On quedà la frontera' )
 	. tb_p( 'El pacte delimita la frontera meridional, al sud del Xúquer, entre els regnes de València i Castella. En la representació, Jaume I ho diu amb estos versos:' )
 	. tb_cita( array( '«Que el rei En Jaume,', 'per si e pels seus successors,', 'arbitra, concedeix e determina', "a l'esmentat infant N'Alfons,", 'e als seus successors,', 'a perpetuïtat:', "els castells e viles d'Alacant, Aigües e Bussot,", 'ab tots els seus térmens,', 'segons va el terreny', 'fins al port de Biar»' ) )
-	. tb_img( "mapa-tractat-almisraÌ.jpg", array( 'mida' => 'large', 'align' => 'wide', 'media' => true, 'classe' => 'ampliable' ) )
+	. tb_img(
+		'',
+		array(
+			'id'     => tractat_art( 'mapa-frontera', $mapa ),
+			'mida'   => 'full',
+			'align'  => 'wide',
+			'media'  => true,
+			'classe' => 'ampliable mapa-frontera',
+			'alt'    => $mapa,
+			'peu'    => "Dibuix orientatiu: la línia seguix els límits dels termes municipals d'ara. Obra derivada de dades de l'Institut Geogràfic Nacional, CC BY 4.0 ign.es.",
+		)
+	)
 	. tb_h( 'Premis i reconeixements' )
 	. tb_p( "Distincions que ha rebut l'Associació per la recreació del Tractat:" )
 	. tb_crono(
@@ -466,6 +484,7 @@ function tractat_pagina_camp(): string {
 	. tb_h( 'La Festa dels Folls' )
 	. tb_p( "Pels dies de Nadal, al voltant dels Sants Innocents, se celebra també la <strong>Festa dels Folls</strong>, no sempre amb continuïtat. Durant un cap de setmana, les autoritats civils i eclesiàstiques donen pas a uns nous mandataris que es fan càrrec del govern del poble: un grup de jóvens que es diu la Germandat dels Folls. És a dir, l'orde establit, capgirat." )
 	. tb_h( 'Com arribar-hi' )
+	. tb_img( "mapa-tractat-almisraÌ.jpg", array( 'mida' => 'large', 'media' => true, 'classe' => 'ampliable' ) )
 	. tb_din( 'tractat/mapa' )
 	. tb_botons( array( array( "Visita el Centre d'Interpretació", tractat_url( 'centre-dinterpretacio' ) ) ) );
 }
@@ -622,16 +641,17 @@ function tractat_pagina_contacte(): string {
 function tractat_pagina_collabora(): string {
 	return tb_p( "Per a fer-te amic o amiga de l'Associació Cultural del Tractat d'Almisrà només cal fer un ingrés anual al compte de l'Associació.", array( 'className' => 'is-style-entrada' ) )
 	. tb_grup(
-		tb_dada_pratica( 'Aportació voluntària, a l’any', 'aportacio_amics' )
-		. tb_grup( tb_h( 'Concepte', 3, array( 'className' => 'dada__nom' ) ) . tb_p( 'Amics del Tractat' ), array( 'className' => 'dada' ) )
-		. tb_dada_pratica( 'Compte (Banc Sabadell)', 'iban' ),
+		tb_dada_pratica( 'Aportació voluntària, a l’any', 'aportacio_amics', 2 )
+		. tb_grup( tb_h( 'Concepte', 2, array( 'className' => 'dada__nom' ) ) . tb_p( 'Amics del Tractat' ), array( 'className' => 'dada' ) )
+		. tb_dada_pratica( 'Compte (Banc Sabadell)', 'iban', 2 ),
 		array( 'className' => 'dades dades--marc' )
 	)
 	. tb_p( "La quantitat recorda l'any de la signatura del Tractat: 1244." )
 	. tb_img( 'Jaume-I-Tractat-Almisrà-1990-medium.png', array( 'mida' => 'full', 'align' => 'center' ) )
 	. tb_h( 'Una altra manera de participar' )
 	. tb_p( "Si vols implicar-te més, fes-te soci o sòcia de l'Associació." )
-	. tb_botons( array( array( 'Fes-te soci o sòcia', tractat_url( 'inscripcio-socis' ) ) ) );
+	. tb_botons( array( array( 'Fes-te soci o sòcia', tractat_url( 'inscripcio-socis' ) ) ) )
+	. tb_ninot( 'pj-dos-berenen', "Asseguts l'un al costat de l'altre, Jaume I talla pa, ben seriós, i l'infant Alfons li oferix un tros de formatge", 'berenen', 'Un trosset de formatge?' );
 }
 
 /** Alta de socis. */

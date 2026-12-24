@@ -26,7 +26,7 @@ return array(
 	'AjuntamentCampDeMirra-1.png'                       => "Escut de l'Ajuntament del Camp de Mirra",
 	'DipuAlacant-1.png'                                 => "Diputació d'Alacant",
 	// Documents i publicacions.
-	'mapa-tractat-almisraÌ.jpg'                         => "Mapa de la frontera fixada pel Tractat d'Almisrà",
+	'mapa-tractat-almisraÌ.jpg'                         => "Mapa de carreteres per a arribar al Camp de Mirra, entre Villena, Biar, Ontinyent i Alcoi",
 	'PERGAMI-TRACTAT-2005-CAMP-DE-MIRRA.png'            => "Pergamí del Tractat d'Almisrà, Camp de Mirra, 2005",
 	'Jaume-I-Tractat-Almisrà-1990-medium.png'           => "Jaume I en el cartell del Tractat d'Almisrà de 1990, obra de Josep Navarro Ferrero",
 	'cartells-tractat-almisra.jpeg'                     => "Cartell de l'exposició de cartells del Tractat d'Almisrà al Centre Ovidi Montllor",

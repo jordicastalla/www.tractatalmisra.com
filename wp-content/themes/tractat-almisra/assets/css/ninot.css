@@ -38,3 +38,28 @@
 .ninot--corona img{-webkit-mask:linear-gradient(#000 76%,#0000 97%),linear-gradient(90deg,#0000,#000 7% 93%,#0000);mask:linear-gradient(#000 76%,#0000 97%),linear-gradient(90deg,#0000,#000 7% 93%,#0000);-webkit-mask-composite:source-in;mask-composite:intersect}
 .ninot--corona+.corona__nom{position:relative;margin-top:-1.4rem!important}
 .corona:has(>.ninot)::before{display:none}
+
+/* Els dos joglars, un a cada costat del títol del còmic i de peu damunt de les vinyetes */
+.franja__cap>.ninot.ninot{margin-block:0!important}
+@media (max-width:781px){
+	.franja__cap:has(>.ninot){display:grid;grid-template-columns:1fr 1fr;gap:0 1rem;align-items:end;margin-bottom:0!important}
+	.franja__cap:has(>.ninot)>:not(.ninot){grid-column:1/-1}
+	.franja__cap>.ninot{margin-top:1.25rem!important;--w:14rem}
+}
+@media (min-width:782px){
+	.franja__cap:has(>.ninot){display:grid;grid-template:auto auto/minmax(0,1fr) minmax(0,2.4fr) minmax(0,1fr);column-gap:1.25rem;margin-bottom:0!important}
+	.franja__cap:has(>.ninot)>:not(.ninot){grid-column:2}
+	.franja__cap:has(>.ninot)>h2{align-self:end}
+	.franja__cap>.ninot{grid-row:1/3;align-self:end}
+	.franja__cap>.ninot--bertomeu{grid-column:1}
+	.franja__cap>.ninot--petra{grid-column:3}
+}
+
+.franja__cap:has(>.ninot)+.vinyetes{margin-top:0!important}
+
+/* Berenen asseguts en la vora del peu, amb les cames penjant damunt del campament */
+.ninot--berenen{--w:36rem}
+.ninot--berenen.ninot.ninot{z-index:3;margin:clamp(2rem,5vw,3.5rem) auto calc(-1*(clamp(3.5rem,2rem + 6.2vw,7rem) + var(--estrip)) - .27*min(36rem,100%))!important}
+.ninot--berenen.ninot.ninot figcaption{margin:0 6% .35rem auto!important;--cua:52%}
+.fulla.fulla:has(.ninot--berenen){isolation:auto}
+.fulla.fulla:has(.ninot--berenen)::after{z-index:0}

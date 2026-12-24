@@ -39,6 +39,12 @@
 .franja .wp-block-buttons{margin-top:1.75rem}
 .franja__peu.franja__peu .wp-block-buttons{margin-top:0}
 
+/* La senyera entre dos franges: la de dalt acaba en una vora estripada i la de baix ja porta la seua */
+.franja+.banda--senyera.banda{margin-block:0!important;overflow:clip}
+.banda--senyera::before{background-color:var(--wp--preset--color--pergami);z-index:1}
+.banda--senyera::after{display:none}
+.banda--senyera.banda img{object-position:58% 50%}
+
 /* La història en sis vinyetes, amb els carrers en diagonal com en una pàgina de còmic */
 .franja--comic .franja__cap{text-align:center}
 .franja--comic .franja__cap>*{margin-inline:auto!important}
@@ -219,6 +225,7 @@
 		.vinyeta,.franja__cap>*,.corona .wp-block-post,.franja--tractat .wp-block-column,.franja--museu .wp-block-column,.noticies-portada .wp-block-post{animation:puja linear both;animation-timeline:view();animation-range:entry 0% entry 55%}
 		.corona::before{animation:pendo linear both;animation-timeline:view();animation-range:entry 10% cover 34%}
 		.corones::before{animation:espasa linear both;animation-timeline:view();animation-range:entry 0% cover 26%}
+		.banda--senyera img{animation:escena linear both;animation-timeline:view();animation-range:entry 0% cover 55%}
 		.gravat.gravat img{animation:segell linear both;animation-timeline:view();animation-range:cover 12% cover 38%}
 	}
 }

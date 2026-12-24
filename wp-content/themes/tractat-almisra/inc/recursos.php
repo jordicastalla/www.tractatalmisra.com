@@ -27,6 +27,7 @@ function tractat_components(): array {
 		'mapa-web'   => array( 'tractat/mapa-web' ),
 		'error'      => array( 'cap--error' ),
 		'ninot'      => array( 'ninot' ),
+		'frontera'   => array( 'mapa-frontera' ),
 	);
 }
 

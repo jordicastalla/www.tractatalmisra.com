@@ -1,0 +1,10 @@
+/* El mapa de la frontera, en el pergamí de vores cremades */
+.mapa-frontera.mapa-frontera{margin-block:clamp(2rem,5vw,3.5rem)!important}
+.mapa-frontera.mapa-frontera img{display:block;width:100%;height:auto;border:0;outline:0;padding:0;box-shadow:none}
+.mapa-frontera figcaption{max-width:44rem;margin-inline:auto!important;text-align:center}
+/* En estret se n'ix per les vores i es veu el tros dels noms; sencer, en tocar-lo */
+@media (max-width:639px){
+	.mapa-frontera.mapa-frontera{width:100vw;max-width:100vw!important;margin-inline:calc(50% - 50vw)!important}
+	.mapa-frontera.mapa-frontera img{height:114vw;max-height:none;object-fit:cover;object-position:39% 50%}
+	.mapa-frontera figcaption{padding-inline:var(--marge)}
+}

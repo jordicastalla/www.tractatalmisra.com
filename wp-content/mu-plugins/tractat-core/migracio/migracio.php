@@ -490,8 +490,10 @@ function tractat_publica(): void {
 	tractat_opcio(
 		'tractat_fons',
 		(array) get_option( 'tractat_fons', array() ) + array(
-			'actor' => tractat_art( 'cap-elenc', "Abans de la funció: una sastressa ajusta la capa de Jaume I i l'infant Alfons es prova un casc davant de l'espill", '88%' ),
-			'error' => tractat_art( 'comic-4-jaume-i', 'Primer pla de Jaume I, amb corona i barba, que parla enfadat' ),
+			'cartell'  => tractat_art( 'cap-cartelleria', "Jaume I, amb un muntó de cartells enrotllats al muscle, mentre l'infant Alfons, dalt d'una escala, n'apega un a la paret i en porta un altre apegat a l'esquena", '4%' ),
+			'noticies' => tractat_art( 'cap-noticies', 'Un pregoner a cavall llig un pergamí a crits pel carrer; darrere, un genet amb la senyera i un gos que udola', '80%' ),
+			'actor'    => tractat_art( 'cap-elenc', "Abans de la funció: una sastressa ajusta la capa de Jaume I i l'infant Alfons es prova un casc davant de l'espill", '88%' ),
+			'error'    => tractat_art( 'comic-4-jaume-i', 'Primer pla de Jaume I, amb corona i barba, que parla enfadat' ),
 		)
 	);
 	tractat_opcio( 'tractat_tema_antic', get_stylesheet() );

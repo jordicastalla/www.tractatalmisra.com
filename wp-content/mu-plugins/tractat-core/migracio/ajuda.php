@@ -89,8 +89,8 @@ function tb_franja( string $classe, string $dins, string $fons = '', string $tex
 }
 
 /** Etiqueta i valor d'una dada pràctica. */
-function tb_dada_pratica( string $etiqueta, string $clau ): string {
-	return tb_grup( tb_h( $etiqueta, 3, array( 'className' => 'dada__nom' ) ) . tb_dada( $clau ), array( 'className' => 'dada' ) );
+function tb_dada_pratica( string $etiqueta, string $clau, int $nivell = 3 ): string {
+	return tb_grup( tb_h( $etiqueta, $nivell, array( 'className' => 'dada__nom' ) ) . tb_dada( $clau ), array( 'className' => 'dada' ) );
 }
 
 /** Cronologia: llista de [any, text]. */
