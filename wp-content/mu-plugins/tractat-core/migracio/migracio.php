@@ -331,6 +331,7 @@ function tractat_prepara_patrons(): int {
 			'intro-qui-ho-fem'    => array( 'Qui ho fem: presentació', tractat_patro_intro_elenc() ),
 			'comissio-consultiva' => array( 'Qui ho fem: Comissió Consultiva', tractat_patro_comissio() ),
 			'assaig-cartelleria'  => array( 'Cartelleria: assaig de Sergi Gómez', tractat_patro_assaig() ),
+			'pagina-404'          => array( 'Pàgina no trobada (404)', tractat_patro_404() ),
 			'peu-marca'           => array( 'Peu: emblema i contacte', tractat_patro_peu_marca() ),
 			'peu-entitats'        => array( 'Peu: entitats col·laboradores', tractat_patro_peu_entitats() ),
 		) as $slug => [ $titol, $contingut ]
@@ -348,7 +349,11 @@ function tractat_prepara_pagines(): int {
 	$n = 0;
 	foreach ( tractat_pagines_noves() as $cami => [ $titol, $plantilla, $desc, $fn ] ) {
 		// Capçalera il·lustrada: es canvia en El Tractat → Textos i imatges.
-		$cap  = 'que-es-el-tractat-dalmisra' === $cami ? tractat_art( 'comic-1-xativa', 'El castell de Xàtiva dalt de la serra i, al peu, la vila emmurallada i les tendes del setge' ) : '';
+		$cap  = match ( $cami ) {
+			'que-es-el-tractat-dalmisra' => tractat_art( ...tractat_vinyeta( 0 ) ),
+			'camp-de-mirra'              => tractat_art( 'cap-almisra', "El castell d'Almisrà quan cau la nit, amb les tendes de la Corona d'Aragó i de Castella al voltant d'una foguera" ),
+			default                      => '',
+		};
 		$r    = tractat_registre();
 		$pare = str_contains( $cami, '/' ) ? ( $r['creats'][ 'pagina:' . dirname( $cami ) ] ?? 0 ) : 0;
 		if ( ! isset( $r['creats'][ 'pagina:' . $cami ] ) && 'politica-de-privadesa' === $cami && get_page_by_path( $cami ) ) {
@@ -470,6 +475,8 @@ function tractat_publica(): void {
 	if ( $logo ) {
 		tractat_opcio( 'site_logo', $logo );
 	}
+	// En la pàgina no trobada, Jaume I. Si ja s'havien triat imatges, es respecten.
+	tractat_opcio( 'tractat_fons', (array) get_option( 'tractat_fons', array() ) + array( 'error' => tractat_art( ...tractat_vinyeta( 3 ) ) ) );
 	tractat_opcio( 'tractat_tema_antic', get_stylesheet() );
 	if ( TRACTAT_TEMA !== get_stylesheet() ) {
 		switch_theme( TRACTAT_TEMA );

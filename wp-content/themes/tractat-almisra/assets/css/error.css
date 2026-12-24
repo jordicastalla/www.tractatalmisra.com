@@ -1,0 +1,32 @@
+/* Pàgina no trobada: Jaume I ho diu ben clar */
+.cap--error .cap__dins{display:grid;gap:1.4rem;justify-items:center}
+.cap--error .cap__dins>*{margin:0!important;max-width:34rem}
+.cap--error h1{font-size:clamp(5rem,13vw,11rem);line-height:.8;font-variant-numeric:lining-nums;margin:0 0 1.9rem!important}
+.cap--error .globus{position:relative;padding:1.9rem 3.2rem 2.2rem;font-size:clamp(1.4rem,1rem + 1.2vw,2.1rem);text-align:center;border-radius:50%/46%;box-shadow:none;isolation:isolate;margin:0}
+.cap--error.cap--imatge :is(.globus,.wp-block-search__label){text-shadow:none}
+.cap--error .globus strong{display:inline-block;font-size:1.9em;line-height:1;font-weight:400;transform:rotate(-3deg)}
+.cap--error .wp-block-search{box-sizing:border-box;width:100%;padding:1rem 1.15rem 1.2rem;background:#fdf5e3;color:var(--wp--preset--color--tinta);border:3px solid var(--wp--preset--color--nit);border-radius:3px 8px 4px 9px/8px 3px 9px 4px;box-shadow:4px 4px 0 rgb(18 15 18/.9)}
+.cap--error .wp-block-search__input{border-color:var(--wp--preset--color--tinta)}
+.cap--error.cap--imatge::before{background:linear-gradient(#0000 70%,rgb(18 15 18/.55))}
+.cap--error .cap__imatge{object-position:0 12%}
+.cap--error.cap--imatge .globus::before,.cap--error.cap--imatge .globus::after{content:"";position:absolute;z-index:-1;background:var(--wp--preset--color--nit)}
+.cap--error.cap--imatge .globus::after{background:#fdf5e3}
+@media (min-width:782px){
+	.cap--error.cap--imatge{justify-content:center;min-height:max(40rem,86vh)}
+	.cap--error.cap--imatge .cap__dins{width:min(46%,38rem);margin-inline:auto max(var(--marge),50vw - 42rem)!important}
+	.cap--error.cap--imatge .globus::before,.cap--error.cap--imatge .globus::after{left:-3.4rem;top:42%;width:6rem;height:3.2rem;clip-path:polygon(0 22%,100% 0,90% 92%)}
+	.cap--error.cap--imatge .globus::after{clip-path:polygon(9% 25%,100% 8%,100% 60%,87% 82%)}
+}
+@media (max-width:781px){
+	.cap--error.cap--imatge{justify-content:flex-start;padding-top:min(82vw,40rem)}
+	.cap--error .cap__imatge{height:min(100vw,46rem);object-position:0 0;-webkit-mask:linear-gradient(#000 82%,#0000);mask:linear-gradient(#000 82%,#0000)}
+	.cap--error.cap--imatge::before{background:none}
+	.cap--error.cap--imatge h1{position:absolute;right:4vw;top:13vw;margin:0!important;font-size:14.5vw}
+	.cap--error .globus{padding:1.5rem 2rem 1.8rem}
+	.cap--error.cap--imatge .globus::before,.cap--error.cap--imatge .globus::after{left:44%;top:-3.1rem;width:2.8rem;height:4.2rem;clip-path:polygon(30% 0,100% 80%,10% 100%)}
+	.cap--error.cap--imatge .globus::after{clip-path:polygon(32% 11%,89% 82%,89% 100%,21% 100%)}
+}
+@media (prefers-reduced-motion:no-preference){
+	.cap--error .globus{animation:pum .5s .25s cubic-bezier(.3,1.7,.5,1) both}
+}
+@keyframes pum{from{opacity:0;transform:scale(.6) rotate(-4deg)}to{opacity:1;transform:none}}

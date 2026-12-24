@@ -54,7 +54,10 @@
 .vinyeta:nth-child(4){grid-column:5/13;margin-inline-start:calc((var(--c) - var(--s))/2)!important;--d:var(--s)}
 .vinyeta:nth-child(5){grid-column:1/6;margin-inline-end:calc((var(--c) - var(--s))/2)!important;--y:var(--s)}
 .vinyeta:nth-child(6){grid-column:6/13;margin-inline-start:calc((var(--c) - var(--s))/2)!important;--e:var(--s)}
-.vinyeta:nth-child(4) img{object-position:50% 22%}
+.vinyeta:nth-child(1) img{object-position:66% 60%}
+.vinyeta:nth-child(4) img{object-position:0 12%}
+.vinyeta:nth-child(5) img{object-position:62% 30%}
+.vinyeta:nth-child(6) img{object-position:40% 60%}
 .vinyeta figcaption{position:absolute;z-index:1;inset:-.5rem auto auto -.5rem;max-width:min(21rem,82%);font-size:clamp(1.2rem,1.05rem + .5vw,1.5rem);transform:rotate(-.7deg)}
 .vinyeta:nth-child(even) figcaption{inset:auto -.5rem -.5rem auto;transform:rotate(.6deg)}
 .vinyeta:nth-child(5) figcaption{inset:auto auto -.5rem -.5rem}
@@ -65,7 +68,7 @@
 	.vinyetes{grid-auto-rows:clamp(18.5rem,36vw,27rem)}
 	.vinyeta.vinyeta--globus figcaption{padding:1.5rem 2.2rem 1.7rem;font-size:clamp(1.1rem,1.9vw,1.4rem)}
 }
-.vinyeta--globus figcaption::before,.vinyeta--globus figcaption::after{content:"";position:absolute;z-index:-1;left:-2.3rem;bottom:2rem;width:5rem;height:3rem;background:var(--wp--preset--color--nit);clip-path:polygon(0 78%,100% 0,88% 88%)}
+.vinyeta--globus figcaption::before,.vinyeta--globus figcaption::after{content:"";position:absolute;z-index:-1;left:-4.4rem;bottom:2.6rem;width:7.4rem;height:3rem;background:var(--wp--preset--color--nit);clip-path:polygon(0 78%,100% 0,88% 88%)}
 .vinyeta--globus figcaption::after{background:#fdf5e3;clip-path:polygon(9% 74%,100% 4%,100% 60%,84% 78%)}
 .vinyetes__nota{text-align:center;font-size:var(--wp--preset--font-size--petita);color:var(--wp--preset--color--tinta-suau);margin:0 auto 1.5rem!important}
 
@@ -101,6 +104,17 @@
 .franja--segell .is-style-llibret cite{max-width:34ch}
 .gravat{position:absolute;inset:0;margin:0!important;max-width:none!important;overflow:clip;mix-blend-mode:darken;pointer-events:none}
 .gravat.gravat img{position:absolute;right:max(0px,50vw - 46rem);top:50%;height:218%;width:auto;max-width:none;transform:translateY(-50%);transform-origin:87% 50%;-webkit-mask:linear-gradient(90deg,#0000 30%,#000 55%);mask:linear-gradient(90deg,#0000 30%,#000 55%)}
+
+/* Dos cartells en gran, partits en diagonal com les vinyetes */
+.diptic{--s:3.4rem;--b:5px;--c:.7rem;display:grid;grid-template-columns:1fr 1fr;grid-auto-rows:clamp(17rem,33vw,31rem);margin-bottom:clamp(3rem,6vw,5rem)!important}
+.diptic.diptic{box-sizing:border-box;width:min(88rem,100vw - 2*var(--marge));max-width:none!important;margin-inline:calc(50% - min(44rem,50vw - var(--marge)))!important}
+.diptic.diptic .vinyeta:nth-child(1){grid-column:1;--y:var(--s)}
+.diptic.diptic .vinyeta:nth-child(2){grid-column:2;--e:var(--s);margin-inline-start:calc((var(--c) - var(--s))/2)!important}
+.diptic.diptic .vinyeta::before{background:var(--wp--preset--color--or-clar)}
+.diptic .vinyeta img{transition:transform .6s cubic-bezier(.2,.7,.2,1)}
+.diptic .vinyeta:first-child figcaption{inset:auto auto -.5rem -.5rem}
+.diptic .vinyeta a{display:block;position:absolute;inset:0}
+.diptic .vinyeta a:focus-visible{outline:3px solid var(--wp--preset--color--or-clar);outline-offset:6px}
 
 /* La paret dels cartells */
 .franja--arxiu{background-color:var(--wp--preset--color--sang)}
@@ -165,7 +179,8 @@
 	.portada .manetes.manetes{position:absolute;right:0;top:100%;width:clamp(5.4rem,23vw,9rem);margin:2.6rem 0 0!important;z-index:1}
 	.portada .portada__lema{max-width:calc(100% - clamp(6rem,25vw,10rem))}
 	.portada h1{white-space:normal;font-size:min(17vw,8.5rem);line-height:.95}
-	.vinyetes.vinyetes{grid-template-columns:1fr;grid-auto-rows:auto;gap:1.5rem 0;--c:0rem;--s:0rem}
+	:is(.vinyetes.vinyetes,.diptic.diptic){grid-template-columns:1fr;grid-auto-rows:auto;gap:1.5rem 0;--c:0rem;--s:0rem}
+	.diptic.diptic .vinyeta:nth-child(n){grid-column:1;aspect-ratio:1/.72;margin:0!important}
 	.vinyeta.vinyeta:nth-child(n){grid-column:1;aspect-ratio:1/.86;margin:0!important}
 	.vinyeta.vinyeta:nth-child(odd){--y:1rem}
 	.vinyeta.vinyeta:nth-child(even){--e:1rem}

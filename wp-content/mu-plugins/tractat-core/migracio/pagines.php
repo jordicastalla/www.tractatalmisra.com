@@ -50,9 +50,31 @@ function tractat_text_antic( string $cami, string $marca ): string {
 	return '';
 }
 
+/** Les sis vinyetes de la portada: fitxer, descripció, classe i text. */
+function tractat_vinyetes(): array {
+	return array(
+		array( 'comic-1-xativa', 'El castell de Xàtiva dalt de la serra, la vila emmurallada al peu i, davant, les tendes i les fogueres del setge', '', 'Hivern de 1244. El castell i la vila de Xàtiva estan assetjats.' ),
+		array( 'comic-2-castella', "Soldats de Castella, d'esquena, amb llances i banderes, caminen cap a una vila emmurallada", '', "Forces castellanes s'apoderen de Moixent i Énguera, de la jurisdicció de Xàtiva." ),
+		array( 'comic-3-almisra', "El castell d'Almisrà quan cau la nit i, al peu, gent dels dos bàndols al voltant d'una foguera, entre la tenda de la Corona d'Aragó i la de Castella", '', "Els dos mandataris acorden una entrevista al castell fronterer d'Almisrà." ),
+		array( 'comic-4-jaume-i', 'Primer pla de Jaume I, amb corona i barba, que parla enfadat', 'vinyeta--globus', '«E que ho sàpiga tothom:<br>qui en Xàtiva volrà entrar<br>sobre nós e nostres hòmens<br>ben cert que haurà de passar!»' ),
+		array( 'comic-5-violant', "La reina Violant agafa les mans del rei davant d'un finestral; al fons, el campament i un castell", '', 'La reina Violant intervé per la concòrdia.' ),
+		array( 'comic-6-tractat', "Primer pla de l'encaixada; una altra mà porta el document enrotllat", '', "26 de març de 1244, vespra del Diumenge de Rams: se signa el Tractat d'Almisrà." ),
+	);
+}
+
+/** Fitxer i descripció d'una vinyeta, per a tractat_art(). */
+function tractat_vinyeta( int $n ): array {
+	return array_slice( tractat_vinyetes()[ $n ], 0, 2 );
+}
+
+/** Text de la pàgina no trobada. */
+function tractat_patro_404(): string {
+	return tb_h( '404', 1 ) . tb_p( '<strong>Xè!</strong><br>A nengun senyor del món li donarem la ciutat de Xàtiva', array( 'className' => 'globus' ) );
+}
+
 /** Portada. */
 function tractat_pagina_inici(): string {
-	$foto   = tractat_art( 'comic-pacte', "Il·lustració de còmic de la representació: l'infant Alfons i Jaume I s'encaixen la mà davant del teló de barres" );
+	$foto   = tractat_art( 'comic-pacte', "Dibuix de còmic: l'infant Alfons, amb capa roja, i Jaume I, amb corona, s'encaixen la mà davant del teló de barres de la representació" );
 	$hero   = tb_grup( tb_h( "El Tractat d'Almisrà", 1 ) . tb_din( 'tractat/manetes' ), array( 'className' => 'portada__titol' ) )
 		. tb_grup(
 			tb_p( "El pacte de dos corones, fet teatre pel Camp de Mirra. Cada 25 d'agost.", array( 'className' => 'portada__lema' ) )
@@ -80,16 +102,8 @@ function tractat_pagina_inici(): string {
 	);
 
 	// La història en vinyetes. El text ix de la pàgina «Què és el Tractat d'Almisrà?».
-	$vinyetes = array(
-		array( 'comic-1-xativa', 'El castell de Xàtiva dalt de la serra i, al peu, la vila emmurallada i les tendes del setge', '', 'Hivern de 1244. El castell i la vila de Xàtiva estan assetjats.' ),
-		array( 'comic-2-castella', "Soldats d'esquena amb llances i banderes de Castella davant d'un castell, al capvespre", '', "Forces castellanes s'apoderen de Moixent i Énguera, de la jurisdicció de Xàtiva." ),
-		array( 'comic-3-almisra', "El castell d'Almisrà de nit, entre una tenda amb la senyera i una altra amb la bandera de Castella", '', "Els dos mandataris acorden una entrevista al castell fronterer d'Almisrà." ),
-		array( 'comic-4-jaume-i', 'Primer pla de Jaume I amb la corona i les barres al pit', 'vinyeta--globus', '«E que ho sàpiga tothom:<br>qui en Xàtiva volrà entrar<br>sobre nós e nostres hòmens<br>ben cert que haurà de passar!»' ),
-		array( 'comic-5-violant', "La reina Violant i el rei, d'esquena, davant d'un finestral gòtic amb el campament al fons", '', 'La reina Violant intervé per la concòrdia.' ),
-		array( 'comic-6-tractat', "Primer pla de l'encaixada entre l'infant Alfons i Jaume I, que porta el document del Tractat", '', "26 de març de 1244, vespra del Diumenge de Rams: se signa el Tractat d'Almisrà." ),
-	);
 	$tira     = '';
-	foreach ( $vinyetes as [ $nom, $alt, $classe, $text ] ) {
+	foreach ( tractat_vinyetes() as [ $nom, $alt, $classe, $text ] ) {
 		$tira .= tb_img( '', array( 'id' => tractat_art( $nom, $alt ), 'alt' => $alt, 'classe' => trim( 'vinyeta ' . $classe ), 'peu' => $text ) );
 	}
 	$h .= tb_franja(
@@ -152,15 +166,28 @@ function tractat_pagina_inici(): string {
 		)
 	);
 
+	// Dos detalls en gran: les imatges que obrien el web anterior.
+	$detalls = '';
+	foreach ( array( '2015' => 'Sergi Gómez i Soler i Juanjo Alcaide', '1986' => 'Antoni Miró' ) as $any => $autor ) {
+		$detalls .= tb_img(
+			"Foto-Portada-Tractat-Cartell-$any.jpg",
+			array(
+				'mida'   => 'full',
+				'classe' => 'vinyeta',
+				'peu'    => "Cartell de $any, de $autor",
+				'enllac' => tractat_url( "arxiu/cartelleria/$any" ),
+			)
+		);
+	}
 	$cartells = '';
-	foreach ( array( '1976' => 'Pedro Marco', '1980' => 'Rafael Guarinos Blanes', '1990' => 'Josep Navarro Ferrero', '2003' => 'Antoni Miró', '2015' => 'Sergi Gómez i Soler i Juanjo Alcaide', '2026' => 'Jesús Guillem Gisbert' ) as $any => $autor ) {
+	foreach ( array( '1976' => 'Pedro Marco', '1980' => 'Rafael Guarinos Blanes', '1990' => 'Josep Navarro Ferrero', '2003' => 'Antoni Miró', '2008-2' => 'Manuel Boix', '2026' => 'Jesús Guillem Gisbert' ) as $any => $autor ) {
 		$cartells .= tb_img(
 			$any . '.jpg',
 			array(
 				'mida'   => 'medium_large',
-				'peu'    => "<strong>$any</strong><br>$autor",
+				'peu'    => '<strong>' . substr( $any, 0, 4 ) . "</strong><br>$autor",
 				'enllac' => tractat_url( 'arxiu/cartelleria/' . $any ),
-				'alt'    => "Cartell del Tractat d'Almisrà $any, obra de $autor",
+				'alt'    => "Cartell del Tractat d'Almisrà " . substr( $any, 0, 4 ) . ", obra de $autor",
 			)
 		);
 	}
@@ -171,6 +198,7 @@ function tractat_pagina_inici(): string {
 			. tb_p( "La col·lecció reunix els cartells que han anunciat el Tractat des de 1976. Segons Sergi Gómez i Soler, mai no s'ha fet cap concurs i cap artista no ha cobrat per la seua obra." ),
 			array( 'align' => 'wide', 'className' => 'franja__cap' )
 		)
+		. ( $detalls ? tb_grup( $detalls, array( 'align' => 'wide', 'className' => 'diptic' ) ) : '' )
 		. tb_grup( $cartells, array( 'align' => 'wide', 'className' => 'paret-cartells' ) )
 		. tb_grup( tb_botons( array( array( 'Mira tota la cartelleria', tractat_url( 'arxiu/cartelleria' ), 'or' ) ) ), array( 'align' => 'wide', 'className' => 'franja__peu' ) ),
 		'sang',
@@ -683,7 +711,7 @@ function tractat_pagina_cookies(): string {
 
 /** Fotos que ixen en la portada. */
 function tractat_fotos_portada(): array {
-	return array( '2019/01/17.jpg', '2019/01/03.jpg', '2019/01/29.jpg', '2019/01/06.jpg', '2019/01/15.jpg', '2019/01/22.jpg' );
+	return array( '2019/01/01.jpg', '2019/01/03.jpg', '2019/01/29.jpg', '2019/01/06.jpg', '2019/01/17.jpg', '2019/01/15.jpg' );
 }
 
 /** Text de presentació de «Qui ho fem», compartit com a patró. */

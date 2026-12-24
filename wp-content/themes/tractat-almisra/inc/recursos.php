@@ -25,6 +25,7 @@ function tractat_components(): array {
 		'formulari'  => array( 'tractat/formulari', 'core/search', 'butlleti' ),
 		'incrustats' => array( 'core/embed', 'tractat/mapa' ),
 		'mapa-web'   => array( 'tractat/mapa-web' ),
+		'error'      => array( 'cap--error' ),
 	);
 }
 
