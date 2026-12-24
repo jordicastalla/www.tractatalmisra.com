@@ -180,7 +180,7 @@ function tractat_pagina_inici(): string {
 		);
 	}
 	$cartells = '';
-	foreach ( array( '1976' => 'Pedro Marco', '1980' => 'Rafael Guarinos Blanes', '1990' => 'Josep Navarro Ferrero', '2003' => 'Antoni Miró', '2008-2' => 'Manuel Boix', '2026' => 'Jesús Guillem Gisbert' ) as $any => $autor ) {
+	foreach ( array( '1976' => 'Pedro Marco', '1980' => 'Rafael Guarinos Blanes', '1990' => 'Josep Navarro Ferrero', '2003' => 'Antoni Miró', '2008-2' => 'Manuel Boix', '2025' => 'Just J. Garrido Aracil' ) as $any => $autor ) {
 		$cartells .= tb_img(
 			$any . '.jpg',
 			array(
