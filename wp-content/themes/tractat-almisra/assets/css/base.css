@@ -127,7 +127,7 @@ a:hover{text-decoration-thickness:2px}
 .cap{display:flex;flex-direction:column;justify-content:center;min-height:clamp(15rem,31vw,25rem);padding-block:clamp(3.5rem,2.4rem + 4vw,6rem) calc(var(--estrip) + clamp(2rem,3.4vw,3.25rem));color:var(--wp--preset--color--paper);background:radial-gradient(ellipse 46% 74% at 50% 48%,rgb(18 15 18/.82) 30%,rgb(18 15 18/.18)),url(../img/telo.webp) 50% 100%/cover var(--wp--preset--color--nit)}
 .cap a{color:inherit}
 .cap :focus-visible{outline-color:var(--wp--preset--color--or-clar)}
-.cap__dins{text-align:center}
+.cap__dins{width:100%;min-width:0;text-align:center}
 .cap__dins :is(.wp-block-buttons,.wp-block-search__inside-wrapper){justify-content:center}
 .cap__dins .wp-block-buttons{margin-top:1.5rem}
 /* Les fitxes no tenen banda de títol: només un tros de teló damunt del full */
@@ -150,6 +150,7 @@ a:hover{text-decoration-thickness:2px}
 .contingut--curt .cap--imatge{min-height:86vh}
 .cap--imatge :is(p,label){text-shadow:0 0 3px var(--wp--preset--color--nit),0 0 10px var(--wp--preset--color--nit),0 0 22px var(--wp--preset--color--nit)}
 .molles ol{list-style:none;display:flex;flex-wrap:wrap;margin:0;padding:0;font-size:var(--wp--preset--font-size--petita)}
+.molles li{min-width:0}
 .molles li+li{margin:0}
 .molles li+li::before{content:"◆";font-size:.5em;margin-inline:.9em;color:var(--wp--preset--color--or-tinta);vertical-align:.25em}
 .molles li[aria-current]{overflow:hidden;text-overflow:ellipsis;max-width:min(100%,34ch);white-space:nowrap}
@@ -167,6 +168,11 @@ a:hover{text-decoration-thickness:2px}
 	.fulla:not(.fulla--ampla,.fulla--elenc,.fulla--fitxa){isolation:isolate}
 	.fulla:not(.fulla--ampla,.fulla--elenc,.fulla--fitxa,:has(.tractat-mapa-web))::after{content:"";position:absolute;z-index:-1;left:max(1rem,50vw - 46rem);inset-block:clamp(2.5rem,4vw,4.5rem) calc(var(--estrip) + 2rem);width:min(11vw,170px);background:url(../img/orla.svg) 50% 0/100% auto repeat-y;pointer-events:none}
 	.wp-block-post-content>.alignwide:is(.wp-block-embed,.wp-block-image)>figcaption{padding-inline-start:calc((100% - var(--wp--style--global--content-size))/2)}
+	/* El que és ample comença on acaba l'orla, i així no li talla les fulles */
+	.fulla:not(.fulla--ampla,.fulla--elenc,.fulla--fitxa){--ini:calc(max(1rem,50vw - 46rem) + min(11vw,170px) + 1.75rem)}
+	.fulla:not(.fulla--ampla,.fulla--elenc,.fulla--fitxa) .wp-block-post-content>.alignwide:not(.ninot-fila,.wp-block-embed){width:auto;max-width:none!important;margin-inline:calc(var(--ini) - 50vw + 50%) max(0px,50% - 38rem)!important}
+	.fulla:not(.fulla--ampla,.fulla--elenc,.fulla--fitxa)>.veines{width:auto;max-width:none!important;margin-inline:calc(var(--ini) - 50vw + 50%) max(0px,50% - 38rem)!important}
+	.fulla:not(.fulla--ampla,.fulla--elenc,.fulla--fitxa) .wp-block-post-content>.wp-block-image.alignwide:not(.mapa-frontera)>figcaption{padding-inline-start:calc(50vw - var(--wp--style--global--content-size)/2 - var(--ini))}
 }
 
 /* Làmines dels cartells, al marge del text */

@@ -3,7 +3,7 @@
  * Col·lecció de cartells: títol => [any, fitxer, autoria, nota].
  *
  * La nota és una cita literal de l'assaig de Sergi Gómez i Soler (Ontinyent, 12 de setembre de 2016),
- * publicat en la pàgina antiga de Cartelleria. Autoria segons els peus d'imatge del web.
+ * publicat en la pàgina antiga de Cartelleria. Autoria segons els peus d'imatge de la web.
  *
  * @package Tractat_Core
  */

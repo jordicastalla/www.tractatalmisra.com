@@ -2,7 +2,7 @@
 /**
  * Assistent de migració: Eines → Migració del Tractat.
  *
- * 1. Prepara: crea pàgines (en esborrany), fitxes, cartells, menús i patrons. El web antic no canvia.
+ * 1. Prepara: crea pàgines (en esborrany), fitxes, cartells, menús i patrons. La web antiga no canvia.
  * 2. Posa en marxa: canvia el tema i intercanvia les pàgines antigues per les noves.
  * 3. Desfés: torna exactament a l'estat anterior.
  *
@@ -454,7 +454,7 @@ function tractat_obstacles(): array {
 	return $o;
 }
 
-/** Publica el web nou. */
+/** Publica la web nova. */
 function tractat_publica(): void {
 	if ( tractat_en_marxa() ) {
 		return;
@@ -495,6 +495,9 @@ function tractat_publica(): void {
 	if ( isset( $r['creats']['pagina:politica-de-privadesa'] ) ) {
 		tractat_opcio( 'wp_page_for_privacy_policy', $r['creats']['pagina:politica-de-privadesa'] );
 	}
+	// La web no té comentaris: les notícies noves tampoc no els han d'admetre (és per on entra el correu brossa).
+	tractat_opcio( 'default_comment_status', 'closed' );
+	tractat_opcio( 'default_ping_status', 'closed' );
 	tractat_opcio( 'site_logo', tractat_logo() );
 	tractat_opcio( 'site_icon', tractat_icona() );
 	// Capçaleres que no són de cap pàgina. Si ja s'havien triat imatges, es respecten.
@@ -517,6 +520,24 @@ function tractat_publica(): void {
 	delete_option( 'rewrite_rules' );
 }
 
+/** Errades de tecleig de les notícies antigues. Només les que no admeten dubte: l'estil de cada autor no es toca. */
+function tractat_errades(): array {
+	return array(
+		'Iterpretació'  => 'Interpretació',
+		'Almsirà'       => 'Almisrà',
+		'indentitària'  => 'identitària',
+		'presdient'     => 'president',
+		'ressolució'    => 'resolució',
+		'condicioanara' => 'condicionara',
+		'hagúes'        => 'hagués',
+		'diferentes'    => 'diferents',
+		'quarant anys'  => 'quaranta anys',
+		'conduit'       => 'conduït',
+		'còrrer'        => 'córrer',
+		'honejar'       => 'onejar',
+	);
+}
+
 /** Errades detectades en notícies publicades i context per a les entrades que només tenen un vídeo. */
 function tractat_corregix_noticies(): void {
 	$post = static fn( string $slug ) => get_page_by_path( $slug, OBJECT, 'post' );
@@ -535,8 +556,17 @@ function tractat_corregix_noticies(): void {
 		}
 	}
 
+	// Dos notícies antigues tenen la primera frase marcada com a títol: és una entradeta.
+	foreach ( array( 'el-tractat-dalmisra-al-llibre-calendari-de-festes-de-la-comunitat-valenciana', 'el-tractat-dalmisra-arriba-al-mon-digital' ) as $slug ) {
+		$p = $post( $slug );
+		if ( $p ) {
+			tractat_modifica( $p->ID, array( 'post_content' => preg_replace( '#^(\s*)<h3>(.+?)</h3>#su', '$1<p class="is-style-entrada">$2</p>', $p->post_content, 1 ) ) );
+		}
+	}
+
 	foreach ( get_posts( array( 'numberposts' => -1, 'post_status' => 'publish' ) ) as $p ) {
-		$net = str_replace( array( 'Iterpretació', 'Almsirà' ), array( 'Interpretació', 'Almisrà' ), $p->post_content );
+		// L'etiqueta <center> ja no existix en HTML: els vídeos ja ixen centrats.
+		$net = strtr( $p->post_content, tractat_errades() + array( '<center>' => '', '</center>' => '' ) );
 		if ( $net !== $p->post_content ) {
 			tractat_modifica( $p->ID, array( 'post_content' => $net ) );
 		}
@@ -603,21 +633,25 @@ function tractat_desfes(): void {
 
 /* ---------- Neteja (només informa) ---------- */
 
-/** Plugins de la plantilla antiga que estan actius: fitxer => [nom, motiu]. */
-function tractat_plugins_antics(): array {
-	$motius = array(
+/** Plugins de la web antiga que ja no fan falta: començament del fitxer => motiu. */
+function tractat_motius_plugins(): array {
+	return array(
 		'js_composer'         => 'WPBakery: només el feien servir les pàgines antigues.',
 		'trx_addons'          => 'Complement de la plantilla Kings & Queens.',
 		'revslider'           => 'Slider Revolution: la portada nova no té slider.',
 		'essential-grid'      => 'Essential Grid: les graelles noves són galeries natives.',
 		'wp-realtime-sitemap' => 'El mapa web ja el fa el bloc «Mapa web».',
-		'woocommerce'         => 'Restes de la demo: el web no té botiga.',
+		'woocommerce'         => 'Restes de la demo: la web no té botiga.',
 		'contact-form-7'      => 'Els formularis nous no el necessiten. El de socis enviava DNI i IBAN per correu.',
 		'wp-smushit'          => 'Les imatges ja es convertixen a WebP des d\'esta pantalla.',
 	);
-	$t      = array();
+}
+
+/** Els que estan actius: fitxer => motiu. */
+function tractat_plugins_antics(): array {
+	$t = array();
 	foreach ( (array) get_option( 'active_plugins', array() ) as $f ) {
-		foreach ( $motius as $clau => $motiu ) {
+		foreach ( tractat_motius_plugins() as $clau => $motiu ) {
 			if ( str_starts_with( $f, $clau ) ) {
 				$t[ $f ] = $motiu;
 			}

@@ -104,6 +104,25 @@ function tractat_prepara_imatge_ampliable( string $html, array $bloc ): string {
 	return $p->get_updated_html();
 }
 
+/** En les galeries de peces per a llegir (auques, facsímils, gravats) les imatges ixen més grans que en les de fotos. */
+add_filter(
+	'render_block_core/gallery',
+	static function ( string $html, array $bloc ): string {
+		$classe = (string) ( $bloc['attrs']['className'] ?? '' );
+		if ( ! str_contains( $classe, 'galeria-gran' ) ) {
+			return $html;
+		}
+		$parella = str_contains( $classe, 'galeria-parella' );
+		return (string) preg_replace_callback(
+			'/\(max-width: 40rem\) \d+vw, (\d+)rem/',
+			static fn( $m ) => '(max-width: 40rem) 92vw, ' . ( $parella ? 37 : (int) round( $m[1] * 1.4 ) ) . 'rem',
+			$html
+		);
+	},
+	10,
+	2
+);
+
 /** Mides reals de cada targeta: el navegador tria la còpia justa. */
 add_filter(
 	'post_thumbnail_html',

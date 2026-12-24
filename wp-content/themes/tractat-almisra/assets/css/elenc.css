@@ -25,7 +25,7 @@
 .foto-grup img{width:100%}
 .is-style-persones{list-style:none;padding:0;columns:19rem;column-gap:3rem}
 .is-style-persones li{break-inside:avoid;padding-block:.7rem;margin:0!important;border-top:1px solid var(--filet);line-height:1.4}
-.fulla--elenc .tractat-sincronitzat>:is(.is-style-persones){max-width:var(--wp--style--global--wide-size)}
+.fulla.fulla--elenc>.tractat-sincronitzat>ul.is-style-persones{max-width:none;padding:0}
 
 .fulla--fitxa{padding-top:clamp(1.5rem,1rem + 1.6vw,2.5rem)}
 .fitxa-actor{display:grid;grid-template-columns:minmax(0,26rem) minmax(0,39rem);gap:clamp(1.75rem,5vw,5rem);align-items:start;margin-top:1.75rem}
@@ -33,9 +33,9 @@
 .fitxa-actor h1{margin:0;font-size:clamp(2.2rem,1.6rem + 2.6vw,3.6rem)}
 .fitxa-actor .personatge{font-family:var(--wp--preset--font-family--retols);font-size:clamp(1.35rem,1.1rem + 1vw,1.8rem);font-weight:500;margin-top:.75rem!important}
 .fitxa-actor .anys{margin:.5rem 0 0;color:var(--wp--preset--color--tinta-suau)}
-.fitxa-actor .wp-block-post-content{margin-top:2rem}
+.fitxa-actor .wp-block-post-content{margin-top:2rem;overflow-wrap:anywhere}
 .fitxa-actor .wp-block-post-content h2{font-size:var(--wp--preset--font-size--titol-3)}
 .fitxa-actor .wp-block-buttons{margin-top:2.5rem}
 @media (min-width:60rem){.fitxa-actor .wp-block-post-featured-image{position:sticky;top:2rem}}
 @media (max-width:60rem){.corona .wp-block-post-template{grid-template-columns:1fr}}
-@media (max-width:48rem){.fitxa-actor{grid-template-columns:1fr}.fitxa-actor .wp-block-post-featured-image{max-width:22rem}}
+@media (max-width:48rem){.fitxa-actor{grid-template-columns:minmax(0,1fr)}.fitxa-actor .wp-block-post-featured-image{max-width:22rem}}

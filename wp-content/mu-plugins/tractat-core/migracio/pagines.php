@@ -3,7 +3,7 @@
  * Contingut inicial de les pàgines noves, en blocs natius.
  *
  * Només s'usa una vegada, en crear-les. Des d'aleshores el text viu en l'editor i ací no cal tocar res.
- * Els textos ixen de les pàgines antigues del web i de les notícies publicades.
+ * Els textos ixen de les pàgines antigues de la web i de les notícies publicades.
  *
  * @package Tractat_Core
  */
@@ -23,17 +23,17 @@ function tractat_pagines_noves(): array {
 		'centre-dinterpretacio'                  => array( "Centre d'Interpretació", '', "Museu històric i etnogràfic del Tractat d'Almisrà, al carrer del Raval, 11, del Camp de Mirra. Horari, col·leccions i com arribar-hi.", 'tractat_pagina_museu' ),
 		'arxiu'                                  => array( 'Arxiu', 'page-ample', "Cartells, fotografies, auques, publicacions i retalls de premsa del Tractat d'Almisrà, arreplegats des de 1976.", 'tractat_pagina_arxiu' ),
 		'arxiu/les-fotos-del-tractat-dalmisra'   => array( "Fotos del Tractat d'Almisrà", 'page-ample', "Fotografies de la representació del Tractat d'Almisrà al Camp de Mirra: escenes, personatges i l'elenc complet.", 'tractat_pagina_fotos' ),
-		'arxiu/auques'                           => array( 'Auques', 'page-ample', "Les auques del Tractat d'Almisrà de 1995, que conten en vinyetes el pacte entre Jaume I i l'infant Alfons.", 'tractat_pagina_auques' ),
+		'arxiu/auques'                           => array( 'Auques', 'page-ample', "L'auca del Tractat d'Almisrà, de 1995, que conta en vinyetes el pacte entre Jaume I i l'infant Alfons: la coberta i qui la va fer.", 'tractat_pagina_auques' ),
 		'arxiu/publicacions'                     => array( 'Publicacions', 'page-ample', "Llibres i publicacions sobre el Tractat d'Almisrà i la representació del Camp de Mirra.", 'tractat_pagina_publicacions' ),
 		'arxiu/recull-de-premsa'                 => array( 'Recull de premsa', 'page-ample', "Articles i entrevistes sobre el Tractat d'Almisrà en Información, El Grat, Les Muntanyes i altres publicacions.", 'tractat_pagina_premsa' ),
 		'arxiu/altres'                           => array( 'Altres materials', 'page-ample', "Facsímils del Tractat d'Almisrà en llatí, valencià i castellà, gravats, motius decoratius i l'edifici de l'Associació.", 'tractat_pagina_altres' ),
 		'contacte'                               => array( 'Contacte', 'page-ample', "Escriu a l'Associació Cultural del Tractat d'Almisrà, telefona'ns o vine al Camp de Mirra.", 'tractat_pagina_contacte' ),
 		'contacte/collabora'                     => array( "Col·labora amb el Tractat d'Almisrà", '', "Fes-te amic o amiga del Tractat d'Almisrà amb una aportació anual i ajuda a fer possible la representació del Camp de Mirra.", 'tractat_pagina_collabora' ),
 		'inscripcio-socis'                       => array( 'Fes-te soci o sòcia', '', "Sol·licita l'alta com a soci o sòcia de l'Associació Cultural del Tractat d'Almisrà. Només et demanem nom, correu i telèfon.", 'tractat_pagina_socis' ),
-		'mapa-web'                               => array( 'Mapa web', '', "Totes les pàgines, notícies, fitxes i cartells del web del Tractat d'Almisrà.", 'tractat_pagina_mapa' ),
-		'avis-legal'                             => array( 'Avís legal', '', "Titularitat, condicions d'ús i propietat intel·lectual del web del Tractat d'Almisrà.", 'tractat_pagina_avis' ),
+		'mapa-web'                               => array( 'Mapa web', '', "Totes les pàgines, notícies, fitxes i cartells de la web del Tractat d'Almisrà.", 'tractat_pagina_mapa' ),
+		'avis-legal'                             => array( 'Avís legal', '', "Titularitat, condicions d'ús i propietat intel·lectual de la web del Tractat d'Almisrà.", 'tractat_pagina_avis' ),
 		'politica-de-privadesa'                  => array( 'Política de privadesa', '', "Quines dades personals tracta l'Associació Cultural del Tractat d'Almisrà, per a què i com pots exercir els teus drets.", 'tractat_pagina_privadesa' ),
-		'politica-de-cookies'                    => array( 'Política de cookies', '', "Quines galetes usa el web del Tractat d'Almisrà i com pots controlar-les.", 'tractat_pagina_cookies' ),
+		'politica-de-cookies'                    => array( 'Política de cookies', '', "Quines galetes usa la web del Tractat d'Almisrà i com pots controlar-les.", 'tractat_pagina_cookies' ),
 	);
 }
 
@@ -190,7 +190,7 @@ function tractat_pagina_inici(): string {
 		)
 	);
 
-	// Dos detalls en gran: les imatges que obrien el web anterior.
+	// Dos detalls en gran: les imatges que obrien la web anterior.
 	$detalls = '';
 	foreach ( array( '2015' => 'Sergi Gómez i Soler i Juanjo Alcaide', '1986' => 'Antoni Miró' ) as $any => $autor ) {
 		$detalls .= tb_img(
@@ -384,6 +384,7 @@ function tractat_pagina_que_es(): string {
 	. tb_h( 'On quedà la frontera' )
 	. tb_p( 'El pacte delimita la frontera meridional, al sud del Xúquer, entre els regnes de València i Castella. En la representació, Jaume I ho diu amb estos versos:' )
 	. tb_cita( array( '«Que el rei En Jaume,', 'per si e pels seus successors,', 'arbitra, concedeix e determina', "a l'esmentat infant N'Alfons,", 'e als seus successors,', 'a perpetuïtat:', "els castells e viles d'Alacant, Aigües e Bussot,", 'ab tots els seus térmens,', 'segons va el terreny', 'fins al port de Biar»' ) )
+	. tb_ninot( 'pj-dos-estiren', "Jaume I, plantat i tranquil amb una mà en la cintura, i l'infant Alfons, que tira amb tot el cos, estiren un pergamí en blanc, cada un per una punta", 'estiren' )
 	. tb_img(
 		'',
 		array(
@@ -509,7 +510,7 @@ function tractat_pagina_arxiu(): string {
 	$seccions = array(
 		array( 'Cartelleria', 'arxiu/cartelleria', 'cartells', '1977.jpg', 'Els cartells de cada edició, amb la seua autoria.' ),
 		array( 'Fotos', 'arxiu/les-fotos-del-tractat-dalmisra', 'les-fotos-del-tractat-dalmisra', '2019/01/20.jpg', "Escenes de la representació i retrats de l'elenc." ),
-		array( 'Auques', 'arxiu/auques', 'auques', 'Auca-Tractat-1995-.jpg', 'El Tractat contat en vinyetes, de 1995.' ),
+		array( 'Auques', 'arxiu/auques', 'auques', 'Auca-Tractat-1995-2-.jpg', 'El Tractat contat en vinyetes, de 1995.' ),
 		array( 'Publicacions', 'arxiu/publicacions', 'publicacions', 'Llibret01.jpg', 'Llibres editats al voltant del Tractat.' ),
 		array( 'Recull de premsa', 'arxiu/recull-de-premsa', 'recull-de-premsa', 'Tractat-Almisrà-al-diari-Información.jpg', 'El que han publicat els diaris i les revistes.' ),
 		array( 'Altres materials', 'arxiu/altres', 'altres', 'Gravat01.jpg', "Facsímils, gravats, motius i l'edifici de l'Associació." ),
@@ -542,8 +543,8 @@ function tractat_pagina_fotos(): string {
 
 /** Auques. */
 function tractat_pagina_auques(): string {
-	return tb_p( 'Una auca conta una història en vinyetes numerades, amb uns versos al peu de cada una. Estes són de 1995. Toca-les per a llegir-les en gran.', array( 'className' => 'is-style-entrada' ) )
-	. tb_galeria( array( 'Auca-Tractat-1995-.jpg' => 'Auca del Tractat, 1995. Primera làmina.', 'Auca-Tractat-1995-2-.jpg' => 'Auca del Tractat, 1995. Segona làmina.' ), 'galeria-arxiu galeria-gran', 2 );
+	return tb_p( "Una auca conta una història en vinyetes, amb uns versos al peu de cada una. La del Tractat d'Almisrà és de 1995 i forma part de la unitat didàctica «Un passeig pel nostre passat. Almisrà i el seu Tractat», amb idea i text de Susanna Francés i Tomás i Vicent Luna i Sirera.", array( 'className' => 'is-style-entrada' ) )
+	. tb_galeria( array( 'Auca-Tractat-1995-2-.jpg' => "Coberta de l'auca, 1995.", 'Auca-Tractat-1995-.jpg' => "Contracoberta, amb els crèdits i un dibuix del pacte." ), 'galeria-arxiu galeria-gran galeria-parella', 2 );
 }
 
 /** Publicacions. */
@@ -567,7 +568,7 @@ function tractat_pagina_premsa(): string {
 			'Tractat-Almisrà-al-diari-Les-Muntanyes-2.jpg'      => "El Tractat d'Almisrà en <em>Les Muntanyes</em>.",
 			'Tractat-Almisrà-al-diari-Les-Muntanyes.jpg'        => "El Tractat d'Almisrà en el periòdic <em>El Grat</em>.",
 			'Romà2019.jpg'                                      => 'Entrevista amb Romà Francés en <em>El Grat</em> (2019).',
-			'Captura-de-Pantalla-2019-08-11-a-les-14.01.37.png' => 'Notícia sobre el nou web en <em>El Grat</em> (2019).',
+			'Captura-de-Pantalla-2019-08-11-a-les-14.01.37.png' => 'Notícia sobre la nova web en <em>El Grat</em> (2019).',
 		),
 		'galeria-arxiu galeria-gran',
 		3
@@ -688,16 +689,16 @@ function tractat_dades_titular(): string {
 
 /** Avís legal (esborrany que ha de revisar l'Associació). */
 function tractat_pagina_avis(): string {
-	return tb_h( 'Qui és responsable del web' )
-	. tb_p( "D'acord amb l'article 10 de la Llei 34/2002, de servicis de la societat de la informació i de comerç electrònic, estes són les dades de la titularitat d'este web:" )
+	return tb_h( 'Qui és responsable de la web' )
+	. tb_p( "D'acord amb l'article 10 de la Llei 34/2002, de servicis de la societat de la informació i de comerç electrònic, estes són les dades de la titularitat d'esta web:" )
 	. tractat_dades_titular()
 	. tb_h( "Condicions d'ús" )
-	. tb_p( "L'accés al web és gratuït i no cal registrar-se. L'Associació procura que la informació siga correcta i estiga al dia, però pot haver-hi errors o canvis d'última hora, sobretot en dates i horaris. Si has de desplaçar-te, confirma-ho abans per telèfon o correu." )
+	. tb_p( "L'accés a la web és gratuït i no cal registrar-se. L'Associació procura que la informació siga correcta i estiga al dia, però pot haver-hi errors o canvis d'última hora, sobretot en dates i horaris. Si has de desplaçar-te, confirma-ho abans per telèfon o correu." )
 	. tb_h( 'Propietat intel·lectual' )
-	. tb_p( "Els textos, les imatges i el disseny d'este web pertanyen a l'Associació, excepte quan se n'indica una altra autoria. Els cartells, les fotografies i les publicacions de l'arxiu són obra dels seus autors i autores." )
+	. tb_p( "Els textos, les imatges i el disseny d'esta web pertanyen a l'Associació, excepte quan se n'indica una altra autoria. Els cartells, les fotografies i les publicacions de l'arxiu són obra dels seus autors i autores." )
 	. tb_p( "Pots enllaçar i citar els continguts si en mencions la procedència. Per a reproduir-los, modificar-los o usar-los amb finalitat comercial, demana'ns permís." )
 	. tb_h( 'Imatge de les persones' )
-	. tb_p( "El web mostra persones que participen en la representació i en els actes de l'Associació. Si apareixes en una imatge i vols que la retirem, escriu-nos i ho farem." )
+	. tb_p( "La web mostra persones que participen en la representació i en els actes de l'Associació. Si apareixes en una imatge i vols que la retirem, escriu-nos i ho farem." )
 	. tb_h( 'Enllaços a altres webs' )
 	. tb_p( 'Els enllaços a webs externs són informatius. L\'Associació no controla el contingut ni les condicions d\'estos webs.' )
 	. tb_h( 'Dades personals i galetes' )
@@ -718,11 +719,11 @@ function tractat_pagina_privadesa(): string {
 			"<strong>Butlletí:</strong> correu electrònic, si t'hi subscrius, per a enviar-te notícies del Tractat. La base jurídica és el teu consentiment, i pots donar-te de baixa en qualsevol moment.",
 		)
 	)
-	. tb_p( 'En este web no demanem mai el DNI ni dades bancàries.' )
+	. tb_p( 'En esta web no demanem mai el DNI ni dades bancàries.' )
 	. tb_h( 'Quant de temps les guardem' )
 	. tb_p( "Els missatges es conserven el temps necessari per a atendre't. Si et fas soci o sòcia, les dades es conserven mentre dure la relació i, després, durant els terminis que marca la llei." )
 	. tb_h( 'Qui les rep' )
-	. tb_p( "No cedim les teues dades a tercers, excepte si la llei ens hi obliga. Els formularis arriben per correu electrònic i no es guarden en la base de dades del web. El correu de l'Associació funciona amb Gmail (Google) i el butlletí amb Mailchimp, que actuen com a proveïdors i poden tractar dades fora de l'Espai Econòmic Europeu amb les garanties que preveu el Reglament." )
+	. tb_p( "No cedim les teues dades a tercers, excepte si la llei ens hi obliga. Els formularis arriben per correu electrònic i no es guarden en la base de dades de la web. El correu de l'Associació funciona amb Gmail (Google) i el butlletí amb Mailchimp, que actuen com a proveïdors i poden tractar dades fora de l'Espai Econòmic Europeu amb les garanties que preveu el Reglament." )
 	. tb_h( 'Quins drets tens' )
 	. tb_p( "Pots accedir a les teues dades, rectificar-les, suprimir-les, oposar-te al tractament, limitar-lo o demanar-ne la portabilitat, i retirar el consentiment quan vulgues. Escriu-nos al correu que apareix dalt." )
 	. tb_p( "Si creus que no hem atés bé la teua petició, pots reclamar davant de l'<a href=\"https://www.aepd.es/\">Agència Espanyola de Protecció de Dades</a>." )
@@ -733,9 +734,9 @@ function tractat_pagina_privadesa(): string {
 /** Política de cookies (esborrany que ha de revisar l'Associació). */
 function tractat_pagina_cookies(): string {
 	return tb_h( 'Què és una galeta?' )
-	. tb_p( "Una galeta o <em>cookie</em> és un fitxer menut que un web guarda en el teu navegador per a recordar informació, com ara que has iniciat sessió." )
+	. tb_p( "Una galeta o <em>cookie</em> és un fitxer menut que una web guarda en el teu navegador per a recordar informació, com ara que has iniciat sessió." )
 	. tb_h( 'Galetes pròpies' )
-	. tb_p( "Pots visitar este web sense que s'instal·le cap galeta d'anàlisi ni de publicitat. Només el personal que inicia sessió per a editar el web usa galetes tècniques de WordPress, necessàries per a treballar-hi." )
+	. tb_p( "Pots visitar esta web sense que s'instal·le cap galeta d'anàlisi ni de publicitat. Només el personal que inicia sessió per a editar la web usa galetes tècniques de WordPress, necessàries per a treballar-hi." )
 	. tb_h( 'Galetes de tercers' )
 	. tb_p( "Els vídeos i els mapes no es carreguen fins que toques el botó per a obrir-los. A partir d'eixe moment, el servici que els oferix pot instal·lar les seues galetes:" )
 	. tb_ll(
@@ -796,6 +797,7 @@ function tractat_patro_comissio(): string {
 	if ( ! $text ) {
 		return '';
 	}
+	$text   = str_replace( 'El Terrós', 'El Terròs', $text ); // Com l'escriu la colla en la resta de la web.
 	$h      = tb_h( "Comissió Consultiva Cultural i Artística" ) . tb_p( "Persones que assessoren l'Associació del Tractat en història, llengua, música, teatre i patrimoni." );
 	$llista = array();
 	$aboca  = static function () use ( &$llista, &$h ) {

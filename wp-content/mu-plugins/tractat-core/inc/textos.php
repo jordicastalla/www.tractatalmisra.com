@@ -160,7 +160,7 @@ function tractat_textos_posa_imatge( array $bloc, int $id ): array {
 	return $bloc;
 }
 
-/** Canvia un vídeo. Només YouTube i Vimeo, que són els que el web sap mostrar sense galetes prèvies. */
+/** Canvia un vídeo. Només YouTube i Vimeo, que són els que la web sap mostrar sense galetes prèvies. */
 function tractat_textos_posa_video( array $bloc, string $url ): array {
 	$amfitrio = (string) wp_parse_url( $url, PHP_URL_HOST );
 	if ( ! preg_match( '/(^|\.)(vimeo\.com|youtube\.com|youtu\.be)$/', $amfitrio ) ) {

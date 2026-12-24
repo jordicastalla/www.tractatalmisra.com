@@ -52,7 +52,7 @@ function tractat_redireccions_page_id(): array {
 	);
 }
 
-/** Adreça completa respectant el format d'enllaços del web (amb barra final o sense). */
+/** Adreça completa respectant el format d'enllaços de la web (amb barra final o sense). */
 function tractat_url( string $cami ): string {
 	return '' === $cami ? home_url( '/' ) : home_url( user_trailingslashit( '/' . $cami ) );
 }

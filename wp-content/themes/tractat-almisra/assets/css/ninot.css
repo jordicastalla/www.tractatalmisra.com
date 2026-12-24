@@ -34,6 +34,12 @@
 .franja--museu .ninot.ninot img{padding:0;border:0;outline:0}
 @media (max-width:781px){.franja--museu .wp-block-column.wp-block-column:has(>.ninot){order:3;margin-top:1rem}}
 
+/* Estiren el pergamí plantats damunt del mapa de la frontera */
+.ninot--estiren{--w:46rem}
+.ninot--estiren.ninot.ninot{z-index:1;margin:clamp(2rem,5vw,3.5rem) auto 0!important}
+.ninot--estiren+.mapa-frontera.mapa-frontera{margin-top:clamp(-1.6rem,-2.2vw,-.5rem)!important}
+@media (min-width:80rem){.fulla:not(.fulla--ampla) .wp-block-post-content>.ninot--estiren{left:calc((var(--ini) + 38rem - 50vw)/2)}}
+
 /* Les dos corones: es difuminen per davall i pels costats, on el dibuix està tallat */
 .ninot--corona{--w:26rem;margin-inline:auto!important}
 .ninot--corona img{-webkit-mask:linear-gradient(#000 76%,#0000 97%),linear-gradient(90deg,#0000,#000 7% 93%,#0000);mask:linear-gradient(#000 76%,#0000 97%),linear-gradient(90deg,#0000,#000 7% 93%,#0000);-webkit-mask-composite:source-in;mask-composite:intersect}

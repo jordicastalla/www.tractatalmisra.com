@@ -3,7 +3,7 @@
  * Formularis de contacte i de sol·licitud de soci/a.
  *
  * No demanen DNI ni dades bancàries, no desen res en la base de dades i no carreguen cap script.
- * Protecció: camp trampa, temps mínim signat i límit d'enviaments per connexió. No s'usa nonce
+ * Protecció: camp trampa, temps mínim signat i límit d'enviaments per connexió i en total. No s'usa nonce
  * perquè el formulari és anònim i ha de funcionar en pàgines servides des de la memòria cau.
  *
  * @package Tractat_Core
@@ -43,7 +43,10 @@ function tractat_bloc_formulari( array $atributs ): string {
 			? __( 'Hem rebut la teua sol·licitud. Et contactarem per a completar l\'alta.', 'tractat-core' )
 			: __( 'Hem rebut el teu missatge. Et contestarem tan prompte com puguem.', 'tractat-core' ),
 		'camps'  => __( 'Falta algun camp obligatori o el correu no és vàlid. Revisa-ho i torna a enviar-lo.', 'tractat-core' ),
-		'limit'  => __( 'S\'han enviat massa missatges des d\'esta connexió. Torna a provar-ho d\'ací a una hora.', 'tractat-core' ),
+		/* translators: %s: correu de contacte */
+		'limit'  => sprintf( __( 'S\'han enviat massa missatges en poc de temps. Torna a provar-ho d\'ací a una hora o escriu-nos a %s.', 'tractat-core' ), tractat_dada( 'correu' ) ),
+		/* translators: %s: correu de contacte */
+		'torna'  => sprintf( __( 'El missatge no s\'ha enviat perquè la pàgina havia caducat. Torna a omplir-lo i, si no va, escriu-nos a %s.', 'tractat-core' ), tractat_dada( 'correu' ) ),
 		/* translators: %s: correu de contacte */
 		'error'  => sprintf( __( 'No s\'ha pogut enviar. Escriu-nos directament a %s.', 'tractat-core' ), tractat_dada( 'correu' ) ),
 	);
@@ -107,20 +110,24 @@ function tractat_processa_formulari(): void {
 	// Robots: contestem com si tot haguera anat bé i no enviem res.
 	$t     = isset( $_POST['t'] ) ? sanitize_text_field( wp_unslash( $_POST['t'] ) ) : '';
 	$temps = (int) $t;
-	if ( ! empty( $_POST['web'] ) || ! hash_equals( tractat_signa_temps( $temps ), $t ) || time() - $temps < 3 ) {
+	if ( ! empty( $_POST['web'] ) ) {
 		$acaba( 'ok' );
+	}
+	// Ací pot haver-hi una persona (la pàgina era vella o el navegador ha omplit els camps tot sol): cal dir-li que no ha eixit.
+	if ( ! hash_equals( tractat_signa_temps( $temps ), $t ) || time() - $temps < 3 ) {
+		$acaba( 'torna' );
 	}
 
 	$dades = array();
 	foreach ( tractat_camps_formulari( $tipus ) as $nom => [ , $mena, $obligatori, , $max ] ) {
 		$valor         = isset( $_POST[ $nom ] ) && is_string( $_POST[ $nom ] ) ? wp_unslash( $_POST[ $nom ] ) : ''; // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized
 		$valor         = match ( $mena ) {
-			'email'    => sanitize_email( $valor ),
+			'email'    => is_email( trim( $valor ) ) ? sanitize_email( $valor ) : '',
 			'textarea' => sanitize_textarea_field( $valor ),
 			default    => sanitize_text_field( $valor ),
 		};
 		$dades[ $nom ] = mb_substr( $valor, 0, $max );
-		if ( ( $obligatori && '' === $dades[ $nom ] ) || ( 'email' === $mena && ! is_email( $dades[ $nom ] ) ) ) {
+		if ( $obligatori && '' === $dades[ $nom ] ) {
 			$acaba( 'camps' );
 		}
 	}
@@ -129,14 +136,17 @@ function tractat_processa_formulari(): void {
 	}
 	// phpcs:enable
 
-	// Límit: 5 enviaments per hora i connexió. Es desa només un resum irreversible de la IP.
+	// Límit per hora: 5 enviaments per connexió i 60 en total. Es desa només un resum irreversible de la IP.
 	$ip    = isset( $_SERVER['REMOTE_ADDR'] ) ? sanitize_text_field( wp_unslash( $_SERVER['REMOTE_ADDR'] ) ) : '';
 	$clau  = 'tractat_f_' . substr( hash_hmac( 'sha256', $ip, wp_salt() ), 0, 24 );
 	$compte = (int) get_transient( $clau );
-	if ( $compte >= 5 ) {
+	$hora   = 'tractat_f_' . gmdate( 'YmdH' );
+	$total  = (int) get_transient( $hora );
+	if ( $compte >= 5 || $total >= 60 ) {
 		$acaba( 'limit' );
 	}
 	set_transient( $clau, $compte + 1, HOUR_IN_SECONDS );
+	set_transient( $hora, $total + 1, HOUR_IN_SECONDS );
 
 	$assumpte = 'soci' === $tipus
 		? __( 'Nova sol·licitud de soci/a', 'tractat-core' )
@@ -146,7 +156,7 @@ function tractat_processa_formulari(): void {
 	foreach ( tractat_camps_formulari( $tipus ) as $nom => $camp ) {
 		$cos .= $camp[0] . ":\n" . ( $dades[ $nom ] ?: '—' ) . "\n\n";
 	}
-	$cos .= '-- ' . "\n" . sprintf( /* translators: %s: adreça del web */ __( 'Enviat des de %s', 'tractat-core' ), home_url() );
+	$cos .= '-- ' . "\n" . sprintf( /* translators: %s: adreça de la web */ __( 'Enviat des de %s', 'tractat-core' ), home_url() );
 
 	$enviat = wp_mail(
 		array_map( 'trim', explode( ',', tractat_dada( 'correu_formularis' ) ) ),

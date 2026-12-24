@@ -57,7 +57,7 @@ function tractat_video( string $url ): string {
 	wp_enqueue_script( 'tractat-incrustats' );
 
 	return sprintf(
-		'<div class="tractat-video" data-marc="%1$s" data-titol="%2$s"><a class="tractat-video__boto" href="%3$s">%4$s<span class="tractat-video__text">%5$s</span></a><p class="tractat-video__nota">%6$s</p></div>',
+		'<div class="tractat-video" data-marc="%1$s" data-titol="%2$s"><a class="tractat-video__boto" href="%3$s">%4$s<span class="tractat-video__text">%5$s</span></a><span class="tractat-video__nota">%6$s</span></div>',
 		esc_url( $marc ),
 		/* translators: %s: servici de vídeo */
 		esc_attr( $titol ?: sprintf( __( 'Vídeo de %s', 'tractat-core' ), $nom ) ),

@@ -57,13 +57,44 @@ function tractat_titol_seo(): string {
 		$a = tractat_autoria( get_the_ID() );
 		return 'Cartell de ' . get_post_meta( get_the_ID(), 'any_edicio', true ) . ( $a ? ', ' . $a : '' ) . ' | ' . $web;
 	}
+	if ( is_tag() ) {
+		return 'Notícies sobre ' . single_term_title( '', false ) . ' | ' . $web; // Que no es confonga amb la pàgina del mateix nom.
+	}
 	return '';
 }
+
+/** Un títol que Google tallaria no porta el nom de la web al final: el lloc és per a la notícia. */
+function tractat_titol_curt( $titol ) {
+	return is_string( $titol ) && mb_strlen( html_entity_decode( $titol, ENT_QUOTES, 'UTF-8' ) ) > 65
+		? preg_replace( "/\s+(?:\||–|-|&#8211;)\s+El Tractat d(?:'|’|&#039;|&#8217;)Almisrà$/u", '', $titol )
+		: $titol;
+}
+add_filter( 'document_title', 'tractat_titol_curt', 20 );
+add_filter( 'wpseo_title', 'tractat_titol_curt', 30 );
 
 /** Posa punt als subtítols i paràgrafs que no en porten, perquè en els resums no s'enganxen amb la frase següent. */
 function tractat_tanca_paragrafs( string $html ): string {
 	return (string) preg_replace( '#([\p{L}\p{N}»")\]])((?:\s|&nbsp;|</(?:strong|b|em|i|span)>)*</(?:p|h[1-6])>)#u', '$1.$2', $html );
 }
+
+/** Els títols de dins d'una notícia van en orde (2, 3, 4…) encara que s'hagen escrit en «Títol 6» perquè ixen menuts. */
+function tractat_ordena_titols( string $html ): string {
+	$pila = array( array( 1, 1 ) );
+	return (string) preg_replace_callback(
+		'#<(/?)h([2-6])\b#i',
+		static function ( array $m ) use ( &$pila ): string {
+			if ( '' === $m[1] ) {
+				while ( end( $pila )[0] >= (int) $m[2] ) {
+					array_pop( $pila );
+				}
+				$pila[] = array( (int) $m[2], end( $pila )[1] + 1 );
+			}
+			return '<' . $m[1] . 'h' . max( 2, end( $pila )[1] );
+		},
+		$html
+	);
+}
+add_filter( 'the_content', static fn( $html ) => is_singular( 'post' ) && in_the_loop() ? tractat_ordena_titols( (string) $html ) : $html, 30 );
 
 // Resums automàtics de les notícies (la portada, l'arxiu i la cerca).
 add_filter( 'the_content', static fn( $html ) => doing_filter( 'get_the_excerpt' ) ? tractat_tanca_paragrafs( (string) $html ) : $html, 30 );
@@ -86,7 +117,7 @@ function tractat_descripcio_seo(): string {
 		return "Notícies del Tractat d'Almisrà: representacions, actes commemoratius, articles i vídeos de l'Associació Cultural.";
 	}
 	if ( is_category() || is_tag() ) {
-		return wp_strip_all_tags( term_description() ) ?: sprintf( "Publicacions sobre «%s» en el web del Tractat d'Almisrà.", single_term_title( '', false ) );
+		return wp_strip_all_tags( term_description() ) ?: sprintf( "Publicacions sobre «%s» en la web del Tractat d'Almisrà.", single_term_title( '', false ) );
 	}
 	if ( ! is_singular() ) {
 		return '';
@@ -120,13 +151,19 @@ function tractat_descripcio_seo(): string {
 function tractat_no_indexar(): bool {
 	return ( is_singular( 'actor' ) && get_post_meta( get_the_ID(), 'no_indexar', true ) )
 		|| is_search() || is_author() || is_date()
+		|| is_category( 'noticies' ) // És la mateixa llista que la pàgina de Notícies.
 		|| ( is_tag() && (int) ( get_queried_object()->count ?? 0 ) < 3 )
 		|| ( is_tax( 'autor_cartell' ) && (int) ( get_queried_object()->count ?? 0 ) < 2 );
 }
 
-/** Etiquetes amb menys de 3 entrades i autories amb un sol cartell. */
-function tractat_termes_prims( array $taxonomies = array( 'post_tag', 'autor_cartell' ) ): array {
+/** Etiquetes amb menys de 3 entrades, autories amb un sol cartell i la categoria que repetix la pàgina de Notícies. */
+function tractat_termes_prims( array $taxonomies = array( 'post_tag', 'autor_cartell', 'category' ) ): array {
 	$ids = array();
+	if ( in_array( 'category', $taxonomies, true ) ) {
+		$taxonomies = array_diff( $taxonomies, array( 'category' ) );
+		$noticies   = get_category_by_slug( 'noticies' );
+		$ids        = $noticies ? array( $noticies->term_id ) : array();
+	}
 	foreach ( $taxonomies as $tax ) {
 		$termes = get_terms(
 			array(
@@ -197,7 +234,7 @@ add_filter(
 add_filter(
 	'wp_sitemaps_taxonomies_query_args',
 	static function ( array $args, string $tax ) {
-		$args['exclude'] = tractat_termes_prims( array_intersect( array( 'post_tag', 'autor_cartell' ), array( $tax ) ) );
+		$args['exclude'] = tractat_termes_prims( array_intersect( array( 'post_tag', 'autor_cartell', 'category' ), array( $tax ) ) );
 		return $args;
 	},
 	10,

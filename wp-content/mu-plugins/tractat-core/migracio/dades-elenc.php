@@ -1,6 +1,6 @@
 <?php
 /**
- * Elenc: slug antic de /team/ => [grup, tipus, anys documentats en les notícies del web].
+ * Elenc: slug antic de /team/ => [grup, tipus, anys documentats en les notícies de la web].
  * L'ordre de la llista és l'ordre de presentació. Nom, personatge, text i retrat ixen de la fitxa antiga.
  *
  * @package Tractat_Core

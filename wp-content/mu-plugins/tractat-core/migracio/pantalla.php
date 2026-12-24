@@ -101,7 +101,7 @@ function tractat_pantalla_migracio(): void {
 		<?php elseif ( 'error' === $resultat ) : ?>
 			<div class="notice notice-error"><p><?php echo esc_html( (string) get_transient( 'tractat_error' ) ); ?></p></div>
 		<?php endif; ?>
-		<p><strong><?php echo esc_html( $marxa ? __( 'El web nou està en marxa.', 'tractat-core' ) : __( 'El web nou encara no és públic. Les visites veuen el web de sempre.', 'tractat-core' ) ); ?></strong></p>
+		<p><strong><?php echo esc_html( $marxa ? __( 'La web nova està en marxa.', 'tractat-core' ) : __( 'La web nova encara no és públic. Les visites veuen la web de sempre.', 'tractat-core' ) ); ?></strong></p>
 		<p><?php esc_html_e( 'Fes una còpia de seguretat abans de començar. Este assistent no esborra res i tots els passos es poden desfer.', 'tractat-core' ); ?></p>
 
 		<h2><?php esc_html_e( '1. Prepara el contingut', 'tractat-core' ); ?></h2>
@@ -135,7 +135,7 @@ function tractat_pantalla_migracio(): void {
 
 		<h2><?php esc_html_e( '2. Convertix les imatges a WebP', 'tractat-core' ); ?></h2>
 		<?php if ( ! tractat_pot_webp() ) : ?>
-			<p><?php esc_html_e( 'Este servidor no pot crear imatges WebP. Demana a l\'allotjament que active WebP en GD o Imagick. El web funcionarà igual amb les imatges actuals.', 'tractat-core' ); ?></p>
+			<p><?php esc_html_e( 'Este servidor no pot crear imatges WebP. Demana a l\'allotjament que active WebP en GD o Imagick. La web funcionarà igual amb les imatges actuals.', 'tractat-core' ); ?></p>
 		<?php else : ?>
 			<p><?php esc_html_e( 'Crea còpies lleugeres de les imatges. Els originals es queden com estan. Deixa la pestanya oberta fins que acabe.', 'tractat-core' ); ?></p>
 			<p>
@@ -171,22 +171,22 @@ function tractat_pantalla_migracio(): void {
 			<?php endforeach; ?>
 		</ul>
 
-		<h2><?php esc_html_e( '4. Posa en marxa el web nou', 'tractat-core' ); ?></h2>
+		<h2><?php esc_html_e( '4. Posa en marxa la web nova', 'tractat-core' ); ?></h2>
 		<?php if ( ! $marxa ) : ?>
 			<p><?php esc_html_e( 'Activa el tema, publica les pàgines noves en les adreces de sempre, passa les antigues a esborrany i posa en marxa les redireccions 301.', 'tractat-core' ); ?></p>
 			<?php foreach ( $obstacles as $o ) : ?>
 				<p><?php echo esc_html( $o ); ?></p>
 			<?php endforeach; ?>
-			<p><?php tractat_boto_accio( 'publica', __( 'Posa en marxa el web nou', 'tractat-core' ), 'button button-primary', ! $obstacles ); ?></p>
+			<p><?php tractat_boto_accio( 'publica', __( 'Posa en marxa la web nova', 'tractat-core' ), 'button button-primary', ! $obstacles ); ?></p>
 		<?php else : ?>
-			<p><?php tractat_boto_accio( 'desfes', __( 'Torna al web antic', 'tractat-core' ) ); ?></p>
+			<p><?php tractat_boto_accio( 'desfes', __( 'Torna a la web antiga', 'tractat-core' ) ); ?></p>
 			<p class="description"><?php esc_html_e( 'Recupera el tema, les pàgines i els ajustos d\'abans. El contingut nou es conserva en esborrany.', 'tractat-core' ); ?></p>
 		<?php endif; ?>
 
 		<?php $plugins = tractat_plugins_antics(); ?>
 		<?php if ( $marxa && $plugins ) : ?>
 			<h2><?php esc_html_e( '5. Desactiva els plugins de la plantilla antiga', 'tractat-core' ); ?></h2>
-			<p><?php esc_html_e( 'Mentre estiguen actius continuaran carregant fitxers en totes les pàgines. Comprova primer que el web nou va bé.', 'tractat-core' ); ?></p>
+			<p><?php esc_html_e( 'Mentre estiguen actius continuaran carregant fitxers en totes les pàgines. Comprova primer que la web nova va bé.', 'tractat-core' ); ?></p>
 			<form method="post" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>">
 				<?php wp_nonce_field( 'tractat_plugins' ); ?>
 				<input type="hidden" name="action" value="tractat_migra"><input type="hidden" name="pas" value="plugins">
@@ -200,7 +200,7 @@ function tractat_pantalla_migracio(): void {
 		<?php $sobra = tractat_es_pot_esborrar(); ?>
 		<?php if ( $sobra ) : ?>
 			<h2><?php esc_html_e( 'Què es pot esborrar', 'tractat-core' ); ?></h2>
-			<p><?php esc_html_e( 'Este contingut ja no fa falta. Esborra\'l a mà quan estigues segur que no el vols recuperar: si l\'esborres, el botó de tornar al web antic ja no el podrà restaurar.', 'tractat-core' ); ?></p>
+			<p><?php esc_html_e( 'Este contingut ja no fa falta. Esborra\'l a mà quan estigues segur que no el vols recuperar: si l\'esborres, el botó de tornar a la web antiga ja no el podrà restaurar.', 'tractat-core' ); ?></p>
 			<?php foreach ( $sobra as $titol => $llista ) : ?>
 				<details><summary><?php echo esc_html( $titol . ' (' . count( $llista ) . ')' ); ?></summary>
 					<ul class="ul-disc">
@@ -244,20 +244,20 @@ if ( defined( 'WP_CLI' ) && WP_CLI ) {
 				WP_CLI::success( 'Imatges convertides.' );
 			}
 
-			/** Posa en marxa el web nou. */
+			/** Posa en marxa la web nova. */
 			public function publica(): void {
 				try {
 					tractat_publica();
-					WP_CLI::success( 'El web nou està en marxa.' );
+					WP_CLI::success( 'La web nova està en marxa.' );
 				} catch ( Throwable $e ) {
 					WP_CLI::error( $e->getMessage() );
 				}
 			}
 
-			/** Torna al web antic. */
+			/** Torna a la web antiga. */
 			public function desfes(): void {
 				tractat_desfes();
-				WP_CLI::success( 'S\'ha recuperat el web antic.' );
+				WP_CLI::success( 'S\'ha recuperat la web antiga.' );
 			}
 
 			/** Mostra els pendents i què es pot esborrar. */

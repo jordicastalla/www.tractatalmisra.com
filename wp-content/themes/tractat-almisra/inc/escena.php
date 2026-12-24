@@ -2,7 +2,7 @@
 /**
  * Lletra pròpia, animació d'entrada i les dos mans del pacte.
  *
- * La lletra dels títols (tractat-campmirra.woff2) és la que ja usava el web de l'Associació. Té drets
+ * La lletra dels títols (tractat-campmirra.woff2) és la que ja usava la web de l'Associació. Té drets
  * reservats i no va en el repositori públic: només es carrega si el fitxer és en assets/fonts. Sense ella,
  * els títols es veuen en Texturina.
  *

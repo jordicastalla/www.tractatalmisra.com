@@ -11,10 +11,10 @@
 defined( 'ABSPATH' ) || exit;
 
 /**
- * Indica si el nou web ja està en marxa.
+ * Indica si la nova web ja està en marxa.
  *
  * Mentre es prepara la migració, les rutes noves (/qui-ho-fem/, /arxiu/cartelleria/) i les
- * redireccions no s'activen: així el web antic continua funcionant sense canvis.
+ * redireccions no s'activen: així la web antiga continua funcionant sense canvis.
  */
 function tractat_en_marxa(): bool {
 	return 'publicat' === get_option( 'tractat_estat', 'preparacio' );
@@ -22,7 +22,7 @@ function tractat_en_marxa(): bool {
 
 /**
  * Definició dels camps: clau => [etiqueta, valor per defecte, tipus, ajuda].
- * Els valors per defecte són els que publica el web actual.
+ * Els valors per defecte són els que publica la web actual.
  */
 function tractat_camps_dades(): array {
 	return array(
@@ -45,7 +45,7 @@ function tractat_camps_dades(): array {
 		'proxima_lloc'      => array( __( 'Pròxima representació: lloc', 'tractat-core' ), 'Plaça de l\'Església', 'text', '' ),
 		'facebook'          => array( 'Facebook', 'https://www.facebook.com/TractatAlmisra', 'url', '' ),
 		'youtube'           => array( 'YouTube', 'https://www.youtube.com/channel/UC6LzKB3DVo8YPjPs3PFbcYw', 'url', '' ),
-		'x'                 => array( 'X / Twitter', '', 'url', __( 'El web antic enllaçava https://twitter.com/tractatalmisra. Posa-la només si el compte continua actiu.', 'tractat-core' ) ),
+		'x'                 => array( 'X / Twitter', '', 'url', __( 'La web antiga enllaçava https://twitter.com/tractatalmisra. Posa-la només si el compte continua actiu.', 'tractat-core' ) ),
 	);
 }
 
@@ -212,7 +212,7 @@ function tractat_compta_peces( string $clau ): string {
 	return sprintf(
 		match ( $clau ) {
 			'les-fotos-del-tractat-dalmisra' => _n( '%s fotografia', '%s fotografies', $n, 'tractat-core' ),
-			'auques'                         => _n( '%s làmina', '%s làmines', $n, 'tractat-core' ),
+			'auques'                         => _n( '%s imatge', '%s imatges', $n, 'tractat-core' ),
 			'publicacions'                   => _n( '%s publicació', '%s publicacions', $n, 'tractat-core' ),
 			'recull-de-premsa'               => _n( '%s retall', '%s retalls', $n, 'tractat-core' ),
 			default                          => _n( '%s peça', '%s peces', $n, 'tractat-core' ),

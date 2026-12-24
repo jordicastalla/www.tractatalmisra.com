@@ -3,13 +3,17 @@
 .wp-block-embed .wp-block-embed__wrapper{position:static}
 .wp-embed-responsive .wp-has-aspect-ratio .wp-block-embed__wrapper::before{content:none}
 .tractat-video iframe,.tractat-mapa iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
-.tractat-video__boto{position:absolute;inset:0;display:grid;place-items:center;color:inherit!important;text-decoration:none}
+.tractat-video{background:var(--wp--preset--color--nit) url(../img/telo.webp) 50% 0/cover}
+.tractat-video__boto{position:absolute;inset:0;display:grid;place-items:center;color:var(--wp--preset--color--pergami)!important;text-decoration:none}
 .tractat-video__boto img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.tractat-video__boto::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgb(18 15 18/.72),rgb(18 15 18/.05) 55%)}
-.tractat-video__text{position:relative;z-index:1;display:inline-flex;align-items:center;gap:.8rem;background:var(--wp--preset--color--paper);color:var(--wp--preset--color--tinta);font-weight:600;padding:.85rem 1.3rem;border-radius:2px}
-.tractat-video__text::before{content:"";width:.8rem;height:.95rem;background:var(--wp--preset--color--borgonya);clip-path:polygon(0 0,100% 50%,0 100%)}
-.tractat-video__boto:hover .tractat-video__text{background:var(--wp--preset--color--borgonya);color:var(--wp--preset--color--paper)}
-.tractat-video__boto:hover .tractat-video__text::before{background:currentColor}
+.tractat-video__boto::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 50% 46%,rgb(18 15 18/.62),rgb(18 15 18/.12) 60%),linear-gradient(to top,rgb(18 15 18/.85),rgb(18 15 18/0) 42%)}
+/* El botó és un segell de lacre */
+.tractat-video__text{position:relative;z-index:1;display:grid;justify-items:center;gap:.9rem;font-family:var(--wp--preset--font-family--retols);font-weight:600;font-size:clamp(1.1rem,1rem + .7vw,1.5rem);line-height:1.2;text-shadow:0 1px 10px var(--wp--preset--color--nit),0 0 3px var(--wp--preset--color--nit)}
+.tractat-video__text::before{content:"";width:clamp(4rem,3rem + 4vw,6rem);aspect-ratio:1;border-radius:49% 51% 47% 53%/52% 48% 53% 47%;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10'%3E%3Cpath d='M4 3v4l3.3-2z' fill='%23f2e0c8'/%3E%3Ccircle cx='5' cy='5' r='3.7' fill='none' stroke='%23e6ba6b' stroke-width='.18'/%3E%3C/svg%3E") 50%/100%,radial-gradient(circle at 34% 28%,#a8353f,var(--wp--preset--color--borgonya) 58%,#4f151b);box-shadow:inset 0 0 0 3px rgb(18 15 18/.18),0 6px 22px rgb(18 15 18/.7);transition:transform .25s}
+.tractat-video__boto:hover .tractat-video__text::before{transform:scale(1.07) rotate(-4deg)}
+.tractat-video__boto:focus-visible{outline:3px solid var(--wp--preset--color--or-clar);outline-offset:-6px}
+@media (max-width:599px){.tractat-video__boto{padding-bottom:3.1rem}.tractat-video__text{gap:.45rem}.tractat-video__text::before{width:3.5rem}}
+@media (prefers-reduced-motion:reduce){.tractat-video__text::before{transition:none}}
 .tractat-video__nota{position:absolute;z-index:1;inset:auto 0 0;margin:0;padding:.7rem 1rem;font-size:.875rem;line-height:1.35;pointer-events:none}
 .tractat-mapa{box-sizing:border-box;padding:clamp(1.5rem,4vw,2.5rem);background:var(--wp--preset--color--pergami);border:1px solid var(--filet)}
 .tractat-mapa.es-obert{padding:0;border:0}
@@ -18,3 +22,8 @@
 .tractat-mapa__accions{display:flex;flex-wrap:wrap;gap:.75rem 1.5rem;align-items:center;margin-block:1.25rem!important}
 .tractat-mapa__boto{cursor:pointer}
 .tractat-mapa__nota{font-size:var(--wp--preset--font-size--petita);color:var(--wp--preset--color--tinta-suau)}
+
+/* En les pàgines de text, el vídeo s'alinea amb el text i se n'ix per la dreta */
+.wp-block-post-content>.wp-block-embed{clear:both;margin-block:clamp(2.75rem,5vw,4.5rem)!important}
+@media (min-width:64rem){.fulla:not(.fulla--ampla) .wp-block-post-content>.wp-block-embed.alignwide{width:auto;max-width:none!important;margin-inline:calc(50% - var(--wp--style--global--content-size)/2) max(0px,50% - 38rem)!important}}
+@media (min-width:64rem){.fulla:not(.fulla--ampla) .wp-block-post-content>.wp-block-embed.alignwide>figcaption{padding-inline:0}}

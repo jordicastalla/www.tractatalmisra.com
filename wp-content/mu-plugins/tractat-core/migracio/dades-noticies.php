@@ -1,6 +1,6 @@
 <?php
 /**
- * Context que s'afig a les entrades que només tenien un vídeo o un cartell, amb dades de les altres notícies del web.
+ * Context que s'afig a les entrades que només tenien un vídeo o un cartell, amb dades de les altres notícies de la web.
  * slug => HTML. Les adreces es generen en el moment d'afegir-les.
  *
  * @package Tractat_Core

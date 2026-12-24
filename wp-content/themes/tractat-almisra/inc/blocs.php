@@ -254,7 +254,7 @@ function tractat_bloc_filtres( array $atributs ): string {
 		}
 	}
 
-	$h = '<noscript><style>.filtres{display:none!important}</style></noscript><div class="filtres" data-total="' . $total . '"><div class="filtres__botons" role="group" aria-label="' . ( $actor ? esc_attr__( 'Filtra per grup', 'tractat-almisra' ) : esc_attr__( 'Filtra per dècada', 'tractat-almisra' ) ) . '">';
+	$h = '<div class="filtres" data-total="' . $total . '"><div class="filtres__botons" role="group" aria-label="' . ( $actor ? esc_attr__( 'Filtra per grup', 'tractat-almisra' ) : esc_attr__( 'Filtra per dècada', 'tractat-almisra' ) ) . '">';
 	$h .= '<button type="button" data-filtre="" aria-pressed="true">' . esc_html__( 'Tots', 'tractat-almisra' ) . '</button>';
 	foreach ( $botons as $classe => $nom ) {
 		$h .= '<button type="button" data-filtre="' . esc_attr( $classe ) . '" aria-pressed="false">' . esc_html( wptexturize( $nom ) ) . '</button>';

@@ -9,7 +9,7 @@ defined( 'ABSPATH' ) || exit;
 
 add_action( 'init', 'tractat_registra_tipus', 5 );
 
-/** Registra els CPT i les taxonomies. Les rutes públiques només s'activen quan el web està en marxa. */
+/** Registra els CPT i les taxonomies. Les rutes públiques només s'activen quan la web està en marxa. */
 function tractat_registra_tipus(): void {
 	$public = tractat_en_marxa();
 
@@ -119,25 +119,26 @@ function tractat_registra_tipus(): void {
 		)
 	);
 
-	$camp = static fn( string $tipus, string $etiqueta, callable $neteja, $defecte ) => array(
+	$camp = static fn( string $tipus, string $etiqueta, callable $neteja, $defecte, $api = true ) => array(
 		'type'              => $tipus,
 		'label'             => $etiqueta,
 		'single'            => true,
 		'default'           => $defecte,
-		'show_in_rest'      => true,
+		'show_in_rest'      => $api,
 		'sanitize_callback' => $neteja,
-		'auth_callback'     => static fn() => current_user_can( 'edit_posts' ),
+		'auth_callback'     => static fn( $_pot, $_clau, $id ) => current_user_can( 'edit_post', $id ),
 	);
 	register_post_meta( 'actor', 'personatge', $camp( 'string', __( 'Personatge', 'tractat-core' ), 'sanitize_text_field', '' ) );
 	register_post_meta( 'actor', 'anys_participacio', $camp( 'string', __( 'Anys de participació', 'tractat-core' ), 'sanitize_text_field', '' ) );
 	register_post_meta( 'actor', 'estat', $camp( 'string', __( 'Estat', 'tractat-core' ), static fn( $v ) => 'historic' === $v ? 'historic' : 'actiu', 'actiu' ) );
 	register_post_meta( 'actor', 'tipus', $camp( 'string', __( 'Tipus', 'tractat-core' ), static fn( $v ) => 'collectiu' === $v ? 'collectiu' : 'individual', 'individual' ) );
-	register_post_meta( 'actor', 'no_indexar', $camp( 'boolean', __( 'No indexar', 'tractat-core' ), 'rest_sanitize_boolean', false ) );
+	// Qui té esta marca (sobretot menors) no s'ha de poder llistar des de fora: només ix en mode edició.
+	register_post_meta( 'actor', 'no_indexar', $camp( 'boolean', __( 'No indexar', 'tractat-core' ), 'rest_sanitize_boolean', false, array( 'schema' => array( 'context' => array( 'edit' ) ) ) ) );
 	register_post_meta( 'cartell', 'any_edicio', $camp( 'integer', __( 'Any de l\'edició', 'tractat-core' ), 'absint', 0 ) );
 }
 
 /**
- * Regenera les rutes quan canvia l'estat del web.
+ * Regenera les rutes quan canvia l'estat de la web.
  * En esborrar-les, WordPress les torna a crear en la visita següent, ja amb els tipus registrats com toca.
  */
 foreach ( array( 'add_option_tractat_estat', 'update_option_tractat_estat' ) as $tractat_ganxo ) {
