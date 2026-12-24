@@ -166,10 +166,10 @@ a:hover{text-decoration-thickness:2px}
 /* Orla vegetal dels còdexs, al marge esquerre de les pàgines de lectura */
 @media (min-width:80rem){
 	.fulla:not(.fulla--ampla,.fulla--elenc,.fulla--fitxa){isolation:isolate}
-	.fulla:not(.fulla--ampla,.fulla--elenc,.fulla--fitxa,:has(.tractat-mapa-web))::after{content:"";position:absolute;z-index:-1;left:max(1rem,50vw - 46rem);inset-block:clamp(2.5rem,4vw,4.5rem) calc(var(--estrip) + 2rem);width:min(11vw,170px);background:url(../img/orla.svg) 50% 0/100% auto repeat-y;pointer-events:none}
+	.fulla:not(.fulla--ampla,.fulla--elenc,.fulla--fitxa,:has(.tractat-mapa-web))::after{content:"";position:absolute;z-index:-1;left:max(.25rem,50vw - 47rem);inset-block:clamp(2.5rem,4vw,4.5rem) calc(var(--estrip) + 2rem);width:min(14vw,215px);background:url(../img/orla.svg) 50% 0/100% auto repeat-y;-webkit-mask:linear-gradient(#0000,#000 2rem calc(100% - 5rem),#0000);mask:linear-gradient(#0000,#000 2rem calc(100% - 5rem),#0000);pointer-events:none}
 	.wp-block-post-content>.alignwide:is(.wp-block-embed,.wp-block-image)>figcaption{padding-inline-start:calc((100% - var(--wp--style--global--content-size))/2)}
 	/* El que és ample comença on acaba l'orla, i així no li talla les fulles */
-	.fulla:not(.fulla--ampla,.fulla--elenc,.fulla--fitxa){--ini:calc(max(1rem,50vw - 46rem) + min(11vw,170px) + 1.75rem)}
+	.fulla:not(.fulla--ampla,.fulla--elenc,.fulla--fitxa){--ini:calc(max(.25rem,50vw - 47rem) + min(14vw,215px) + .9rem)}
 	.fulla:not(.fulla--ampla,.fulla--elenc,.fulla--fitxa) .wp-block-post-content>.alignwide:not(.ninot-fila,.wp-block-embed){width:auto;max-width:none!important;margin-inline:calc(var(--ini) - 50vw + 50%) max(0px,50% - 38rem)!important}
 	.fulla:not(.fulla--ampla,.fulla--elenc,.fulla--fitxa)>.veines{width:auto;max-width:none!important;margin-inline:calc(var(--ini) - 50vw + 50%) max(0px,50% - 38rem)!important}
 	.fulla:not(.fulla--ampla,.fulla--elenc,.fulla--fitxa) .wp-block-post-content>.wp-block-image.alignwide:not(.mapa-frontera)>figcaption{padding-inline-start:calc(50vw - var(--wp--style--global--content-size)/2 - var(--ini))}
