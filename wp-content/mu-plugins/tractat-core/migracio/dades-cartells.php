@@ -58,7 +58,7 @@ return array(
 	'2019'   => array( 2019, '2019/08/CARTELL-TRACTAT-1.jpg', array( 'José Ruiz Cerdán' ), '' ),
 	'2021'   => array( 2021, '2026/02/2021.jpg', array( 'I. Bustos Estellés' ), '' ),
 	'2022'   => array( 2022, '2026/02/2022.jpg', array( 'José Miguel Francés Martínez' ), '' ),
-	'2023'   => array( 2023, '2026/02/2023.jpg', array( 'Sergi Gómez i Soler' ), '' ),
+	'2023'   => array( 2023, '2026/02/2023.jpg', array( 'Sergi Gómez i Soler', 'Juanjo Alcaide' ), '' ),
 	'2024'   => array( 2024, '2026/02/2024.jpg', array( 'Just J. Garrido Aracil' ), '' ),
 	'2025'   => array( 2025, '2026/02/2025.jpg', array( 'Just J. Garrido Aracil' ), '' ),
 	'2026'   => array( 2026, '2026/08/2026.jpg', array( 'Jesús Guillem Gisbert' ), '' ),
