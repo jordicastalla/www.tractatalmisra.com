@@ -140,6 +140,15 @@ a:hover{text-decoration-thickness:2px}
 .fulla:is(.fulla--ampla,.fulla--elenc)>.tractat-sincronitzat,.fulla--ampla .wp-block-post-content>:not(.alignwide,.alignfull){max-width:var(--wp--style--global--wide-size)!important}
 .fulla:is(.fulla--ampla,.fulla--elenc)>.tractat-sincronitzat>:is(p,h2,h3,ul,details),.fulla--ampla .wp-block-post-content>:is(p,h2,h3,ul,blockquote){box-sizing:border-box;padding-inline-end:max(0px,100% - 44rem)}
 .cap h1{margin-block:.32em 0}
+/* Capçalera amb il·lustració pròpia: el títol baix, amb contorn de tinta, com en la coberta */
+.cap--imatge{position:relative;isolation:isolate;justify-content:flex-end;min-height:clamp(24rem,44vw,40rem);background:var(--wp--preset--color--nit)}
+.cap .cap__imatge,.peu .peu__imatge{max-width:none!important;margin:0!important}
+.cap__imatge{position:absolute;z-index:-2;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 38%}
+.cap--imatge::before{content:"";position:absolute;z-index:-1;inset:0;background:linear-gradient(rgb(18 15 18/.3),#0000 28%,rgb(18 15 18/.5) 62%,rgb(18 15 18/.94))}
+.cap--imatge h1{--o:clamp(2px,.2vw,3px);--t:var(--wp--preset--color--nit);text-shadow:var(--o) 0 var(--t),calc(-1*var(--o)) 0 var(--t),0 var(--o) var(--t),0 calc(-1*var(--o)) var(--t),var(--o) var(--o) var(--t),calc(-1*var(--o)) var(--o) var(--t),var(--o) calc(-1*var(--o)) var(--t),calc(-1*var(--o)) calc(-1*var(--o)) var(--t),0 4px 18px var(--t)}
+.cap--imatge .molles ol{width:fit-content;margin-inline:auto;padding:.3rem .9rem;background:rgb(18 15 18/.84)}
+.contingut--curt .cap--imatge{min-height:86vh}
+.cap--imatge :is(p,label){text-shadow:0 0 3px var(--wp--preset--color--nit),0 0 10px var(--wp--preset--color--nit),0 0 22px var(--wp--preset--color--nit)}
 .molles ol{list-style:none;display:flex;flex-wrap:wrap;margin:0;padding:0;font-size:var(--wp--preset--font-size--petita)}
 .molles li+li{margin:0}
 .molles li+li::before{content:"◆";font-size:.5em;margin-inline:.9em;color:var(--wp--preset--color--or-tinta);vertical-align:.25em}
@@ -177,6 +186,8 @@ a:hover{text-decoration-thickness:2px}
 
 /* Peu: el campament al capvespre, al peu del Puig */
 .peu{padding-block:max(14.7rem,26.3vw) 2rem;margin-top:0;background:url(../img/campament.webp) 62% -1px/max(100%,56rem) auto no-repeat var(--wp--preset--color--nit)}
+.peu--imatge{background-image:none}
+.peu__imatge{position:absolute;inset:-1px 0 auto;width:100%;height:max(14.7rem,26.3vw);object-fit:cover;object-position:62% 100%;-webkit-mask:linear-gradient(#000 82%,#0000);mask:linear-gradient(#000 82%,#0000)}
 .peu::before{background:var(--wp--preset--color--nit);transform:translateY(.4rem)}
 .peu__graella{display:grid;grid-template-columns:1.5fr .8fr .6fr 1.3fr;gap:2.5rem clamp(1.5rem,4vw,4rem);padding-block:clamp(1.5rem,3vw,2.5rem) clamp(2.5rem,5vw,4rem)}
 .peu__graella>*,.peu__legal>*,.peu__col>*{margin:0!important}

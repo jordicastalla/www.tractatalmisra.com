@@ -1,0 +1,27 @@
+/* El Tractat → Textos i imatges */
+.tractat-textos{max-width:76rem}
+.tt-tria{display:flex;flex-wrap:wrap;gap:.6rem;align-items:center;margin:1rem 0}
+.tt-tria label{font-weight:600;font-size:1rem}
+.tt-seccio{background:#fff;border:1px solid #c3c4c7;border-radius:4px;margin:.8rem 0}
+.tt-seccio>summary{padding:.9rem 1.1rem;font-size:1.05rem;font-weight:600;cursor:pointer}
+.tt-seccio[open]>summary{border-bottom:1px solid #dcdcde}
+.tt-graella{display:grid;grid-template-columns:repeat(auto-fill,minmax(17rem,1fr));gap:1rem;padding:1.1rem}
+.tt-bloc{grid-column:1/-1}
+.tt-bloc :is(textarea,input[type=text]){width:100%;box-sizing:border-box;font-size:1rem;line-height:1.45;padding:.5rem .65rem}
+.tt-bloc textarea{field-sizing:content;min-height:2.6rem;resize:vertical}
+.tt-camp{margin:0 0 .6rem}
+.tt-camp label{display:block;font-weight:600;margin-bottom:.25rem}
+.tt-bloc--heading textarea{font-size:1.2rem;font-weight:600}
+.tt-bloc:is(.tt-bloc--image,.tt-bloc--button,.tt-bloc--cover){grid-column:auto;border:1px solid #dcdcde;border-radius:4px;padding:.9rem;background:#fbfaf7}
+.tt-bloc--vinyeta{border:3px solid #120f12!important;background:#fdf5e3!important}
+.tt-bloc h3{margin:0 0 .6rem;font-size:1rem}
+.tt-imatge{position:relative;margin-bottom:.7rem}
+.tt-imatge img{display:block;width:100%;height:11rem;object-fit:contain;background:#eee7da}
+.tt-imatge .button{margin-top:.5rem}
+.tt-imatge.es-nova::after{content:attr(data-avis);display:block;margin-top:.4rem;font-weight:600;color:#7a2329}
+.tt-buida{display:none;height:11rem;place-items:center;background:#eee7da;color:#50452f}
+.es-buida>img,.es-buida>.tt-lleva{display:none}
+.es-buida>.tt-buida{display:grid}
+.tt-lleva{margin:.75rem 0 0 .75rem!important}
+.tt-desa{position:sticky;bottom:0;z-index:5;display:flex;align-items:center;gap:1rem;padding:.9rem 1.1rem;background:#fff;border:1px solid #c3c4c7;border-radius:4px;box-shadow:0 -6px 16px rgb(0 0 0/.07)}
+.tt-pendent{font-weight:600;color:#7a2329}

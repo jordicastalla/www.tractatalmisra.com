@@ -347,6 +347,8 @@ function tractat_prepara_patrons(): int {
 function tractat_prepara_pagines(): int {
 	$n = 0;
 	foreach ( tractat_pagines_noves() as $cami => [ $titol, $plantilla, $desc, $fn ] ) {
+		// Capçalera il·lustrada: es canvia en El Tractat → Textos i imatges.
+		$cap  = 'que-es-el-tractat-dalmisra' === $cami ? tractat_art( 'comic-1-xativa', 'El castell de Xàtiva dalt de la serra i, al peu, la vila emmurallada i les tendes del setge' ) : '';
 		$r    = tractat_registre();
 		$pare = str_contains( $cami, '/' ) ? ( $r['creats'][ 'pagina:' . dirname( $cami ) ] ?? 0 ) : 0;
 		if ( ! isset( $r['creats'][ 'pagina:' . $cami ] ) && 'politica-de-privadesa' === $cami && get_page_by_path( $cami ) ) {
@@ -367,6 +369,7 @@ function tractat_prepara_pagines(): int {
 				'_wp_page_template'     => $plantilla,
 				'_yoast_wpseo_metadesc' => $desc,
 				'_tractat_cami'         => $cami,
+				'_thumbnail_id'         => $cap,
 			)
 		);
 		++$n;

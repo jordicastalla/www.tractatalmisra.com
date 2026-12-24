@@ -17,7 +17,7 @@ Cal WordPress 6.7 o posterior i PHP 8.2 o posterior.
 2. **Tema.** Pugeu `tractat-almisra.zip` en Aparença → Temes → Afig → Puja un tema. **No l'activeu encara.**
 3. **Prepareu el contingut.** En Eines → Migració del Tractat, premeu «Prepara el contingut». Crea les pàgines noves en esborrany, i el web públic no canvia.
 4. **Convertiu les imatges** a WebP des de la mateixa pantalla. Els originals es conserven.
-5. **Ompliu** Ajustos → Dades del Tractat: NIF, domicili, compte bancari, horari i pròxima representació.
+5. **Ompliu** El Tractat → Dades i quotes: NIF, domicili, compte bancari, horari i pròxima representació.
 6. **Reviseu** les pàgines noves i la llista de pendents.
 7. **Poseu en marxa el web nou.** Canvia el tema, publica les pàgines i activa les redireccions. Si alguna cosa no va bé, el botó «Torna al web antic» ho deixa tot com estava.
 8. Envieu un missatge de prova des de `/contacte` i comproveu que arriba.
@@ -32,9 +32,10 @@ Amb WP-CLI: `wp tractat prepara`, `wp tractat imatges`, `wp tractat publica`, `w
 - **Notícia nova:** Entrades → Afig. Poseu-hi imatge destacada i, si és un acte, el patró «Dades d'un acte».
 - **Persona de l'elenc:** Qui ho fem → Afig una persona. El retrat és la imatge destacada. El personatge, els anys i l'estat es posen al costat. Si algú ja no hi participa, trieu «Històric» i no l'esborreu.
 - **Cartell nou:** Cartells → Afig un cartell. El títol és l'any. Trieu-ne l'autoria i la imatge. L'arxiu, els filtres i el comptador s'actualitzen sols.
-- **Telèfon, horari, compte, xarxes:** Ajustos → Dades del Tractat. Canvien alhora en la portada, el peu, el museu i les dades per a Google.
-- **Quota de soci, quota jove i aportació d'amics:** també en Ajustos → Dades del Tractat. En canviar-les s'actualitzen soles en «Fes-te soci» i «Col·labora». Per a posar-les en un altre text, useu el codi curt `[tractat_dada clau="quota_adult"]` (o `quota_jove`, `aportacio_amics`).
-- **Vinyetes i coberta de la portada:** són imatges de la Galeria (`comic-…`). En l'editor, premeu la imatge i «Reemplaça». El text de cada cartel·la és el peu de la imatge.
+- **Telèfon, horari, compte, xarxes:** El Tractat → Dades i quotes. Canvien alhora en la portada, el peu, el museu i les dades per a Google.
+- **Quota de soci, quota jove i aportació d'amics:** també en El Tractat → Dades i quotes. En canviar-les s'actualitzen soles en «Fes-te soci» i «Col·labora». Per a posar-les en un altre text, useu el codi curt `[tractat_dada clau="quota_adult"]` (o `quota_jove`, `aportacio_amics`).
+- **Textos, vinyetes, botons i imatges de qualsevol pàgina:** El Tractat → Textos i imatges. Trieu la pàgina, canvieu les caselles i premeu «Desa els canvis». Cada desada queda en les revisions de la pàgina. L'editor de blocs continua servint igual: les dos pantalles escriuen en el mateix lloc.
+- **Capçaleres il·lustrades i dibuix del peu:** en la mateixa pantalla. Les pàgines guarden la capçalera com a imatge destacada; el peu, les llistes i la pàgina no trobada, en «Peu, llistes i pàgina no trobada». Sense imatge, ix el teló o el campament de sèrie.
 - **Menú:** Aparença → Editor → Navegació.
 - **Textos compartits** (introducció de l'elenc, Comissió Consultiva, assaig de la cartelleria, peu): Aparença → Editor → Patrons.
 - **Vídeos:** apegueu l'enllaç de YouTube o Vimeo en una línia. No es connecta amb YouTube o Vimeo fins que la persona prem «Reprodueix».
