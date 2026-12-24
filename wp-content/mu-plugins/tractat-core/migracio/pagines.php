@@ -767,7 +767,7 @@ function tractat_patro_intro_elenc(): string {
 	. tb_img( 'Tots-els-actors-2.jpg', array( 'mida' => 'full', 'align' => 'wide', 'classe' => 'foto-grup' ) );
 }
 
-/** Emblema sencer. Els de la Galeria tenen la vora dreta tallada. */
+/** Emblema de l'Associació, per a la capçalera i el peu. */
 function tractat_logo(): int {
 	return tractat_art( 'logo-tractat', "Emblema de l'Associació Cultural del Tractat d'Almisrà" );
 }
