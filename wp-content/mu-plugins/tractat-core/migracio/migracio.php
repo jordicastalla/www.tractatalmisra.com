@@ -539,6 +539,9 @@ function tractat_errades(): array {
 		// Noms confirmats per l'Associació.
 		'Salvador Domènech' => 'Salvador Doménech',
 		'Aarón Hernández' => 'Arón Hernández',
+		'Ruth Martínez Ferrandis' => 'Ruth Martínez Ferrándiz',
+		'Agustí Tortosa' => 'Agustín Tortosa',
+		'Artur Molina' => 'Arturo Molina',
 	);
 }
 
