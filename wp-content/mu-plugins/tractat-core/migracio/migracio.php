@@ -535,6 +535,8 @@ function tractat_errades(): array {
 		'conduit'       => 'conduït',
 		'còrrer'        => 'córrer',
 		'honejar'       => 'onejar',
+		'amb una pròleg' => 'amb un pròleg',
+		'Salvador Domènech' => 'Salvador Doménech', // Confirmat per l'Associació: el cognom porta accent agut.
 	);
 }
 
