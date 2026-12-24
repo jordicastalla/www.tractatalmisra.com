@@ -68,8 +68,8 @@
 	.vinyetes{grid-auto-rows:clamp(18.5rem,36vw,27rem)}
 	.vinyeta.vinyeta--globus figcaption{padding:1.5rem 2.2rem 1.7rem;font-size:clamp(1.1rem,1.9vw,1.4rem)}
 }
-.vinyeta--globus figcaption::before,.vinyeta--globus figcaption::after{content:"";position:absolute;z-index:-1;left:-4.4rem;bottom:2.6rem;width:7.4rem;height:3rem;background:var(--wp--preset--color--nit);clip-path:polygon(0 78%,100% 0,88% 88%)}
-.vinyeta--globus figcaption::after{background:#fdf5e3;clip-path:polygon(9% 74%,100% 4%,100% 60%,84% 78%)}
+.vinyeta--globus figcaption::before,.vinyeta--globus figcaption::after{content:"";position:absolute;z-index:-1;left:-36%;top:30%;width:46%;height:34%;background:var(--wp--preset--color--nit);clip-path:polygon(0 10%,80% 26%,80% 80%)}
+.vinyeta--globus figcaption::after{background:#fdf5e3;clip-path:polygon(13% 17%,100% 34%,100% 87%)}
 .vinyetes__nota{text-align:center;font-size:var(--wp--preset--font-size--petita);color:var(--wp--preset--color--tinta-suau);margin:0 auto 1.5rem!important}
 
 /* El Tractat: el casc en un medalló que se n'ix de la caixa, i l'orla al marge */
@@ -186,9 +186,9 @@
 	.vinyeta.vinyeta:nth-child(even){--e:1rem}
 	.vinyeta.vinyeta--globus:nth-child(n){aspect-ratio:1/1.12}
 	.vinyeta.vinyeta--globus img{object-position:0 0}
-	.vinyeta.vinyeta--globus figcaption{inset:auto 3% 2.5% auto;padding:1.5rem 2rem 1.7rem;font-size:min(1.3rem,5.1vw)}
-	.vinyeta--globus figcaption::before,.vinyeta--globus figcaption::after{left:2.6rem;bottom:auto;top:-2.2rem;width:2.6rem;height:3.4rem;clip-path:polygon(40% 0,100% 72%,18% 100%)}
-	.vinyeta--globus figcaption::after{clip-path:polygon(42% 14%,88% 74%,88% 100%,28% 100%)}
+	.vinyeta.vinyeta--globus figcaption{inset:auto 3% 2.5% auto;padding:1.2em 1.6em 1.35em;font-size:min(2.1rem,5.1vw)}
+	.vinyeta--globus figcaption::before,.vinyeta--globus figcaption::after{left:calc(40% - 1em);top:-1.9em;width:2em;height:2.55em;clip-path:polygon(40% 0,100% 76%,0 76%)}
+	.vinyeta--globus figcaption::after{clip-path:polygon(40% 17%,88% 78%,88% 100%,11% 100%,11% 78%)}
 	.franja--segell{padding-bottom:calc(92vw + var(--estrip));min-height:0}
 	.franja--segell .segell__text{padding-inline-end:0}
 	.gravat{inset:auto 0 0;height:calc(96vw + var(--estrip))}

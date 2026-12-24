@@ -2,7 +2,7 @@
 /**
  * Plugin Name:       Tractat Core
  * Description:       Dades del Tractat d'Almisrà: elenc, cartells, camps, redireccions 301, SEO, formularis i assistent de migració. No depén del tema.
- * Version:           1.2.0
+ * Version:           1.3.0
  * Requires at least: 6.7
  * Requires PHP:      8.2
  * Author:            Associació Cultural del Tractat d'Almisrà
@@ -19,7 +19,7 @@ if ( defined( 'TRACTAT_CORE_VERSIO' ) ) {
 	return;
 }
 
-define( 'TRACTAT_CORE_VERSIO', '1.2.0' );
+define( 'TRACTAT_CORE_VERSIO', '1.3.0' );
 define( 'TRACTAT_CORE_DIR', __DIR__ );
 define( 'TRACTAT_CORE_URL', plugin_dir_url( __FILE__ ) );
 

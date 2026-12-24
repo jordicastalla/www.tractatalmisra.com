@@ -56,7 +56,7 @@ function tractat_vinyetes(): array {
 		array( 'comic-1-xativa', 'El castell de Xàtiva dalt de la serra, la vila emmurallada al peu i, davant, les tendes i les fogueres del setge', '', 'Hivern de 1244. El castell i la vila de Xàtiva estan assetjats.' ),
 		array( 'comic-2-castella', "Soldats de Castella, d'esquena, amb llances i banderes, caminen cap a una vila emmurallada", '', "Forces castellanes s'apoderen de Moixent i Énguera, de la jurisdicció de Xàtiva." ),
 		array( 'comic-3-almisra', "El castell d'Almisrà quan cau la nit i, al peu, gent dels dos bàndols al voltant d'una foguera, entre la tenda de la Corona d'Aragó i la de Castella", '', "Els dos mandataris acorden una entrevista al castell fronterer d'Almisrà." ),
-		array( 'comic-4-jaume-i', 'Primer pla de Jaume I, amb corona i barba, que parla enfadat', 'vinyeta--globus', '«E que ho sàpiga tothom:<br>qui en Xàtiva volrà entrar<br>sobre nós e nostres hòmens<br>ben cert que haurà de passar!»' ),
+		array( 'comic-4-la-ira', "Jaume I, furiós, pega un colp de puny en la taula davant de dos emissaris de Castella; el vi salta de la copa", 'vinyeta--globus', '«E que ho sàpiga tothom:<br>qui en Xàtiva volrà entrar<br>sobre nós e nostres hòmens<br>ben cert que haurà de passar!»' ),
 		array( 'comic-5-violant', "La reina Violant agafa les mans del rei davant d'un finestral; al fons, el campament i un castell", '', 'La reina Violant intervé per la concòrdia.' ),
 		array( 'comic-6-tractat', "Primer pla de l'encaixada; una altra mà porta el document enrotllat", '', "26 de març de 1244, vespra del Diumenge de Rams: se signa el Tractat d'Almisrà." ),
 	);
@@ -70,6 +70,20 @@ function tractat_vinyeta( int $n ): array {
 /** Text de la pàgina no trobada. */
 function tractat_patro_404(): string {
 	return tb_h( '404', 1 ) . tb_p( '<strong>Xè!</strong><br>A nengun senyor del món li donarem la ciutat de Xàtiva', array( 'className' => 'globus' ) );
+}
+
+/** Quan una cerca no troba res. */
+function tractat_patro_cerca_buida(): string {
+	return tb_grup(
+		tb_p( 'No hem trobat res amb estes paraules. Prova amb un any, un nom o un personatge.' )
+		. tb_ninot( 'pj-alfons-mapa', "L'infant Alfons, embolicat en un mapa gegant, es rasca el cap", 'cerca', 'Este mapa està del revés?' ),
+		array( 'className' => 'ninot-fila' )
+	);
+}
+
+/** Quan s'envia un formulari. */
+function tractat_patro_enviat(): string {
+	return tb_ninot( 'pj-alfons-carta', "L'infant Alfons corre amb una carta segellada en la mà", 'enviat', 'Rebut i segellat!' );
 }
 
 /** Portada. */
@@ -127,7 +141,11 @@ function tractat_pagina_inici(): string {
 			tb_h( 'Dos corones, cara a cara' ) . tb_p( 'Darrere de cada personatge hi ha una persona que fa possible la representació.' ),
 			array( 'align' => 'wide', 'className' => 'franja__cap' )
 		)
-		. tb_grup( tractat_consulta_corona( 'corona-darago', "Corona d'Aragó" ) . tractat_consulta_corona( 'corona-de-castella', 'Corona de Castella' ), array( 'align' => 'wide', 'className' => 'corones' ) )
+		. tb_grup(
+			tractat_consulta_corona( 'corona-darago', "Corona d'Aragó", tb_ninot( 'pj-jaume-torre', 'Jaume I, seriós, amb les mans damunt del pom de l\'espasa', 'corona' ) )
+			. tractat_consulta_corona( 'corona-de-castella', 'Corona de Castella', tb_ninot( 'pj-alfons-escacs', "L'infant Alfons somriu mentre mira un cavall d'escacs que té entre els dits", 'corona' ) ),
+			array( 'align' => 'wide', 'className' => 'corones' )
+		)
 		. tb_grup( tb_botons( array( array( "Coneix tot l'elenc", tractat_url( 'qui-ho-fem' ) ) ) ), array( 'align' => 'wide', 'className' => 'franja__peu' ) ),
 		'nit',
 		'paper'
@@ -228,14 +246,15 @@ function tractat_pagina_inici(): string {
 		'franja--museu',
 		tb_cols(
 			array(
-				array( tb_img( 'CentreIterpretacio.jpg', array( 'mida' => 'full' ) ), '36%' ),
+				array( tb_img( 'CentreIterpretacio.jpg', array( 'mida' => 'full' ) ), '32%' ),
 				array(
 					tb_h( "Centre d'Interpretació" )
 					. tb_p( "Un museu històric i etnogràfic dedicat al Tractat i als treballs i costums tradicionals, obert des del 26 de març de 2022." )
 					. tb_grup( tb_dada_pratica( 'Adreça', 'museu_adreca' ) . tb_dada_pratica( 'Horari', 'museu_horari' ) . tb_dada_pratica( 'Telèfon', 'telefon' ), array( 'className' => 'dades' ) )
 					. tb_botons( array( array( 'Prepara la visita', tractat_url( 'centre-dinterpretacio' ), 'outline' ) ) ),
-					'64%',
+					'42%',
 				),
+				array( tb_ninot( 'pj-jaume-passeu', 'Jaume I, somrient, convida a passar amb el braç estés', 'museu', 'Passeu, passeu!' ), '26%' ),
 			),
 			array( 'align' => 'wide' )
 		)
@@ -260,7 +279,7 @@ function tractat_pagina_inici(): string {
 }
 
 /** Tres protagonistes d'una corona. */
-function tractat_consulta_corona( string $grup, string $nom ): string {
+function tractat_consulta_corona( string $grup, string $nom, string $ninot = '' ): string {
 	$terme = get_term_by( 'slug', $grup, 'grup_elenc' );
 	$attrs = array(
 		'queryId' => 'corona-darago' === $grup ? 11 : 12,
@@ -285,7 +304,7 @@ function tractat_consulta_corona( string $grup, string $nom ): string {
 		$attrs,
 		'<div class="wp-block-query corona corona--' . $grup . '">'
 		. trim(
-			tb_h( $nom, 3, array( 'className' => 'corona__nom' ) )
+			$ninot . tb_h( $nom, 3, array( 'className' => 'corona__nom' ) )
 			. tb(
 				'post-template',
 				array(),
@@ -510,7 +529,11 @@ function tractat_pagina_auques(): string {
 
 /** Publicacions. */
 function tractat_pagina_publicacions(): string {
-	return tb_p( "L'Associació ha impulsat publicacions sobre el Tractat, els seus protagonistes i l'època que els tocà viure.", array( 'className' => 'is-style-entrada' ) )
+	return tb_grup(
+		tb_p( "L'Associació ha impulsat publicacions sobre el Tractat, els seus protagonistes i l'època que els tocà viure.", array( 'className' => 'is-style-entrada' ) )
+		. tb_ninot( 'pj-jaume-ploma', "Jaume I, amb una ploma en una mà i un pergamí en l'altra", 'pergami' ),
+		array( 'align' => 'wide', 'className' => 'ninot-fila' )
+	)
 	. tb_galeria( array( 'Llibret01.jpg', 'Llibret02.jpg', 'Llibret03.jpg', 'Llibret04.jpg' ), 'galeria-arxiu galeria-gran', 2 );
 }
 
@@ -613,7 +636,11 @@ function tractat_pagina_collabora(): string {
 
 /** Alta de socis. */
 function tractat_pagina_socis(): string {
-	return tb_p( "Ompli esta sol·licitud i et contactarem per a completar l'alta. Per seguretat, ací no et demanem ni el DNI ni cap dada bancària.", array( 'className' => 'is-style-entrada' ) )
+	return tb_grup(
+		tb_p( "Ompli esta sol·licitud i et contactarem per a completar l'alta. Per seguretat, ací no et demanem ni el DNI ni cap dada bancària.", array( 'className' => 'is-style-entrada' ) )
+		. tb_ninot( 'pj-jaume-firma', "Jaume I, amb un somriure murri, t'acosta una ploma blanca", 'firma', 'Firma ací, que jo ja ho vaig fer en 1244!' ),
+		array( 'className' => 'ninot-fila' )
+	)
 	. tb_h( 'Quotes anuals' )
 	. tb_grup(
 		tb_dada_pratica( 'Persones adultes', 'quota_adult' )

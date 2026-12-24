@@ -46,7 +46,7 @@ a:hover{text-decoration-thickness:2px}
 
 /* Text */
 .is-style-entrada{font-size:var(--wp--preset--font-size--entrada);line-height:1.42}
-:is(.wp-block-post-content>.is-style-entrada:first-child,.franja .is-style-entrada)::first-letter{font-family:var(--wp--preset--font-family--titulars);font-size:3.1em;line-height:.86;float:left;padding:.13em .17em .11em;margin:.06em .16em 0 0;color:var(--wp--preset--color--or-clar);background:url(../img/caplletra.svg) center/100% 100% no-repeat}
+:is(.wp-block-post-content>.is-style-entrada:first-child,.wp-block-post-content>.ninot-fila:first-child>.is-style-entrada,.franja .is-style-entrada)::first-letter{font-family:var(--wp--preset--font-family--titulars);font-size:3.1em;line-height:.86;float:left;padding:.13em .17em .11em;margin:.06em .16em 0 0;color:var(--wp--preset--color--or-clar);background:url(../img/caplletra.svg) center/100% 100% no-repeat}
 .is-style-nota{font-size:var(--wp--preset--font-size--petita);padding-block:.9rem;border-block:1px solid var(--filet);color:var(--wp--preset--color--tinta-suau)}
 .contingut :where(ul:not([class]),.wp-block-list:not(.is-style-persones)){padding-inline-start:1.3em}
 .contingut :where(.wp-block-list:not(.is-style-persones)) li::marker{content:"◆  ";font-size:.55em;color:var(--wp--preset--color--or-tinta)}
@@ -59,7 +59,7 @@ a:hover{text-decoration-thickness:2px}
 .fulla .wp-block-columns{gap:clamp(2rem,6vw,5.5rem);margin-bottom:clamp(2.5rem,5vw,4rem)}
 
 /* Còmic: cartel·la amb contorn de tinta */
-:is(.vinyeta figcaption,.portada__lema,.globus){box-sizing:border-box;margin:0;padding:.5rem .85rem .6rem;font-family:var(--wp--preset--font-family--comic);line-height:1.2;color:var(--wp--preset--color--tinta);background:#fdf5e3;border:3px solid var(--wp--preset--color--nit);border-radius:3px 8px 4px 9px/8px 3px 9px 4px;box-shadow:4px 4px 0 rgb(18 15 18/.9);text-shadow:none}
+:is(.vinyeta figcaption,.ninot figcaption,.portada__lema,.globus){box-sizing:border-box;margin:0;padding:.5rem .85rem .6rem;font-family:var(--wp--preset--font-family--comic);line-height:1.2;color:var(--wp--preset--color--tinta);background:#fdf5e3;border:3px solid var(--wp--preset--color--nit);border-radius:3px 8px 4px 9px/8px 3px 9px 4px;box-shadow:4px 4px 0 rgb(18 15 18/.9);text-shadow:none}
 
 /* Botons: placa amb els cantons escotats i filet d'or */
 .wp-element-button.wp-element-button{border-color:transparent;background-color:transparent;border-image:var(--boto) 14 fill/14px;border-radius:0;padding:.95rem 1.75rem;text-align:center;letter-spacing:.01em;cursor:pointer}
@@ -143,7 +143,7 @@ a:hover{text-decoration-thickness:2px}
 /* Capçalera amb il·lustració pròpia: el títol baix, amb contorn de tinta, com en la coberta */
 .cap--imatge{position:relative;isolation:isolate;justify-content:flex-end;min-height:clamp(24rem,44vw,40rem);background:var(--wp--preset--color--nit)}
 .cap .cap__imatge,.peu .peu__imatge{max-width:none!important;margin:0!important}
-.cap__imatge{position:absolute;z-index:-2;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 38%}
+.cap__imatge{position:absolute;z-index:-2;inset:0;width:100%;height:100%;object-fit:cover;object-position:var(--x,50%) 38%}
 .cap--imatge::before{content:"";position:absolute;z-index:-1;inset:0;background:linear-gradient(rgb(18 15 18/.25),#0000 26%,rgb(18 15 18/.28) 62%,rgb(18 15 18/.86))}
 .cap--imatge h1{--o:clamp(2px,.2vw,3px);--t:var(--wp--preset--color--nit);text-shadow:var(--o) 0 var(--t),calc(-1*var(--o)) 0 var(--t),0 var(--o) var(--t),0 calc(-1*var(--o)) var(--t),var(--o) var(--o) var(--t),calc(-1*var(--o)) var(--o) var(--t),var(--o) calc(-1*var(--o)) var(--t),calc(-1*var(--o)) calc(-1*var(--o)) var(--t),0 4px 18px var(--t)}
 .cap--imatge .molles ol{width:fit-content;margin-inline:auto;padding:.3rem .9rem;background:rgb(18 15 18/.84)}

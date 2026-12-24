@@ -17,11 +17,19 @@ function tractat_campament(): string {
 }
 
 // Text de la pàgina no trobada. Es canvia en El Tractat → Textos i imatges; este és el de reserva.
+// Igual amb la cerca sense resultats.
 add_filter(
 	'render_block_tractat/sincronitzat',
-	static fn( string $html, array $bloc ): string => '' === trim( $html ) && 'pagina-404' === ( $bloc['attrs']['slug'] ?? '' )
-		? '<div class="tractat-sincronitzat"><h1 class="wp-block-heading">404</h1><p class="globus"><strong>Xè!</strong><br>A nengun senyor del món li donarem la ciutat de Xàtiva</p></div>'
-		: $html,
+	static function ( string $html, array $bloc ): string {
+		if ( '' !== trim( $html ) ) {
+			return $html;
+		}
+		return match ( $bloc['attrs']['slug'] ?? '' ) {
+			'pagina-404'  => '<div class="tractat-sincronitzat"><h1 class="wp-block-heading">404</h1><p class="globus"><strong>Xè!</strong><br>A nengun senyor del món li donarem la ciutat de Xàtiva</p></div>',
+			'cerca-buida' => '<div class="tractat-sincronitzat"><p>No hem trobat res amb estes paraules. Prova amb un any, un nom o un personatge.</p></div>',
+			default       => $html,
+		};
+	},
 	10,
 	2
 );
@@ -41,6 +49,7 @@ add_filter(
 		}
 		// La imatge ompli una caixa més alta que ella en pantalles estretes: l'amplària real ix de l'altura.
 		$prop   = max( 1, $mides[1] / max( 1, $mides[2] ) );
+		$focus  = (string) get_post_meta( $id, '_tractat_focus', true );
 		$imatge = wp_get_attachment_image(
 			$id,
 			'full',
@@ -52,7 +61,7 @@ add_filter(
 				'loading'       => $cap ? 'eager' : 'lazy',
 				'fetchpriority' => $cap ? 'high' : 'auto',
 				'decoding'      => 'async',
-			)
+			) + ( $cap && preg_match( '/^\d{1,3}%$/', $focus ) ? array( 'style' => '--x:' . $focus ) : array() )
 		);
 		$p = new WP_HTML_Tag_Processor( $html );
 		if ( ! $p->next_tag() ) {

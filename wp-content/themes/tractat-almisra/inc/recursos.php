@@ -26,6 +26,7 @@ function tractat_components(): array {
 		'incrustats' => array( 'core/embed', 'tractat/mapa' ),
 		'mapa-web'   => array( 'tractat/mapa-web' ),
 		'error'      => array( 'cap--error' ),
+		'ninot'      => array( 'ninot' ),
 	);
 }
 
@@ -87,8 +88,9 @@ add_action(
 // Sense patrons externs de WordPress.org en l'editor.
 add_filter( 'should_load_remote_block_patterns', '__return_false' );
 
-// Tots els estils dins de la pàgina: sumen uns 60 KB (12 KB comprimits) i s'estalvien cinc peticions que bloquegen la vista.
-add_filter( 'styles_inline_size_limit', static fn( $limit ) => max( (int) $limit, 120000 ) );
+// Tots els estils dins de la pàgina, sense peticions que bloquegen la vista. La portada és la que més en porta: uns 160 KB amb els
+// de WordPress (27 KB comprimits). El límit deixa marge: si es passa, base.css torna a anar a banda.
+add_filter( 'styles_inline_size_limit', static fn( $limit ) => max( (int) $limit, 240000 ) );
 
 add_action( 'wp_enqueue_scripts', static fn() => wp_enqueue_style( 'tractat-base' ), 5 );
 

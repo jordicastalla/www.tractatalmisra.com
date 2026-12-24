@@ -51,8 +51,13 @@ function tractat_bloc_formulari( array $atributs ): string {
 	ob_start();
 	?>
 	<form class="tractat-formulari" id="<?php echo esc_attr( $id ); ?>" method="post" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>">
-		<?php if ( isset( $avisos[ $estat ] ) ) : ?>
-			<p class="tractat-avis tractat-avis--<?php echo 'ok' === $estat ? 'ok' : 'error'; ?>" role="<?php echo 'ok' === $estat ? 'status' : 'alert'; ?>"><?php echo esc_html( $avisos[ $estat ] ); ?></p>
+		<?php if ( 'ok' === $estat ) : ?>
+			<div class="tractat-rebut">
+				<?php echo tractat_bloc_sincronitzat( array( 'slug' => 'missatge-enviat' ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- blocs ja renderitzats. ?>
+				<p class="tractat-avis tractat-avis--ok" role="status"><?php echo esc_html( $avisos['ok'] ); ?></p>
+			</div>
+		<?php elseif ( isset( $avisos[ $estat ] ) ) : ?>
+			<p class="tractat-avis tractat-avis--error" role="alert"><?php echo esc_html( $avisos[ $estat ] ); ?></p>
 		<?php endif; ?>
 		<input type="hidden" name="action" value="tractat_formulari">
 		<input type="hidden" name="tipus" value="<?php echo esc_attr( $tipus ); ?>">

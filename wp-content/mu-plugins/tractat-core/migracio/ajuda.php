@@ -159,6 +159,20 @@ function tb_img( string $fitxer, array $o = array() ): string {
 	return tb( 'image', $attrs, "<figure class=\"$cl\">$img$peu</figure>" );
 }
 
+/** Un personatge dibuixat, sense fons. El peu és el globus; tot es canvia en El Tractat → Textos i imatges. */
+function tb_ninot( string $nom, string $alt, string $lloc, string $globus = '' ): string {
+	return tb_img(
+		'',
+		array(
+			'id'     => tractat_art( $nom, $alt ),
+			'mida'   => 'full',
+			'alt'    => $alt,
+			'classe' => 'ninot ninot--' . $lloc,
+			'peu'    => $globus,
+		)
+	);
+}
+
 /** Galeria nativa: fitxers com a llista o com a fitxer => peu. */
 function tb_galeria( array $fitxers, string $classe = 'galeria-arxiu', int $columnes = 3, string $align = 'wide' ): string {
 	$h = '';

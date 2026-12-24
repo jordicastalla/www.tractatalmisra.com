@@ -62,7 +62,7 @@ function tractat_crea( string $clau, array $post, array $metes = array() ): int 
  * Il·lustració de còmic (carpeta art/) passada a la Galeria una sola vegada. Així es pot canviar des de
  * l'editor com qualsevol altra imatge.
  */
-function tractat_art( string $nom, string $alt ): int {
+function tractat_art( string $nom, string $alt, string $focus = '' ): int {
 	$r = tractat_registre();
 	$c = 'art:' . $nom;
 	if ( isset( $r['creats'][ $c ] ) && wp_attachment_is_image( $r['creats'][ $c ] ) ) {
@@ -89,6 +89,9 @@ function tractat_art( string $nom, string $alt ): int {
 	require_once ABSPATH . 'wp-admin/includes/image.php';
 	wp_update_attachment_metadata( $id, wp_generate_attachment_metadata( $id, $pujat['file'] ) );
 	update_post_meta( $id, '_wp_attachment_image_alt', wp_slash( $alt ) );
+	if ( $focus ) {
+		update_post_meta( $id, '_tractat_focus', $focus ); // Quin tros de l'amplària es veu en mòbil.
+	}
 	$r                 = tractat_registre();
 	$r['creats'][ $c ] = $id;
 	tractat_desa_registre( $r );
@@ -332,6 +335,8 @@ function tractat_prepara_patrons(): int {
 			'comissio-consultiva' => array( 'Qui ho fem: Comissió Consultiva', tractat_patro_comissio() ),
 			'assaig-cartelleria'  => array( 'Cartelleria: assaig de Sergi Gómez', tractat_patro_assaig() ),
 			'pagina-404'          => array( 'Pàgina no trobada (404)', tractat_patro_404() ),
+			'cerca-buida'         => array( 'Cerca sense resultats', tractat_patro_cerca_buida() ),
+			'missatge-enviat'     => array( 'Formulari enviat', tractat_patro_enviat() ),
 			'peu-marca'           => array( 'Peu: emblema i contacte', tractat_patro_peu_marca() ),
 			'peu-entitats'        => array( 'Peu: entitats col·laboradores', tractat_patro_peu_entitats() ),
 		) as $slug => [ $titol, $contingut ]
@@ -350,8 +355,14 @@ function tractat_prepara_pagines(): int {
 	foreach ( tractat_pagines_noves() as $cami => [ $titol, $plantilla, $desc, $fn ] ) {
 		// Capçalera il·lustrada: es canvia en El Tractat → Textos i imatges.
 		$cap  = match ( $cami ) {
-			'que-es-el-tractat-dalmisra' => tractat_art( ...tractat_vinyeta( 0 ) ),
-			'camp-de-mirra'              => tractat_art( 'cap-almisra', "El castell d'Almisrà quan cau la nit, amb les tendes de la Corona d'Aragó i de Castella al voltant d'una foguera" ),
+			'que-es-el-tractat-dalmisra' => tractat_art( 'cap-que-es', "Jaume I i l'infant Alfons, a cavall i cara a cara, amb els seus cavallers darrere i un castell dalt del puig", '15%' ),
+			'la-nostra-historia'         => tractat_art( 'cap-historia', "Jaume I i l'infant Alfons aparten el teló abans de la funció; al fons, la plaça del poble plena de gent asseguda", '14%' ),
+			'camp-de-mirra'              => tractat_art( 'cap-camp-de-mirra', "Vista del Camp de Mirra a l'hora baixa, amb la serra darrere, oronetes i bancals de pedra seca", '96%' ),
+			'centre-dinterpretacio'      => tractat_art( 'cap-museu', "Jaume I convida a passar des de la porta il·luminada del Centre d'Interpretació, de nit", '84%' ),
+			'arxiu'                      => tractat_art( 'cap-arxiu', "L'infant Alfons llig un llibre gegant, gitat en terra d'una biblioteca medieval; un gat dorm damunt d'un cofre de pergamins", '16%' ),
+			'arxiu/auques'               => tractat_art( 'cap-almisra', "El castell d'Almisrà quan cau la nit, amb les tendes de la Corona d'Aragó i de Castella al voltant d'una foguera" ),
+			'arxiu/recull-de-premsa'     => tractat_art( 'cap-premsa', "Un pregoner amb un bigot enorme crida les notícies dalt d'una font mentre el veïnat ix a les finestres", '44%' ),
+			'contacte'                   => tractat_art( 'cap-contacte', 'Jaume I allarga una carta segellada a un missatger a cavall, en el pati del castell', '34%' ),
 			default                      => '',
 		};
 		$r    = tractat_registre();
@@ -475,8 +486,14 @@ function tractat_publica(): void {
 	if ( $logo ) {
 		tractat_opcio( 'site_logo', $logo );
 	}
-	// En la pàgina no trobada, Jaume I. Si ja s'havien triat imatges, es respecten.
-	tractat_opcio( 'tractat_fons', (array) get_option( 'tractat_fons', array() ) + array( 'error' => tractat_art( ...tractat_vinyeta( 3 ) ) ) );
+	// Capçaleres que no són de cap pàgina. Si ja s'havien triat imatges, es respecten.
+	tractat_opcio(
+		'tractat_fons',
+		(array) get_option( 'tractat_fons', array() ) + array(
+			'actor' => tractat_art( 'cap-elenc', "Abans de la funció: una sastressa ajusta la capa de Jaume I i l'infant Alfons es prova un casc davant de l'espill", '88%' ),
+			'error' => tractat_art( 'comic-4-jaume-i', 'Primer pla de Jaume I, amb corona i barba, que parla enfadat' ),
+		)
+	);
 	tractat_opcio( 'tractat_tema_antic', get_stylesheet() );
 	if ( TRACTAT_TEMA !== get_stylesheet() ) {
 		switch_theme( TRACTAT_TEMA );

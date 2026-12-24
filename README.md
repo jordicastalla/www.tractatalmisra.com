@@ -36,6 +36,7 @@ Amb WP-CLI: `wp tractat prepara`, `wp tractat imatges`, `wp tractat publica`, `w
 - **Quota de soci, quota jove i aportació d'amics:** també en El Tractat → Dades i quotes. En canviar-les s'actualitzen soles en «Fes-te soci» i «Col·labora». Per a posar-les en un altre text, useu el codi curt `[tractat_dada clau="quota_adult"]` (o `quota_jove`, `aportacio_amics`).
 - **Textos, vinyetes, botons i imatges de qualsevol pàgina:** El Tractat → Textos i imatges. Trieu la pàgina, canvieu les caselles i premeu «Desa els canvis». Cada desada queda en les revisions de la pàgina. L'editor de blocs continua servint igual: les dos pantalles escriuen en el mateix lloc.
 - **Capçaleres il·lustrades i dibuix del peu:** en la mateixa pantalla. Les pàgines guarden la capçalera com a imatge destacada; el peu, les llistes i la pàgina no trobada, en «Peu, llistes i pàgina no trobada». Sense imatge, ix el teló o el campament de sèrie.
+- **Personatges i globus:** Jaume I i l'infant Alfons són imatges normals amb el fons transparent. El text de cada globus és la casella «Text del globus» de la mateixa pantalla: si es deixa buida, el globus no ix, i si un personatge no en té, escriviu-hi i li n'ix un. Els de la cerca sense resultats i del formulari enviat són en «Cerca sense resultats» i «Formulari enviat».
 - **Text de la pàgina no trobada (404):** en la mateixa pantalla, «Pàgina no trobada (404)».
 - **Menú:** Aparença → Editor → Navegació.
 - **Textos compartits** (introducció de l'elenc, Comissió Consultiva, assaig de la cartelleria, peu): Aparença → Editor → Patrons.
@@ -49,7 +50,8 @@ Amb WP-CLI: `wp tractat prepara`, `wp tractat imatges`, `wp tractat publica`, `w
 - Els títols usen un retall de Texturina amb els pesos del 500 al 700. Un pes fora d'eixe interval no es veurà bé.
 - L'or `#bd8d51` és per a filets i fons foscos. Com a text sobre pergamí no arriba al contrast AA; useu `or-tinta`.
 - La portada és una pàgina de còmic: coberta il·lustrada, sis vinyetes (`.vinyetes`), dos cartells en gran (`.diptic`) i cartel·les amb la lletra `comic`. Els carrers en diagonal es fan amb `clip-path` en `portada.css`.
-- Les il·lustracions són en `mu-plugins/tractat-core/migracio/art/` i l'assistent les passa a la Galeria una sola vegada. El teló i el campament del peu són en `assets/img/` del tema.
+- Les il·lustracions són en `mu-plugins/tractat-core/migracio/art/` i l'assistent les passa a la Galeria una sola vegada. El teló i el campament del peu són en `assets/img/` del tema. `cap-*` són capçaleres, `comic-*` vinyetes i `pj-*` personatges sense fons. Cada dibuix té un sol lloc en la web.
+- Els personatges es posen amb `tb_ninot()` i s'estilen en `ninot.css`. En mòbil, la capçalera es retalla pel punt que diu la metadada `_tractat_focus` de la imatge (un percentatge de l'amplària; per defecte, el centre).
 - **La lletra dels títols no va en este repositori.** `tractat-campmirra.woff2` (la que ja usava el web, «Crusades», © Fontsmith) té drets reservats i està en `.gitignore`. Si el fitxer és en `assets/fonts/`, el tema l'usa; si no, els títols ixen en Texturina. No s'ha pogut confirmar cap llicència lliure: comproveu que l'Associació en té permís d'ús.
 - Les funcions porten el prefix `tractat_`. El text va escapat i és traduïble.
 - Res no depén d'ID numèrics: tot es resol per *slug* o nom de fitxer.
@@ -57,4 +59,4 @@ Amb WP-CLI: `wp tractat prepara`, `wp tractat imatges`, `wp tractat publica`, `w
 
 ## Llicències
 
-Codi: GPL-2.0-or-later. Fonts (Texturina, Alegreya, Tangerine i Caveat Brush): SIL Open Font License, amb la llicència en `assets/fonts/`. Les il·lustracions de la coberta, les vinyetes, les capçaleres i el campament del peu les ha generades l'Associació amb Magnific. En les imatges de Xàtiva, Almisrà i el campament s'han repintat les senyeres perquè tinguen quatre barres.
+Codi: GPL-2.0-or-later. Fonts (Texturina, Alegreya, Tangerine i Caveat Brush): SIL Open Font License, amb la llicència en `assets/fonts/`. Les il·lustracions de la coberta, les vinyetes, els personatges, les capçaleres i el campament del peu les ha generades l'Associació amb Magnific. En les imatges de Xàtiva, Almisrà i el campament s'han repintat les senyeres perquè tinguen quatre barres.

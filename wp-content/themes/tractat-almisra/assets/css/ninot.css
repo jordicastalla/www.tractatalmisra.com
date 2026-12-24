@@ -1,0 +1,40 @@
+/* Personatges dibuixats, sense fons, i el seu globus */
+.ninot.ninot{position:relative;margin:0;width:100%;max-width:var(--w,22rem)!important}
+.ninot.ninot img{display:block;width:100%;height:auto;margin:0;padding:0;border:0;outline:0;box-shadow:none;filter:none}
+.ninot.ninot figcaption{position:relative;z-index:1;width:fit-content;max-width:min(17rem,100%);margin:0 auto 1.3rem!important;padding:.95rem 1.6rem 1.1rem;text-align:center;font-size:clamp(1.15rem,1rem + .5vw,1.5rem);line-height:1.15;border-radius:50%/46%;box-shadow:none;isolation:isolate}
+.ninot figcaption::before,.ninot figcaption::after{content:"";position:absolute;z-index:-1;left:var(--cua,58%);top:calc(100% - .75rem);width:1.9rem;height:2.5rem;background:var(--wp--preset--color--nit);clip-path:polygon(0 0,100% 0,70% 100%)}
+.ninot figcaption::after{background:#fdf5e3;clip-path:polygon(14% 0,86% 0,68% 84%)}
+.ninot.ninot:has(>figcaption){display:flex;flex-direction:column-reverse}
+
+/* Text a un costat i personatge a l'altre */
+.ninot-fila{display:grid;align-items:center;gap:1.5rem clamp(1.5rem,4vw,4rem);margin-bottom:clamp(2rem,4vw,3.5rem)!important}
+.ninot-fila>*{margin-block:0!important}
+.ninot-fila>.ninot{justify-self:center}
+.ninot--firma{--w:23rem;--cua:62%}
+.ninot--pergami{--w:17rem}
+@media (min-width:600px){.ninot-fila{grid-template-columns:minmax(0,1fr) minmax(0,42%)}}
+/* En les pàgines de text, comença on la columna i se n'ix per la dreta: l'orla queda lliure a l'esquerra */
+@media (min-width:64rem){
+	.fulla:not(.fulla--ampla) .wp-block-post-content>.ninot-fila{width:auto;max-width:none!important;margin-inline:calc(50% - var(--wp--style--global--content-size)/2) max(0px,50% - 32rem)!important}
+}
+
+/* Formulari enviat i cerca sense resultats */
+.tractat-rebut{display:grid;grid-template-columns:minmax(0,11rem) 1fr;align-items:center;gap:1rem 1.75rem;margin-bottom:2rem}
+.tractat-rebut>:is(p,div){margin:0}
+.tractat-rebut>p:only-child{grid-column:1/-1}
+.ninot--enviat{--w:11rem;--cua:64%}
+.ninot--enviat.ninot--enviat figcaption{padding-inline:1.1rem;font-size:1.15rem}
+.ninot--cerca{--w:19rem;--cua:44%}
+@media (max-width:480px){.tractat-rebut{grid-template-columns:minmax(0,8.5rem) 1fr;column-gap:1rem}}
+
+/* Museu: es planta en la vora de baix, que tapa el tall de les cames */
+.ninot--museu{--w:17rem;--cua:52%;margin-inline:auto!important}
+.franja--museu .wp-block-column:has(>.ninot){align-self:flex-end;margin-bottom:calc(-1*(var(--wp--preset--spacing--60) + var(--estrip)))}
+.franja--museu .ninot.ninot img{padding:0;border:0;outline:0}
+@media (max-width:781px){.franja--museu .wp-block-column.wp-block-column:has(>.ninot){order:3;margin-top:1rem}}
+
+/* Les dos corones: es difuminen per davall i pels costats, on el dibuix està tallat */
+.ninot--corona{--w:26rem;margin-inline:auto!important}
+.ninot--corona img{-webkit-mask:linear-gradient(#000 76%,#0000 97%),linear-gradient(90deg,#0000,#000 7% 93%,#0000);mask:linear-gradient(#000 76%,#0000 97%),linear-gradient(90deg,#0000,#000 7% 93%,#0000);-webkit-mask-composite:source-in;mask-composite:intersect}
+.ninot--corona+.corona__nom{position:relative;margin-top:-1.4rem!important}
+.corona:has(>.ninot)::before{display:none}

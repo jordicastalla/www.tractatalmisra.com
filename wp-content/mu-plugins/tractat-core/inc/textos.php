@@ -103,7 +103,7 @@ function tractat_textos_camps( array $bloc ): array {
 	$t = tractat_textos_troba( $bloc );
 	if ( $t || 'core/image' === $nom ) {
 		$vinyeta   = str_contains( $bloc['attrs']['className'] ?? '', 'vinyeta' );
-		$globus    = str_contains( $bloc['attrs']['className'] ?? '', 'vinyeta--globus' );
+		$globus    = 1 === preg_match( '/\b(?:vinyeta--globus|ninot)\b/', $bloc['attrs']['className'] ?? '' );
 		$etiqueta  = $globus ? __( 'Text del globus', 'tractat-core' ) : ( $vinyeta ? __( 'Text de la cartel·la', 'tractat-core' ) : tractat_textos_patrons()[ $nom ][0] );
 		$c['text'] = array( $etiqueta, 'text', tractat_textos_mostra( $t ? $t[1][2][0] : '' ) );
 	}
