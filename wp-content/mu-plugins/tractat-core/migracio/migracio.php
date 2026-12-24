@@ -62,21 +62,21 @@ function tractat_crea( string $clau, array $post, array $metes = array() ): int 
  * Il·lustració de còmic (carpeta art/) passada a la Galeria una sola vegada. Així es pot canviar des de
  * l'editor com qualsevol altra imatge.
  */
-function tractat_art( string $nom, string $alt, string $focus = '' ): int {
+function tractat_art( string $nom, string $alt, string $focus = '', string $ext = 'webp' ): int {
 	$r = tractat_registre();
 	$c = 'art:' . $nom;
 	if ( isset( $r['creats'][ $c ] ) && wp_attachment_is_image( $r['creats'][ $c ] ) ) {
 		return $r['creats'][ $c ];
 	}
-	$origen = __DIR__ . '/art/' . $nom . '.webp';
-	$pujat  = is_readable( $origen ) ? wp_upload_bits( $nom . '.webp', null, file_get_contents( $origen ) ) : array( 'error' => 'no hi és' ); // phpcs:ignore WordPress.WP.AlternativeFunctions
+	$origen = __DIR__ . '/art/' . $nom . '.' . $ext;
+	$pujat  = is_readable( $origen ) ? wp_upload_bits( $nom . '.' . $ext, null, file_get_contents( $origen ) ) : array( 'error' => 'no hi és' ); // phpcs:ignore WordPress.WP.AlternativeFunctions
 	if ( ! empty( $pujat['error'] ) ) {
 		throw new RuntimeException( esc_html( $c . ': ' . $pujat['error'] ) );
 	}
 	$id = wp_insert_attachment(
 		array(
 			'post_title'     => str_replace( '-', ' ', $nom ),
-			'post_mime_type' => 'image/webp',
+			'post_mime_type' => 'image/' . $ext,
 			'post_status'    => 'inherit',
 		),
 		$pujat['file'],
@@ -127,6 +127,19 @@ function tractat_meta( int $id, string $clau, $valor ): void {
 	$r['metes'][] = array( $id, $clau, metadata_exists( 'post', $id, $clau ) ? get_post_meta( $id, $clau, true ) : null );
 	tractat_desa_registre( $r );
 	update_post_meta( $id, $clau, wp_slash( $valor ) );
+}
+
+/** Icona de la pestanya: en PNG i amb les mides que demana WordPress, perquè no tots els sistemes l'accepten en WebP. */
+function tractat_icona(): int {
+	require_once ABSPATH . 'wp-admin/includes/class-wp-site-icon.php';
+	$mides = static fn() => ( new WP_Site_Icon() )->additional_sizes();
+	add_filter( 'intermediate_image_sizes_advanced', $mides, 99 );
+	add_filter( 'image_editor_output_format', '__return_empty_array', 99 );
+	$id = tractat_art( 'icona-tractat', "Emblema de l'Associació Cultural del Tractat d'Almisrà", '', 'png' );
+	remove_filter( 'image_editor_output_format', '__return_empty_array', 99 );
+	remove_filter( 'intermediate_image_sizes_advanced', $mides, 99 );
+	update_post_meta( $id, '_tractat_webp', 'png' ); // La conversió per lots no l'ha de tocar.
+	return $id;
 }
 
 /** Canvia una opció i en recorda el valor anterior. */
@@ -482,10 +495,8 @@ function tractat_publica(): void {
 	if ( isset( $r['creats']['pagina:politica-de-privadesa'] ) ) {
 		tractat_opcio( 'wp_page_for_privacy_policy', $r['creats']['pagina:politica-de-privadesa'] );
 	}
-	$logo = tractat_adjunt( 'Logo-1-Tractat-SLider.png' );
-	if ( $logo ) {
-		tractat_opcio( 'site_logo', $logo );
-	}
+	tractat_opcio( 'site_logo', tractat_logo() );
+	tractat_opcio( 'site_icon', tractat_icona() );
 	// Capçaleres que no són de cap pàgina. Si ja s'havien triat imatges, es respecten.
 	tractat_opcio(
 		'tractat_fons',

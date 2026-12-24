@@ -1,9 +1,10 @@
 /* Personatges dibuixats, sense fons, i el seu globus */
-.ninot.ninot{position:relative;margin:0;width:100%;max-width:var(--w,22rem)!important}
-.ninot.ninot img{display:block;width:100%;height:auto;margin:0;padding:0;border:0;outline:0;box-shadow:none;filter:none}
-.ninot.ninot figcaption{position:relative;z-index:1;width:fit-content;max-width:min(17rem,100%);margin:0 auto 1.3rem!important;padding:.95rem 1.6rem 1.1rem;text-align:center;font-size:clamp(1.15rem,1rem + .5vw,1.5rem);line-height:1.15;border-radius:50%/46%;box-shadow:none;isolation:isolate}
+.ninot.ninot{position:relative;isolation:isolate;margin:0;width:100%;max-width:var(--w,22rem)!important}
+.ninot.ninot img{position:relative;z-index:-2;display:block;width:100%;height:auto;margin:0;padding:0;border:0;outline:0;box-shadow:none;filter:none}
+.ninot.ninot figcaption{position:relative;width:fit-content;max-width:min(17rem,100%);margin:0 auto 1.3rem!important;padding:.95rem 1.6rem 1.1rem;text-align:center;font-size:clamp(1.15rem,1rem + .5vw,1.5rem);line-height:1.15;border-radius:50%/46%;box-shadow:none}
+/* La cua: el negre va per darrere del globus i el color de dins li obri la boca, sense ratlles dins */
 .ninot figcaption::before,.ninot figcaption::after{content:"";position:absolute;z-index:-1;left:var(--cua,58%);top:calc(100% - .75rem);width:1.9rem;height:2.5rem;background:var(--wp--preset--color--nit);clip-path:polygon(0 0,100% 0,70% 100%)}
-.ninot figcaption::after{background:#fdf5e3;clip-path:polygon(14% 0,86% 0,68% 84%)}
+.ninot figcaption::after{z-index:0;background:#fdf5e3;clip-path:polygon(14% 0,86% 0,68% 84%)}
 .ninot.ninot:has(>figcaption){display:flex;flex-direction:column-reverse}
 
 /* Text a un costat i personatge a l'altre */

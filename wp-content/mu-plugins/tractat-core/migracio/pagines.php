@@ -767,9 +767,14 @@ function tractat_patro_intro_elenc(): string {
 	. tb_img( 'Tots-els-actors-2.jpg', array( 'mida' => 'full', 'align' => 'wide', 'classe' => 'foto-grup' ) );
 }
 
+/** Emblema sencer. Els de la Galeria tenen la vora dreta tallada. */
+function tractat_logo(): int {
+	return tractat_art( 'logo-tractat', "Emblema de l'Associació Cultural del Tractat d'Almisrà" );
+}
+
 /** Peu: emblema i dades de contacte. */
 function tractat_patro_peu_marca(): string {
-	return tb_img( 'Logo-1-Tractat-SLider.png', array( 'mida' => 'thumbnail', 'classe' => 'peu__emblema', 'enllac' => home_url( '/' ), 'alt' => "Inici: El Tractat d'Almisrà" ) )
+	return tb_img( '', array( 'id' => tractat_logo(), 'mida' => 'thumbnail', 'classe' => 'peu__emblema', 'enllac' => home_url( '/' ), 'alt' => "Inici: El Tractat d'Almisrà" ) )
 	. tb_p( "Associació Cultural del Tractat d'Almisrà", array( 'className' => 'peu__nom' ) )
 	. tb_dada( 'telefon' ) . tb_dada( 'correu' ) . tb_dada( 'museu_adreca' ) . tb_dada( 'museu_horari' );
 }
