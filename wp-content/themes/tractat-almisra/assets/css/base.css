@@ -141,7 +141,7 @@ a:hover{text-decoration-thickness:2px}
 .fulla:is(.fulla--ampla,.fulla--elenc)>.tractat-sincronitzat>:is(p,h2,h3,ul,details),.fulla--ampla .wp-block-post-content>:is(p,h2,h3,ul,blockquote){box-sizing:border-box;padding-inline-end:max(0px,100% - 44rem)}
 .cap h1{margin-block:.32em 0}
 /* Capçalera amb il·lustració pròpia: el títol baix, amb contorn de tinta, com en la coberta */
-.cap--imatge{position:relative;isolation:isolate;justify-content:flex-end;min-height:clamp(24rem,44vw,40rem);background:var(--wp--preset--color--nit)}
+.cap--imatge{position:relative;isolation:isolate;justify-content:flex-end;min-height:clamp(27rem,44vw,40rem);background:var(--wp--preset--color--nit)}
 .cap .cap__imatge,.peu .peu__imatge{max-width:none!important;margin:0!important}
 .cap__imatge{position:absolute;z-index:-2;inset:0;width:100%;height:100%;object-fit:cover;object-position:var(--x,50%) 38%}
 .cap--imatge::before{content:"";position:absolute;z-index:-1;inset:0;background:linear-gradient(rgb(18 15 18/.25),#0000 26%,rgb(18 15 18/.28) 62%,rgb(18 15 18/.86))}
@@ -189,8 +189,10 @@ a:hover{text-decoration-thickness:2px}
 /* Foto a tota amplària amb les vores estripades */
 .banda{position:relative;margin-block:clamp(3rem,7vw,6rem)!important;clear:both}
 .banda.banda img{display:block;width:100%;height:clamp(17rem,44vw,38rem);object-fit:cover;object-position:50% 60%}
+.banda--folls.banda img{object-position:46% 50%}
 .banda::before,.banda::after{content:"";position:absolute;inset:-1px 0 auto;height:var(--estrip);background:var(--pergami) var(--wp--preset--color--paper);background-blend-mode:multiply;-webkit-mask:var(--vora) 30% 100%/auto 100% repeat-x;mask:var(--vora) 30% 100%/auto 100% repeat-x;transform:scaleY(-1)}
 .banda::after{inset:auto 0 -1px;transform:none;-webkit-mask-position:70% 100%;mask-position:70% 100%}
+.fulla .banda::before,.fulla .banda::after{background:var(--wp--preset--color--paper)}
 
 /* Peu: el campament al capvespre, al peu del Puig */
 .peu{--peu-alt:max(18rem,33vw);padding-block:calc(var(--peu-alt) + 1rem) 2rem;margin-top:0;background:var(--wp--preset--color--nit)}

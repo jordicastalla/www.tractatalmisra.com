@@ -76,7 +76,7 @@ function tractat_art( string $nom, string $alt, string $focus = '', string $ext 
 	$id = wp_insert_attachment(
 		array(
 			'post_title'     => str_replace( '-', ' ', $nom ),
-			'post_mime_type' => 'image/' . $ext,
+			'post_mime_type' => 'jpg' === $ext ? 'image/jpeg' : 'image/' . $ext,
 			'post_status'    => 'inherit',
 		),
 		$pujat['file'],
@@ -86,12 +86,12 @@ function tractat_art( string $nom, string $alt, string $focus = '', string $ext 
 	if ( is_wp_error( $id ) ) {
 		throw new RuntimeException( esc_html( $c . ': ' . $id->get_error_message() ) );
 	}
+	if ( $focus ) {
+		update_post_meta( $id, '_tractat_focus', $focus ); // Quin tros de l'amplària es veu en mòbil i en compartir la pàgina.
+	}
 	require_once ABSPATH . 'wp-admin/includes/image.php';
 	wp_update_attachment_metadata( $id, wp_generate_attachment_metadata( $id, $pujat['file'] ) );
 	update_post_meta( $id, '_wp_attachment_image_alt', wp_slash( $alt ) );
-	if ( $focus ) {
-		update_post_meta( $id, '_tractat_focus', $focus ); // Quin tros de l'amplària es veu en mòbil.
-	}
 	$r                 = tractat_registre();
 	$r['creats'][ $c ] = $id;
 	tractat_desa_registre( $r );
@@ -373,7 +373,15 @@ function tractat_prepara_pagines(): int {
 			'camp-de-mirra'              => tractat_art( 'cap-camp-de-mirra', "Vista del Camp de Mirra a l'hora baixa, amb la serra darrere, oronetes i bancals de pedra seca", '96%' ),
 			'centre-dinterpretacio'      => tractat_art( 'cap-museu', "Jaume I convida a passar des de la porta il·luminada del Centre d'Interpretació, de nit", '84%' ),
 			'arxiu'                      => tractat_art( 'cap-arxiu', "L'infant Alfons llig un llibre gegant, gitat en terra d'una biblioteca medieval; un gat dorm damunt d'un cofre de pergamins", '16%' ),
-			'arxiu/auques'               => tractat_art( 'cap-almisra', "El castell d'Almisrà quan cau la nit, amb les tendes de la Corona d'Aragó i de Castella al voltant d'una foguera" ),
+			'arxiu/les-fotos-del-tractat-dalmisra' => tractat_art( 'cap-fotos', "En una sala del castell, un pintor alça el dit perquè ningú es menege: Jaume I posa ben plantat al mig del grup i l'infant Alfons esternuda", '67%' ),
+			'arxiu/auques'               => tractat_art( 'cap-auques', "Una dona menuda, dalt d'un barril, conta una història a crits i assenyala els dibuixos d'una tela davant de quatre xiquets i una gallina", '48%' ),
+			'arxiu/publicacions'         => tractat_art( 'cap-publicacions', 'Sis monjos fan llibres en cadena, i un gat negre els deixa les pàgines plenes de xafades de tinta', '53%' ),
+			'arxiu/altres'               => tractat_art( 'cap-altres', "Algú ha caigut de cap dins d'un cofre i ixen volant pergamins, una espasa de fusta i una barba postissa; una xiqueta riu amb un casc que li tapa els ulls", '23%' ),
+			'contacte/collabora'         => tractat_art( 'cap-collabora', 'Veïns i veïnes estiren cordes per a alçar una torre de decorat en la plaça del poble', '58%' ),
+			'inscripcio-socis'           => tractat_art( 'cap-socis', "Una cua de gent de tota edat ompli el carrer del poble; la primera, una dona major, firma en un llibre gegant davant d'un escrivà", '98%' ),
+			'mapa-web'                   => tractat_art( 'cap-mapa-web', "Bertomeu mira un mapa en un encreuament de camins i Petra, descalça d'un peu, assenyala el castell que tenen darrere; l'ase es menja un altre mapa", '84%' ),
+			// La portada no té capçalera d'este tipus: la seua imatge destacada és la que ix en compartir la web.
+			'inici'                      => tractat_art( 'compartir-tractat', "Nit de representació en la plaça: davant del públic, Jaume I i l'infant Alfons estan a punt de donar-se la mà dalt de l'escenari", '', 'jpg' ),
 			'arxiu/recull-de-premsa'     => tractat_art( 'cap-premsa', "Un pregoner amb un bigot enorme crida les notícies dalt d'una font mentre el veïnat ix a les finestres", '44%' ),
 			'contacte'                   => tractat_art( 'cap-contacte', 'Jaume I allarga una carta segellada a un missatger a cavall, en el pati del castell', '34%' ),
 			default                      => '',
@@ -507,6 +515,7 @@ function tractat_publica(): void {
 			'cartell'  => tractat_art( 'cap-cartelleria', "Jaume I, amb un muntó de cartells enrotllats al muscle, mentre l'infant Alfons, dalt d'una escala, n'apega un a la paret i en porta un altre apegat a l'esquena", '4%' ),
 			'noticies' => tractat_art( 'cap-noticies', 'Un pregoner a cavall llig un pergamí a crits pel carrer; darrere, un genet amb la senyera i un gos que udola', '80%' ),
 			'actor'    => tractat_art( 'cap-elenc', "Abans de la funció: una sastressa ajusta la capa de Jaume I i l'infant Alfons es prova un casc davant de l'espill", '88%' ),
+			'cerca'    => tractat_art( 'cap-almisra', "El castell d'Almisrà quan cau la nit, amb les tendes de la Corona d'Aragó i de Castella al voltant d'una foguera" ),
 			'error'    => tractat_art( 'comic-4-jaume-i', 'Primer pla de Jaume I, amb corona i barba, que parla enfadat' ),
 		)
 	);

@@ -459,6 +459,7 @@ function tractat_pagina_historia(): string {
 
 /** El Camp de Mirra. */
 function tractat_pagina_camp(): string {
+	$folls = "Nit d'hivern en la plaça: una jove amb una cassola per corona mana des d'un tro de bales de palla, mentre l'alcalde i el capellà agranen prop de la foguera";
 	return tb_p( "El Camp de Mirra és un municipi del País Valencià que pertany a la comarca de l'Alcoià i la Vall de Biar. Ací se signà el Tractat d'Almisrà en 1244 i ací es representa cada estiu.", array( 'className' => 'is-style-entrada' ) )
 	. tb_img( 'Campet.jpg', array( 'mida' => 'large', 'align' => 'wide' ) )
 	. tb_img( 'PERGAMI-TRACTAT-2005-CAMP-DE-MIRRA.png', array( 'mida' => 'full', 'align' => 'right', 'classe' => 'lamina', 'alt' => "Casc amb un drac alat damunt d'un mapa antic, dibuixat sobre pergamí", 'peu' => 'Pergamí de 2005.' ) )
@@ -484,6 +485,7 @@ function tractat_pagina_camp(): string {
 	. tb_p( "A partir de 1974 se celebren <strong>festes de moros i cristians</strong>, amb una ambaixada dels cristians als moros que fa de pròleg a la recreació de l'històric pacte." )
 	. tb_h( 'La Festa dels Folls' )
 	. tb_p( "Pels dies de Nadal, al voltant dels Sants Innocents, se celebra també la <strong>Festa dels Folls</strong>, no sempre amb continuïtat. Durant un cap de setmana, les autoritats civils i eclesiàstiques donen pas a uns nous mandataris que es fan càrrec del govern del poble: un grup de jóvens que es diu la Germandat dels Folls. És a dir, l'orde establit, capgirat." )
+	. tb_img( '', array( 'id' => tractat_art( 'banda-folls', $folls ), 'mida' => 'full', 'align' => 'full', 'classe' => 'banda banda--folls', 'alt' => $folls ) )
 	. tb_h( 'Com arribar-hi' )
 	. tb_img( "mapa-tractat-almisraÌ.jpg", array( 'mida' => 'large', 'media' => true, 'classe' => 'ampliable' ) )
 	. tb_din( 'tractat/mapa' )

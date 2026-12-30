@@ -57,7 +57,7 @@ add_filter(
 			array(
 				'class'         => $cap ? 'cap__imatge' : 'peu__imatge',
 				'alt'           => '',
-				'sizes'         => sprintf( '(max-width:48rem) %drem, 100vw', max( 48, ceil( ( $cap ? 24 : 15 ) * $prop ) ) ),
+				'sizes'         => sprintf( '(max-width:48rem) %drem, 100vw', max( 48, ceil( ( $cap ? 27 : 15 ) * $prop ) ) ),
 				'loading'       => $cap ? 'eager' : 'lazy',
 				'fetchpriority' => $cap ? 'high' : 'auto',
 				'decoding'      => 'async',

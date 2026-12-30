@@ -303,7 +303,7 @@ function tractat_imatge_seo_id(): int {
 	$id = 0;
 	if ( is_singular() || is_home() ) {
 		$q  = get_queried_object_id();
-		$id = (int) get_post_thumbnail_id( $q ) ?: tractat_primera_imatge( $q );
+		$id = (int) get_post_thumbnail_id( $q ) ?: tractat_primera_imatge( $q ) ?: ( is_home() ? tractat_fons( 'noticies' ) : 0 );
 	} elseif ( is_post_type_archive( 'cartell' ) || is_tax( 'autor_cartell' ) ) {
 		global $wp_query;
 		$ultim = end( $wp_query->posts );
@@ -312,14 +312,19 @@ function tractat_imatge_seo_id(): int {
 		$grup = get_page_by_path( 'intro-qui-ho-fem', OBJECT, 'wp_block' );
 		$id   = $grup ? tractat_primera_imatge( $grup->ID ) : 0;
 	}
-	return $id ?: tractat_primera_imatge( (int) get_option( 'page_on_front' ) );
+	$ini = (int) get_option( 'page_on_front' );
+	return $id ?: (int) get_post_thumbnail_id( $ini ) ?: tractat_primera_imatge( $ini );
 }
 
-/** Dades de la imatge per a compartir. S'usa l'original (JPG o PNG), que és el format que documenten les xarxes. */
+/** Dades de la imatge per a compartir: l'original si és JPG o PNG; de les WebP, la còpia JPG de 1200 × 630. */
 function tractat_imatge_seo(): ?array {
 	$id   = tractat_imatge_seo_id();
 	$url  = $id ? wp_get_attachment_url( $id ) : false;
 	$meta = $id ? wp_get_attachment_metadata( $id ) : false;
+	if ( $url && ! empty( $meta['sizes']['tractat-compartir']['file'] ) ) {
+		$meta = $meta['sizes']['tractat-compartir'];
+		$url  = path_join( dirname( $url ), $meta['file'] );
+	}
 	return $url && ! empty( $meta['width'] ) ? array(
 		'url' => $url,
 		'w'   => (int) $meta['width'],
@@ -328,14 +333,15 @@ function tractat_imatge_seo(): ?array {
 	) : null;
 }
 
-/** Amb Yoast actiu: la mateixa imatge quan ell no en troba cap. */
+/** Amb Yoast actiu: la mateixa imatge i la primera, si no se n'ha triat una de pròpia en la caixa de Yoast. */
 add_filter(
 	'wpseo_add_opengraph_images',
 	static function ( $imatges ) {
-		if ( is_object( $imatges ) && method_exists( $imatges, 'has_images' ) && method_exists( $imatges, 'add_image_by_id' ) && ! $imatges->has_images() ) {
-			$id = tractat_imatge_seo_id();
-			if ( $id ) {
-				$imatges->add_image_by_id( $id );
+		$propia = is_singular() && get_post_meta( get_queried_object_id(), '_yoast_wpseo_opengraph-image', true );
+		if ( ! $propia && is_object( $imatges ) && method_exists( $imatges, 'has_images' ) && method_exists( $imatges, 'add_image' ) && ! $imatges->has_images() ) {
+			$img = tractat_imatge_seo();
+			if ( $img ) {
+				$imatges->add_image( array( 'url' => $img['url'], 'width' => $img['w'], 'height' => $img['h'], 'alt' => $img['alt'], 'type' => wp_check_filetype( $img['url'] )['type'] ) );
 			}
 		}
 		return $imatges;

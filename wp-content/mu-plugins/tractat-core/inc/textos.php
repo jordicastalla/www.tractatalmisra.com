@@ -295,8 +295,10 @@ add_action(
 /** Imatges de fons que es trien en cada pantalla: clau => [etiqueta, ID]. */
 function tractat_textos_fons( ?WP_Post $post ): array {
 	if ( $post ) {
-		return 'page' === $post->post_type && (int) get_option( 'page_on_front' ) !== $post->ID
-			? array( 'pagina' => array( __( 'Capçalera de la pàgina', 'tractat-core' ), (int) get_post_thumbnail_id( $post ) ) )
+		// La portada té la coberta de còmic: la seua imatge destacada és la que ensenyen WhatsApp o Facebook.
+		$ini = (int) get_option( 'page_on_front' ) === $post->ID;
+		return 'page' === $post->post_type
+			? array( $ini ? 'compartir' : 'pagina' => array( $ini ? __( 'Imatge que ix en compartir la web', 'tractat-core' ) : __( 'Capçalera de la pàgina', 'tractat-core' ), (int) get_post_thumbnail_id( $post ) ) )
 			: array();
 	}
 	$f = array();
@@ -423,16 +425,20 @@ function tractat_textos_casella( string $cami, string $clau, array $camp ): void
 
 /** Pinta la tria d'una imatge de fons. */
 function tractat_textos_casella_fons( string $clau, string $etiqueta, int $id ): void {
+	$xarxes = 'compartir' === $clau;
 	?>
 	<div class="tt-bloc tt-bloc--image">
 		<h3><?php echo esc_html( $etiqueta ); ?></h3>
 		<div class="tt-imatge<?php echo $id ? '' : ' es-buida'; ?>">
 			<img src="<?php echo esc_url( (string) wp_get_attachment_image_url( $id, 'medium' ) ); ?>" alt="">
-			<span class="tt-buida"><?php esc_html_e( 'Ara ix el dibuix de sèrie', 'tractat-core' ); ?></span>
+			<span class="tt-buida"><?php $xarxes ? esc_html_e( 'Ara ix la primera imatge de la portada', 'tractat-core' ) : esc_html_e( 'Ara ix el dibuix de sèrie', 'tractat-core' ); ?></span>
 			<input type="hidden" name="f[<?php echo esc_attr( $clau ); ?>]" value="<?php echo (int) $id; ?>">
 			<button type="button" class="button"><?php esc_html_e( 'Tria una imatge', 'tractat-core' ); ?></button>
-			<button type="button" class="button-link tt-lleva"><?php esc_html_e( 'Torna al dibuix de sèrie', 'tractat-core' ); ?></button>
+			<button type="button" class="button-link tt-lleva"><?php $xarxes ? esc_html_e( 'Lleva-la', 'tractat-core' ) : esc_html_e( 'Torna al dibuix de sèrie', 'tractat-core' ); ?></button>
 		</div>
+		<?php if ( $xarxes ) : ?>
+			<p class="description"><?php esc_html_e( 'És la que ensenyen WhatsApp o Facebook quan algú envia l\'adreça de la web. Millor un JPG de 1200 × 630.', 'tractat-core' ); ?></p>
+		<?php endif; ?>
 	</div>
 	<?php
 }
@@ -503,7 +509,7 @@ function tractat_pantalla_textos(): void {
 			if ( $imatges ) :
 				?>
 				<details class="tt-seccio" open>
-					<summary><?php echo $post ? esc_html__( 'Capçalera', 'tractat-core' ) : esc_html__( 'Il·lustracions', 'tractat-core' ); ?></summary>
+					<summary><?php echo esc_html( isset( $imatges['compartir'] ) ? __( 'Xarxes socials', 'tractat-core' ) : ( $post ? __( 'Capçalera', 'tractat-core' ) : __( 'Il·lustracions', 'tractat-core' ) ) ); ?></summary>
 					<div class="tt-graella">
 						<?php
 						foreach ( $imatges as $clau => [ $etiqueta, $imatge ] ) {

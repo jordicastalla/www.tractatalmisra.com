@@ -134,7 +134,9 @@ add_filter(
 		$ple      = tractat_url_ple( (int) $id );
 		$original = $ple ? (string) wp_get_attachment_url( (int) $id ) : '';
 		foreach ( $fonts as $ample => $f ) {
-			if ( $ple && $f['url'] === $original ) {
+			if ( str_ends_with( $f['url'], '-compartir.jpg' ) ) {
+				unset( $fonts[ $ample ] ); // Eixa còpia és només per a les xarxes.
+			} elseif ( $ple && $f['url'] === $original ) {
 				$fonts[ $ample ]['url'] = $ple;
 			} elseif ( ! $ple && $ample > 2048 ) {
 				unset( $fonts[ $ample ] ); // No s'envien mai originals enormes.
@@ -182,7 +184,7 @@ function tractat_actualitza_imatges( string $html, bool $alt = false ): string {
 			// Còpia d'una mida concreta: la WebP més pareguda que no siga més menuda.
 			$millor = null;
 			foreach ( $meta['sizes'] ?? array() as $nom => $s ) {
-				if ( 'thumbnail' !== $nom && $s['width'] >= (int) $d[1] && abs( $s['width'] / max( 1, $s['height'] ) - (int) $d[1] / max( 1, (int) $d[2] ) ) < 0.05 && ( ! $millor || $s['width'] < $meta['sizes'][ $millor ]['width'] ) ) {
+				if ( ! in_array( $nom, array( 'thumbnail', 'tractat-compartir' ), true ) && $s['width'] >= (int) $d[1] && abs( $s['width'] / max( 1, $s['height'] ) - (int) $d[1] / max( 1, (int) $d[2] ) ) < 0.05 && ( ! $millor || $s['width'] < $meta['sizes'][ $millor ]['width'] ) ) {
 					$millor = $nom;
 				}
 			}
@@ -209,6 +211,40 @@ function tractat_actualitza_imatges( string $html, bool $alt = false ): string {
 	}
 	return $p->get_updated_html();
 }
+
+/**
+ * Còpia per a compartir: les capçaleres són WebP i molt apaïsades. D'estes imatges es guarda també un JPG de
+ * 1200 × 630, retallat pel punt d'enfocament. Va com una mida més, i WordPress l'esborra amb la imatge.
+ */
+add_filter(
+	'wp_generate_attachment_metadata',
+	static function ( $meta, $id ) {
+		$fitxer = (string) get_attached_file( $id );
+		if ( ! is_array( $meta ) || ! preg_match( '/\.(webp|avif)$/i', $fitxer ) || (int) ( $meta['width'] ?? 0 ) < 1200 || (int) ( $meta['height'] ?? 0 ) < 630 ) {
+			return $meta;
+		}
+		$editor = wp_get_image_editor( $fitxer );
+		if ( is_wp_error( $editor ) ) {
+			return $meta;
+		}
+		$mida  = $editor->get_size();
+		$ample = min( $mida['width'], (int) round( $mida['height'] * 1200 / 630 ) );
+		$alt   = min( $mida['height'], (int) round( $ample * 630 / 1200 ) );
+		$focus = min( 100, absint( get_post_meta( $id, '_tractat_focus', true ) ?: 50 ) ) / 100;
+		$desti = preg_replace( '/\.\w+$/', '-compartir.jpg', $fitxer );
+		add_filter( 'image_editor_output_format', '__return_empty_array', 99 ); // Esta, en JPG de veritat.
+		$fet = $editor->crop( (int) round( ( $mida['width'] - $ample ) * $focus ), (int) round( ( $mida['height'] - $alt ) / 2 ), $ample, $alt, 1200, 630 );
+		$fet = is_wp_error( $fet ) ? $fet : $editor->save( $desti, 'image/jpeg' );
+		remove_filter( 'image_editor_output_format', '__return_empty_array', 99 );
+		if ( ! is_wp_error( $fet ) ) {
+			unset( $fet['path'] );
+			$meta['sizes']['tractat-compartir'] = $fet;
+		}
+		return $meta;
+	},
+	20,
+	2
+);
 
 /* ---------- Conversió per lots de les imatges que ja hi ha ---------- */
 

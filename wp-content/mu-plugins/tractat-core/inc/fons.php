@@ -17,6 +17,7 @@ function tractat_fons_llocs(): array {
 		'noticies' => __( 'Capçalera de Notícies', 'tractat-core' ),
 		'cartell'  => __( 'Capçalera de Cartelleria', 'tractat-core' ),
 		'actor'    => __( 'Capçalera de Qui ho fem', 'tractat-core' ),
+		'cerca'    => __( 'Capçalera de la cerca', 'tractat-core' ),
 		'error'    => __( 'Pàgina no trobada', 'tractat-core' ),
 	);
 }
@@ -39,6 +40,7 @@ add_filter(
 			is_post_type_archive( 'cartell' ) || is_tax( 'autor_cartell' ) => tractat_fons( 'cartell' ),
 			is_post_type_archive( 'actor' )                               => tractat_fons( 'actor' ),
 			is_404()                                                      => tractat_fons( 'error' ),
+			is_search()                                                   => tractat_fons( 'cerca' ),
 			default                                                       => 0,
 		};
 	},
