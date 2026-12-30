@@ -1,16 +1,42 @@
-/* Fletxa per a tornar dalt, i l'espasa i el guantellet del ratolí. Només en la web, no en l'editor. */
-.amunt.amunt{position:fixed;right:max(1rem,env(safe-area-inset-right));bottom:max(1rem,env(safe-area-inset-bottom));z-index:40;display:grid;place-items:center;width:2.75rem;height:2.75rem;padding:0;border-radius:50%;overflow:clip;color:var(--wp--preset--color--or-clar);background:var(--wp--preset--color--sang);box-shadow:inset 0 0 0 1.5px var(--wp--preset--color--sang),inset 0 0 0 2.5px var(--wp--preset--color--or-clar),0 2px 8px rgb(18 15 18/.35);text-decoration:none;opacity:0;visibility:hidden;transform:translateY(.75rem);transition:opacity .25s,transform .25s,visibility .25s,background-color .2s}
+/* Fletxa encesa per a tornar dalt, i la daga del ratolí. Només en la web, no en l'editor. */
+.amunt.amunt{position:fixed;right:max(1rem,env(safe-area-inset-right));bottom:max(1rem,env(safe-area-inset-bottom));z-index:40;width:2.75rem;height:2.75rem;padding:0;border-radius:50%;background:var(--wp--preset--color--sang);box-shadow:inset 0 0 0 1.5px var(--wp--preset--color--sang),inset 0 0 0 2.5px var(--wp--preset--color--or-clar),0 2px 8px rgb(18 15 18/.35);opacity:0;visibility:hidden;transform:translateY(.75rem);transition:opacity .25s,transform .25s,visibility .25s}
 .amunt.es-veu{opacity:1;visibility:visible;transform:none}
-.amunt.amunt:hover{background:var(--wp--preset--color--borgonya)}
-.amunt svg{display:block;width:1.5rem;height:1.5rem}
 .amunt:focus-visible{outline:3px solid var(--wp--preset--color--or-clar);outline-offset:3px}
-@media (hover:hover) and (prefers-reduced-motion:no-preference){.amunt:hover svg{animation:amunt .45s ease-in-out}}
-@keyframes amunt{49%{transform:translateY(-2.4rem)}50%{transform:translateY(2.4rem)}}
+.amunt::before,.amunt-vol__cos::before{content:"";position:absolute;inset:-1.6rem -.9rem .2rem;border-radius:50%;background:radial-gradient(closest-side,rgb(255 190 90/.75),rgb(242 121 31/.4) 45%,#0000);pointer-events:none}
+.amunt .amunt__fletxa{filter:drop-shadow(0 0 2px #ffc766) drop-shadow(0 0 7px #f2791f);position:absolute;left:50%;bottom:.35rem;width:auto;height:3.05rem;max-width:none;transform:translateX(-50%);transition:transform .2s}
+/* Quieta, la flama puja des de la punta; volant (.amunt-vol), s'allarga cap arrere */
+.amunt .amunt__foc{position:absolute;left:50%;bottom:1.3rem;width:2.3rem;height:auto;transform:translateX(-50%) rotate(180deg) scale(.6);opacity:0;transition:opacity .15s,transform .2s}
+.amunt__foc g{opacity:0}
+.amunt__foc g:first-child{opacity:1}
+.amunt.es-dispara :is(.amunt__fletxa,.amunt__foc),.amunt.es-dispara::before{opacity:0;transition:none;animation:none}
+.amunt-vol{position:fixed;inset:0;z-index:60;overflow:clip;pointer-events:none}
+.amunt-vol>*{position:absolute;left:0;top:0}
+.amunt-vol__cos{width:5.5rem;height:11.7rem;transform-origin:50% 20%}
+.amunt-vol__cos::before{inset:-22% -45% 10%}
+.amunt-vol__cos .amunt__foc{position:absolute;inset:0;width:100%;height:100%;transform-origin:50% 12%}
+.amunt-vol__cos .amunt__fletxa{position:absolute;left:50%;top:.95rem;width:2.7rem;height:auto;margin-left:-1.35rem}
+.amunt-vol i{width:var(--m);height:var(--m);border-radius:50% 50% 50% 0;background:var(--c);opacity:0}
+.amunt-vol svg{overflow:visible}
+@media (prefers-reduced-motion:no-preference){
+	.amunt.es-veu::before{animation:brasa 1.6s ease-in-out 3}
+	:is(.amunt:hover,.amunt:focus-visible,.amunt-vol) .amunt__foc g{animation:foc .36s step-end infinite}
+	:is(.amunt,.amunt-vol) .amunt__foc g:nth-child(2){animation-delay:-.12s}
+	:is(.amunt,.amunt-vol) .amunt__foc g:nth-child(3){animation-delay:-.24s}
+}
+@media (hover:hover){
+	.amunt:hover .amunt__fletxa{transform:translate(-50%,-.2rem)}
+	.amunt:not(.es-dispara):hover .amunt__foc{opacity:1;transform:translateX(-50%) rotate(180deg)}
+}
+@keyframes brasa{50%{opacity:.25;transform:scale(.8)}}
+@keyframes foc{0%{opacity:1}33.4%,100%{opacity:0}}
 /* La línia legal del peu li deixa lloc */
 @media (min-width:48.01rem) and (max-width:88rem){.peu .peu__legal{padding-inline-end:2.25rem}}
+/* La daga: quieta en la pàgina, encesa damunt del que es pot clicar */
 @media (hover:hover) and (pointer:fine) and (prefers-contrast:no-preference){
-	html{cursor:url(../img/cursor-espasa.png) 2 2,auto;cursor:image-set(url(../img/cursor-espasa.png) 1x,url(../img/cursor-espasa-2x.png) 2x) 2 2,auto}
-	a[href],.wp-block-button .wp-block-button__link,.wp-element-button.wp-element-button,button,summary,select,label[for],[type=submit],[type=checkbox],[type=radio],.tractat-mapa__boto{cursor:url(../img/cursor-guant.png) 13 2,pointer;cursor:image-set(url(../img/cursor-guant.png) 1x,url(../img/cursor-guant-2x.png) 2x) 13 2,pointer}
+	html{cursor:url(../img/cursor-daga.png) 3 3,auto;cursor:image-set(url(../img/cursor-daga.png) 1x,url(../img/cursor-daga-2x.png) 2x) 3 3,auto}
+	a[href],.wp-block-button .wp-block-button__link,.wp-element-button.wp-element-button,button,summary,select,label[for],[type=submit],[type=checkbox],[type=radio],.tractat-mapa__boto{cursor:url(../img/cursor-daga-viva.png) 3 3,pointer;cursor:image-set(url(../img/cursor-daga-viva.png) 1x,url(../img/cursor-daga-viva-2x.png) 2x) 3 3,pointer}
+	/* Prop de la vora de la finestra els navegadors només admeten cursors de 32 px */
+	.amunt.amunt{cursor:image-set(url(../img/cursor-daga-viva-2x.png) 2.5x) 2 2,pointer}
 	main :is(p,h1,h2,h3,h4,li,blockquote,cite,figcaption,dt,dd,td,th){cursor:text}
 	:disabled{cursor:not-allowed}
 	#wpadminbar,#wpadminbar *{cursor:revert}
