@@ -18,6 +18,70 @@ require_once __DIR__ . '/pagines.php';
 
 const TRACTAT_TEMA = 'tractat-almisra';
 
+/* ---------- Temps i errors: hi ha allotjaments molt justets ---------- */
+
+/** La faena no s'ha acabat, però convé continuar-la en una altra petició. */
+class Tractat_Pausa extends RuntimeException {}
+
+/** Més temps i memòria, si el servidor ho permet. Hi ha allotjaments que tenen set_time_limit() desactivada. */
+function tractat_mes_marge(): void {
+	if ( function_exists( 'set_time_limit' ) ) {
+		set_time_limit( 300 );
+	}
+	wp_raise_memory_limit( 'image' );
+}
+
+/**
+ * Faena per tandes. Amb segons, comença una tanda; sense, la para si ja s'ha passat de temps.
+ * En cada tanda es crea almenys una cosa: així sempre s'avança.
+ */
+function tractat_tanda( float $segons = 0 ): void {
+	static $fi = 0.0, $fets = 0;
+	if ( $segons ) {
+		$fi   = microtime( true ) + $segons;
+		$fets = 0;
+		return;
+	}
+	if ( $fi && $fets && microtime( true ) > $fi ) {
+		throw new Tractat_Pausa();
+	}
+	++$fets;
+}
+
+/** Un error en una línia: què, on i amb quins límits. Sense camins del servidor. */
+function tractat_descriu_error( string $missatge, string $fitxer = '', int $linia = 0 ): string {
+	$missatge = strtok( $missatge, "\n" );
+	$text     = $missatge . ( $fitxer ? ' (' . $fitxer . ':' . $linia . ')' : '' );
+	$text     = str_replace( array( wp_normalize_path( ABSPATH ), ABSPATH ), '', wp_normalize_path( $text ) );
+	return $text . ' · PHP ' . PHP_VERSION . ', ' . ini_get( 'memory_limit' ) . ', ' . ini_get( 'max_execution_time' ) . ' s · Tractat Core ' . TRACTAT_CORE_VERSIO;
+}
+
+/** Si un pas de l'assistent acaba en «error crític», que diga què ha passat i quede apuntat per a la pantalla. */
+function tractat_explica_errors(): void {
+	add_filter(
+		'wp_php_error_message',
+		static function ( $missatge, $error ) {
+			$detall = tractat_descriu_error( (string) ( $error['message'] ?? '' ), (string) ( $error['file'] ?? '' ), (int) ( $error['line'] ?? 0 ) );
+			set_transient( 'tractat_error', $detall, HOUR_IN_SECONDS );
+			return $missatge . '<p><code>' . esc_html( $detall ) . '</code></p>';
+		},
+		10,
+		2
+	);
+}
+
+/** Si algú activa el tema nou a mà, es recorda quin hi havia: «Torna a la web antiga» l'ha de recuperar. */
+add_action(
+	'switch_theme',
+	static function ( $nom, $nou, $vell ) {
+		if ( TRACTAT_TEMA === $nou->get_stylesheet() && $vell instanceof WP_Theme && TRACTAT_TEMA !== $vell->get_stylesheet() && ! tractat_en_marxa() ) {
+			update_option( 'tractat_tema_previ', $vell->get_stylesheet(), false );
+		}
+	},
+	10,
+	3
+);
+
 /* ---------- Registre: tot el que es toca, per a poder desfer-ho ---------- */
 
 /** Registre de canvis. */
@@ -38,20 +102,27 @@ function tractat_desa_registre( array $r ): void {
 	update_option( 'tractat_registre', $r, false );
 }
 
+/** ID del contingut creat amb una clau, encara que no arribara a quedar apuntat en el registre. */
+function tractat_busca_clau( string $clau ): int {
+	global $wpdb;
+	return (int) $wpdb->get_var( $wpdb->prepare( "SELECT m.post_id FROM $wpdb->postmeta m JOIN $wpdb->posts p ON p.ID = m.post_id WHERE m.meta_key = '_tractat_clau' AND m.meta_value = %s AND p.post_status <> 'trash' LIMIT 1", $clau ) ); // phpcs:ignore WordPress.DB
+}
+
 /** Crea un contingut una sola vegada (clau única). */
 function tractat_crea( string $clau, array $post, array $metes = array() ): int {
 	$r = tractat_registre();
 	if ( isset( $r['creats'][ $clau ] ) && get_post( $r['creats'][ $clau ] ) && 'trash' !== get_post_status( $r['creats'][ $clau ] ) ) {
 		return $r['creats'][ $clau ];
 	}
-	$id = wp_insert_post( wp_slash( $post + array( 'comment_status' => 'closed', 'ping_status' => 'closed' ) ), true );
+	tractat_tanda();
+	// Si una altra vegada es va quedar a mitges entre crear-lo i apuntar-lo, no se'n fa un altre.
+	$id = tractat_busca_clau( $clau );
+	if ( ! $id ) {
+		$metes = array_filter( $metes, static fn( $v ) => '' !== $v && null !== $v ) + array( '_tractat_clau' => $clau );
+		$id    = wp_insert_post( wp_slash( $post + array( 'comment_status' => 'closed', 'ping_status' => 'closed', 'meta_input' => $metes ) ), true );
+	}
 	if ( is_wp_error( $id ) ) {
 		throw new RuntimeException( esc_html( $clau . ': ' . $id->get_error_message() ) );
-	}
-	foreach ( $metes as $k => $v ) {
-		if ( '' !== $v && null !== $v ) {
-			update_post_meta( $id, $k, wp_slash( $v ) );
-		}
 	}
 	$r['creats'][ $clau ] = $id;
 	tractat_desa_registre( $r );
@@ -63,38 +134,56 @@ function tractat_crea( string $clau, array $post, array $metes = array() ): int 
  * l'editor com qualsevol altra imatge.
  */
 function tractat_art( string $nom, string $alt, string $focus = '', string $ext = 'webp' ): int {
-	$r = tractat_registre();
-	$c = 'art:' . $nom;
-	if ( isset( $r['creats'][ $c ] ) && wp_attachment_is_image( $r['creats'][ $c ] ) ) {
-		return $r['creats'][ $c ];
+	$r       = tractat_registre();
+	$c       = 'art:' . $nom;
+	$id      = (int) ( $r['creats'][ $c ] ?? 0 );
+	$id      = $id && wp_attachment_is_image( $id ) ? $id : tractat_busca_clau( $c );
+	$intents = $id ? (int) get_post_meta( $id, '_tractat_intents', true ) : 0;
+	if ( $id && ! $intents && isset( $r['creats'][ $c ] ) ) {
+		return $id;
 	}
-	$origen = __DIR__ . '/art/' . $nom . '.' . $ext;
-	$pujat  = is_readable( $origen ) ? wp_upload_bits( $nom . '.' . $ext, null, file_get_contents( $origen ) ) : array( 'error' => 'no hi és' ); // phpcs:ignore WordPress.WP.AlternativeFunctions
-	if ( ! empty( $pujat['error'] ) ) {
-		throw new RuntimeException( esc_html( $c . ': ' . $pujat['error'] ) );
+	tractat_tanda();
+	if ( ! $id ) {
+		$origen = TRACTAT_CORE_DIR . '/migracio/art/' . $nom . '.' . $ext;
+		$pujat  = is_readable( $origen ) ? wp_upload_bits( $nom . '.' . $ext, null, file_get_contents( $origen ) ) : array( 'error' => 'no hi és' ); // phpcs:ignore WordPress.WP.AlternativeFunctions
+		if ( ! empty( $pujat['error'] ) ) {
+			throw new RuntimeException( esc_html( $c . ': ' . $pujat['error'] ) );
+		}
+		$metes = array(
+			'_tractat_clau'            => $c,
+			'_wp_attachment_image_alt' => $alt,
+			'_tractat_focus'           => $focus, // Quin tros de l'amplària es veu en mòbil i en compartir la pàgina.
+		);
+		$id    = wp_insert_attachment(
+			wp_slash(
+				array(
+					'post_title'     => str_replace( '-', ' ', $nom ),
+					'post_mime_type' => 'jpg' === $ext ? 'image/jpeg' : 'image/' . $ext,
+					'post_status'    => 'inherit',
+					'meta_input'     => array_filter( $metes, 'strlen' ),
+				)
+			),
+			$pujat['file'],
+			0,
+			true
+		);
+		if ( is_wp_error( $id ) ) {
+			throw new RuntimeException( esc_html( $c . ': ' . $id->get_error_message() ) );
+		}
 	}
-	$id = wp_insert_attachment(
-		array(
-			'post_title'     => str_replace( '-', ' ', $nom ),
-			'post_mime_type' => 'jpg' === $ext ? 'image/jpeg' : 'image/' . $ext,
-			'post_status'    => 'inherit',
-		),
-		$pujat['file'],
-		0,
-		true
-	);
-	if ( is_wp_error( $id ) ) {
-		throw new RuntimeException( esc_html( $c . ': ' . $id->get_error_message() ) );
-	}
-	if ( $focus ) {
-		update_post_meta( $id, '_tractat_focus', $focus ); // Quin tros de l'amplària es veu en mòbil i en compartir la pàgina.
-	}
-	require_once ABSPATH . 'wp-admin/includes/image.php';
-	wp_update_attachment_metadata( $id, wp_generate_attachment_metadata( $id, $pujat['file'] ) );
-	update_post_meta( $id, '_wp_attachment_image_alt', wp_slash( $alt ) );
-	$r                 = tractat_registre();
+	// Fer les mides és el que més demana al servidor. Si es talla dos vegades en la mateixa imatge, es deixa amb les que tinga.
+	update_post_meta( $id, '_tractat_intents', $intents + 1 );
 	$r['creats'][ $c ] = $id;
 	tractat_desa_registre( $r );
+	require_once ABSPATH . 'wp-admin/includes/image.php';
+	$fitxer = (string) get_attached_file( $id );
+	if ( $intents < 2 ) {
+		wp_update_attachment_metadata( $id, wp_generate_attachment_metadata( $id, $fitxer ) );
+	} elseif ( ! wp_get_attachment_metadata( $id ) ) {
+		$mida = (array) wp_getimagesize( $fitxer ) + array( 0, 0 );
+		wp_update_attachment_metadata( $id, array( 'width' => $mida[0], 'height' => $mida[1], 'file' => _wp_relative_upload_path( $fitxer ), 'sizes' => array() ) );
+	}
+	delete_post_meta( $id, '_tractat_intents' );
 	return $id;
 }
 
@@ -201,17 +290,25 @@ function tractat_prepara(): array {
 		tractat_desa_registre( $r );
 	}
 
-	tractat_prepara_dades();
-	tractat_prepara_alts();
-	$n = array(
-		'elenc'    => tractat_prepara_elenc(),
-		'cartells' => tractat_prepara_cartells(),
-	);
-	wp_defer_term_counting( false );
-	$n['patrons'] = tractat_prepara_patrons();
-	$n['pagines'] = tractat_prepara_pagines();
-	$n['menus']   = tractat_prepara_menus();
-	kses_init();
+	$n = array();
+	try {
+		tractat_prepara_dades();
+		tractat_prepara_alts();
+		$n['elenc']    = tractat_prepara_elenc();
+		$n['cartells'] = tractat_prepara_cartells();
+		$n['patrons']  = tractat_prepara_patrons();
+		$n['pagines']  = tractat_prepara_pagines();
+		$n['menus']    = tractat_prepara_menus();
+		// Les imatges que farà falta en publicar es deixen fetes ara, perquè el canvi siga cosa d'un moment.
+		tractat_icona();
+		$n['fons'] = count( tractat_fons_inicials() );
+		foreach ( array( 'grup_elenc', 'autor_cartell' ) as $tax ) {
+			wp_update_term_count_now( get_terms( array( 'taxonomy' => $tax, 'hide_empty' => false, 'fields' => 'tt_ids' ) ), $tax );
+		}
+	} finally {
+		wp_defer_term_counting( false );
+		kses_init();
+	}
 	return $n;
 }
 
@@ -219,9 +316,17 @@ function tractat_prepara(): array {
 function tractat_prepara_dades(): void {
 	$p     = tractat_pagina_antiga( 'contacte/collabora' );
 	$desat = (array) get_option( 'tractat_dades', array() );
+	// La versió 1.6.0 podia deixar tots els camps en blanc menys el compte: tornen als valors per defecte.
+	if ( ! array_filter( array_diff_key( $desat, array( 'iban' => '' ) ) ) ) {
+		$desat = array_filter( $desat );
+	}
 	if ( $p && empty( $desat['iban'] ) && preg_match( '/\bES\d{2}(?:\s?\d{4}){5}\b/', $p->post_content, $m ) ) {
 		$desat['iban'] = $m[0];
+	}
+	if ( $desat ) {
 		update_option( 'tractat_dades', $desat );
+	} else {
+		delete_option( 'tractat_dades' );
 	}
 }
 
@@ -462,6 +567,17 @@ function tractat_obstacles(): array {
 	return $o;
 }
 
+/** Capçaleres que no són de cap pàgina: notícies, fitxes, cerca i error. */
+function tractat_fons_inicials(): array {
+	return array(
+		'cartell'  => tractat_art( 'cap-cartelleria', "Jaume I, amb un muntó de cartells enrotllats al muscle, mentre l'infant Alfons, dalt d'una escala, n'apega un a la paret i en porta un altre apegat a l'esquena", '4%' ),
+		'noticies' => tractat_art( 'cap-noticies', 'Un pregoner a cavall llig un pergamí a crits pel carrer; darrere, un genet amb la senyera i un gos que udola', '80%' ),
+		'actor'    => tractat_art( 'cap-elenc', "Abans de la funció: una sastressa ajusta la capa de Jaume I i l'infant Alfons es prova un casc davant de l'espill", '88%' ),
+		'cerca'    => tractat_art( 'cap-almisra', "El castell d'Almisrà quan cau la nit, amb les tendes de la Corona d'Aragó i de Castella al voltant d'una foguera" ),
+		'error'    => tractat_art( 'comic-4-jaume-i', 'Primer pla de Jaume I, amb corona i barba, que parla enfadat' ),
+	);
+}
+
 /** Publica la web nova. */
 function tractat_publica(): void {
 	if ( tractat_en_marxa() ) {
@@ -472,7 +588,11 @@ function tractat_publica(): void {
 		throw new RuntimeException( esc_html( implode( ' ', $o ) ) );
 	}
 	kses_remove_filters();
-	$r = tractat_registre();
+	// Si falta alguna imatge, es fa abans de tocar res de la web pública.
+	$logo  = tractat_logo();
+	$icona = tractat_icona();
+	$fons  = tractat_fons_inicials();
+	$r     = tractat_registre();
 
 	// Les pàgines antigues deixen lliure la seua adreça. Les filles primer.
 	$antigues = $r['antigues'];
@@ -506,20 +626,11 @@ function tractat_publica(): void {
 	// La web no té comentaris: les notícies noves tampoc no els han d'admetre (és per on entra el correu brossa).
 	tractat_opcio( 'default_comment_status', 'closed' );
 	tractat_opcio( 'default_ping_status', 'closed' );
-	tractat_opcio( 'site_logo', tractat_logo() );
-	tractat_opcio( 'site_icon', tractat_icona() );
+	tractat_opcio( 'site_logo', $logo );
+	tractat_opcio( 'site_icon', $icona );
 	// Capçaleres que no són de cap pàgina. Si ja s'havien triat imatges, es respecten.
-	tractat_opcio(
-		'tractat_fons',
-		(array) get_option( 'tractat_fons', array() ) + array(
-			'cartell'  => tractat_art( 'cap-cartelleria', "Jaume I, amb un muntó de cartells enrotllats al muscle, mentre l'infant Alfons, dalt d'una escala, n'apega un a la paret i en porta un altre apegat a l'esquena", '4%' ),
-			'noticies' => tractat_art( 'cap-noticies', 'Un pregoner a cavall llig un pergamí a crits pel carrer; darrere, un genet amb la senyera i un gos que udola', '80%' ),
-			'actor'    => tractat_art( 'cap-elenc', "Abans de la funció: una sastressa ajusta la capa de Jaume I i l'infant Alfons es prova un casc davant de l'espill", '88%' ),
-			'cerca'    => tractat_art( 'cap-almisra', "El castell d'Almisrà quan cau la nit, amb les tendes de la Corona d'Aragó i de Castella al voltant d'una foguera" ),
-			'error'    => tractat_art( 'comic-4-jaume-i', 'Primer pla de Jaume I, amb corona i barba, que parla enfadat' ),
-		)
-	);
-	tractat_opcio( 'tractat_tema_antic', get_stylesheet() );
+	tractat_opcio( 'tractat_fons', (array) get_option( 'tractat_fons', array() ) + $fons );
+	tractat_opcio( 'tractat_tema_antic', TRACTAT_TEMA === get_stylesheet() ? (string) get_option( 'tractat_tema_previ', TRACTAT_TEMA ) : get_stylesheet() );
 	if ( TRACTAT_TEMA !== get_stylesheet() ) {
 		switch_theme( TRACTAT_TEMA );
 	}
@@ -659,7 +770,8 @@ function tractat_motius_plugins(): array {
 		'wp-realtime-sitemap' => 'El mapa web ja el fa el bloc «Mapa web».',
 		'woocommerce'         => 'Restes de la demo: la web no té botiga.',
 		'contact-form-7'      => 'Els formularis nous no el necessiten. El de socis enviava DNI i IBAN per correu.',
-		'wp-smushit'          => 'Les imatges ja es convertixen a WebP des d\'esta pantalla.',
+		'wp-smushit'          => 'Smush: les imatges ja es convertixen a WebP des d\'esta pantalla.',
+		'webp-converter-for-media' => 'Converter for Media: la web nova ja fa les còpies en WebP. Desactiva\'l quan hages acabat el pas 2.',
 	);
 }
 

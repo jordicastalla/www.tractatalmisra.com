@@ -17,7 +17,7 @@ add_action(
 /** Botó d'una acció de l'assistent. */
 function tractat_boto_accio( string $accio, string $text, string $classe = 'button', bool $actiu = true ): void {
 	?>
-	<form method="post" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>" style="display:inline-block;margin-right:.5em">
+	<form method="post" id="tractat-<?php echo esc_attr( $accio ); ?>" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>" style="display:inline-block;margin-right:.5em">
 		<?php wp_nonce_field( 'tractat_' . $accio ); ?>
 		<input type="hidden" name="action" value="tractat_migra">
 		<input type="hidden" name="pas" value="<?php echo esc_attr( $accio ); ?>">
@@ -34,11 +34,13 @@ add_action(
 			wp_die( esc_html__( 'No tens permís per a fer açò.', 'tractat-core' ), '', array( 'response' => 403 ) );
 		}
 		check_admin_referer( 'tractat_' . $pas );
-		set_time_limit( 300 );
+		tractat_mes_marge();
+		tractat_explica_errors();
 		$torna = 'fet';
 		try {
 			switch ( $pas ) {
 				case 'prepara':
+					tractat_tanda( 12 );
 					tractat_prepara();
 					break;
 				case 'publica':
@@ -61,12 +63,41 @@ add_action(
 				default:
 					$torna = 'desconegut';
 			}
+			delete_transient( 'tractat_error' );
+		} catch ( Tractat_Pausa $e ) {
+			$torna = 'falta';
 		} catch ( Throwable $e ) {
-			set_transient( 'tractat_error', $e->getMessage(), 60 );
+			set_transient( 'tractat_error', tractat_descriu_error( $e->getMessage(), $e->getFile(), $e->getLine() ), HOUR_IN_SECONDS );
 			$torna = 'error';
 		}
 		wp_safe_redirect( admin_url( 'tools.php?page=tractat-migracio&resultat=' . $torna . '&pas=' . $pas ) );
 		exit;
+	}
+);
+
+/** La mateixa preparació, per tandes: la pantalla la va demanant fins que està tot. */
+add_action(
+	'wp_ajax_tractat_prepara',
+	static function () {
+		check_ajax_referer( 'tractat_prepara' );
+		if ( ! current_user_can( 'manage_options' ) ) {
+			wp_send_json_error( null, 403 );
+		}
+		tractat_mes_marge();
+		tractat_explica_errors();
+		$acabat = true;
+		try {
+			tractat_tanda( 8 );
+			tractat_prepara();
+			delete_transient( 'tractat_error' );
+		} catch ( Tractat_Pausa $e ) {
+			$acabat = false;
+		} catch ( Throwable $e ) {
+			$detall = tractat_descriu_error( $e->getMessage(), $e->getFile(), $e->getLine() );
+			set_transient( 'tractat_error', $detall, HOUR_IN_SECONDS );
+			wp_send_json_error( array( 'detall' => $detall ) );
+		}
+		wp_send_json_success( array( 'acabat' => $acabat, 'fets' => count( tractat_registre()['creats'] ) ) );
 	}
 );
 
@@ -77,9 +108,18 @@ add_action(
 		if ( ! current_user_can( 'manage_options' ) ) {
 			wp_send_json_error( null, 403 );
 		}
-		set_time_limit( 120 );
+		tractat_mes_marge();
+		tractat_explica_errors();
 		foreach ( tractat_imatges_pendents( 2 ) as $id ) {
-			tractat_convertix_imatge( $id );
+			// Si una imatge ha tallat el servidor dos vegades, es deixa com està i es continua amb la resta.
+			$intents = (int) get_post_meta( $id, '_tractat_intents', true );
+			if ( $intents > 1 ) {
+				update_post_meta( $id, '_tractat_webp', 'error' );
+			} else {
+				update_post_meta( $id, '_tractat_intents', $intents + 1 );
+				tractat_convertix_imatge( $id );
+			}
+			delete_post_meta( $id, '_tractat_intents' );
 		}
 		wp_send_json_success( array( 'pendents' => count( tractat_imatges_pendents() ) ) );
 	}
@@ -98,15 +138,46 @@ function tractat_pantalla_migracio(): void {
 		<h1><?php esc_html_e( 'Migració del Tractat', 'tractat-core' ); ?></h1>
 		<?php if ( 'fet' === $resultat ) : ?>
 			<div class="notice notice-success"><p><?php esc_html_e( 'Fet.', 'tractat-core' ); ?></p></div>
-		<?php elseif ( 'error' === $resultat ) : ?>
-			<div class="notice notice-error"><p><?php echo esc_html( (string) get_transient( 'tractat_error' ) ); ?></p></div>
+		<?php elseif ( 'falta' === $resultat ) : ?>
+			<div class="notice notice-warning"><p><?php esc_html_e( 'Ja n\'hi ha una part feta. Torna a prémer «Prepara el contingut» per a continuar.', 'tractat-core' ); ?></p></div>
 		<?php endif; ?>
-		<p><strong><?php echo esc_html( $marxa ? __( 'La web nova està en marxa.', 'tractat-core' ) : __( 'La web nova encara no és públic. Les visites veuen la web de sempre.', 'tractat-core' ) ); ?></strong></p>
+		<?php $error = (string) get_transient( 'tractat_error' ) ?: ( 'error' === $resultat ? __( 'El servidor ha tallat la petició sense dir per què.', 'tractat-core' ) : '' ); ?>
+		<?php if ( $error ) : ?>
+			<div class="notice notice-error"><p><?php esc_html_e( 'L\'últim pas no s\'ha pogut acabar. No s\'ha perdut res i pots tornar-ho a provar. Si torna a passar, copia esta línia i passa-la a qui t\'ajuda amb la web:', 'tractat-core' ); ?></p><p><code><?php echo esc_html( $error ); ?></code></p></div>
+		<?php endif; ?>
+		<?php if ( ! $marxa && TRACTAT_TEMA === get_stylesheet() ) : ?>
+			<div class="notice notice-warning"><p><?php esc_html_e( 'El tema nou ja està activat, però les pàgines noves encara no estan publicades: les visites veuen les pàgines antigues descol·locades. Torna a activar el tema d\'abans en Aparença → Temes. El nou l\'activa este assistent en el pas 4.', 'tractat-core' ); ?></p></div>
+		<?php endif; ?>
+		<p><strong><?php echo esc_html( $marxa ? __( 'La web nova està en marxa.', 'tractat-core' ) : __( 'La web nova encara no és pública.', 'tractat-core' ) ); ?></strong></p>
 		<p><?php esc_html_e( 'Fes una còpia de seguretat abans de començar. Este assistent no esborra res i tots els passos es poden desfer.', 'tractat-core' ); ?></p>
 
 		<h2><?php esc_html_e( '1. Prepara el contingut', 'tractat-core' ); ?></h2>
 		<p><?php esc_html_e( 'Crea les pàgines noves en esborrany, les fitxes de l\'elenc, els cartells, els menús i els textos compartits. Pots repetir-ho: no fa duplicats ni toca el que hages editat.', 'tractat-core' ); ?></p>
-		<p><?php tractat_boto_accio( 'prepara', $preparat ? __( 'Torna a comprovar la preparació', 'tractat-core' ) : __( 'Prepara el contingut', 'tractat-core' ), $preparat ? 'button' : 'button button-primary' ); ?></p>
+		<p><?php tractat_boto_accio( 'prepara', $preparat ? __( 'Torna a comprovar la preparació', 'tractat-core' ) : __( 'Prepara el contingut', 'tractat-core' ), $preparat ? 'button' : 'button button-primary' ); ?>
+			<span id="tractat-prepara-estat" role="status"></span></p>
+		<script>
+		document.getElementById( 'tractat-prepara' )?.addEventListener( 'submit', async ( e ) => {
+			e.preventDefault();
+			const f = e.currentTarget, b = f.querySelector( 'button' ), estat = document.getElementById( 'tractat-prepara-estat' );
+			b.disabled = true;
+			estat.textContent = <?php echo wp_json_encode( __( 'Preparant… Pot tardar uns minuts. No tanques esta pestanya.', 'tractat-core' ) ); ?>;
+			let fallades = 0;
+			for ( ;; ) {
+				const r = await fetch( ajaxurl, { method: 'POST', body: new URLSearchParams( { action: 'tractat_prepara', _ajax_nonce: f.elements._wpnonce.value } ) } ).then( ( x ) => x.json() ).catch( () => null );
+				if ( r?.success ) {
+					fallades = 0;
+					if ( r.data.acabat ) { location.href = <?php echo wp_json_encode( admin_url( 'tools.php?page=tractat-migracio&resultat=fet' ) ); ?>; return; }
+					estat.textContent = <?php echo wp_json_encode( __( 'Preparant… No tanques esta pestanya. Peces fetes: ', 'tractat-core' ) ); ?> + r.data.fets;
+				} else if ( r || ++fallades > 3 ) {
+					// Un error explicat, o quatre talls seguits: la pantalla ensenya què ha passat.
+					location.href = <?php echo wp_json_encode( admin_url( 'tools.php?page=tractat-migracio&resultat=error' ) ); ?>;
+					return;
+				} else {
+					await new Promise( ( fet ) => setTimeout( fet, 2000 ) );
+				}
+			}
+		} );
+		</script>
 		<?php if ( $preparat ) : ?>
 			<table class="widefat striped" style="max-width:60rem">
 				<thead><tr><th><?php esc_html_e( 'Pàgina nova', 'tractat-core' ); ?></th><th><?php esc_html_e( 'Adreça final', 'tractat-core' ); ?></th><th></th></tr></thead>
@@ -151,10 +222,12 @@ function tractat_pantalla_migracio(): void {
 			document.getElementById( 'tractat-imatges' )?.addEventListener( 'click', async ( e ) => {
 				const b = e.currentTarget, estat = document.getElementById( 'tractat-imatges-estat' );
 				b.disabled = true;
-				let abans = Infinity;
+				let abans = Infinity, fallades = 0;
 				for ( ;; ) {
 					const r = await fetch( ajaxurl, { method: 'POST', body: new URLSearchParams( { action: 'tractat_imatges', _ajax_nonce: b.dataset.nonce } ) } ).then( ( x ) => x.json() ).catch( () => null );
+					if ( ! r?.success && ++fallades < 4 ) { await new Promise( ( fet ) => setTimeout( fet, 2000 ) ); continue; }
 					if ( ! r?.success ) { estat.textContent = <?php echo wp_json_encode( __( 'S\'ha interromput. Torna a prémer el botó per a continuar.', 'tractat-core' ) ); ?>; b.disabled = false; return; }
+					fallades = 0;
 					const n = r.data.pendents;
 					estat.textContent = n ? <?php echo wp_json_encode( __( 'Pendents: ', 'tractat-core' ) ); ?> + n : <?php echo wp_json_encode( __( 'Totes les imatges estan convertides.', 'tractat-core' ) ); ?>;
 					if ( ! n || n >= abans ) return;
@@ -262,7 +335,7 @@ if ( defined( 'WP_CLI' ) && WP_CLI ) {
 
 			/** Mostra els pendents i què es pot esborrar. */
 			public function estat(): void {
-				WP_CLI::log( tractat_en_marxa() ? 'Web nou en marxa.' : 'En preparació.' );
+				WP_CLI::log( tractat_en_marxa() ? 'Web nova en marxa.' : 'En preparació.' );
 				foreach ( tractat_per_confirmar() as $t ) {
 					WP_CLI::log( '- ' . $t );
 				}

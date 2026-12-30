@@ -15,13 +15,19 @@ Cal WordPress 6.7 o posterior i PHP 8.2 o posterior.
 
 1. **Plugin.** Pugeu el zip `tractat-core.zip` en Plugins → Afig → Puja un plugin, i activeu-lo. (Si teniu FTP, també podeu copiar el contingut de `wp-content/mu-plugins/`. No feu les dos coses.)
 2. **Tema.** Pugeu `tractat-almisra.zip` en Aparença → Temes → Afig → Puja un tema. **No l'activeu encara.**
-3. **Prepareu el contingut.** En Eines → Migració del Tractat, premeu «Prepara el contingut». Crea les pàgines noves en esborrany, i la web pública no canvia.
+3. **Prepareu el contingut.** En Eines → Migració del Tractat, premeu «Prepara el contingut». Crea les pàgines noves en esborrany, i la web pública no canvia. Va per tandes: no tanqueu la pestanya fins que diga «Fet».
 4. **Convertiu les imatges** a WebP des de la mateixa pantalla. Els originals es conserven.
 5. **Ompliu** El Tractat → Dades i quotes: NIF, domicili, compte bancari, horari i pròxima representació.
 6. **Reviseu** les pàgines noves i la llista de pendents.
 7. **Poseu en marxa la web nova.** Canvia el tema, publica les pàgines i activa les redireccions. Si alguna cosa no va bé, el botó «Torna a la web antiga» ho deixa tot com estava.
 8. Envieu un missatge de prova des de `/contacte` i comproveu que arriba.
 9. Buideu la memòria cau del servidor o del plugin de cau, si n'hi ha.
+
+**Si un pas dona error**, la mateixa pantalla diu quin ha sigut. Es pot tornar a prémer el botó: continua per on anava i no repetix res.
+
+**Si s'ha activat el tema nou abans d'hora**, torneu a activar el d'abans en Aparença → Temes. El nou l'activa l'assistent en el pas 7.
+
+**Per a actualitzar** el plugin o el tema, pugeu el zip nou igual que la primera vegada i trieu «Reemplaça l'actual amb el/la que heu pujat». Els textos, les dades i la faena feta es conserven.
 
 El pas 7 no esborra res. La mateixa pantalla llista els plugins i continguts antics que ja no fan falta, i els podeu esborrar a mà quan esteu segurs.
 

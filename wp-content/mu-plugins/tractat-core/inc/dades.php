@@ -81,7 +81,10 @@ add_action(
 function tractat_neteja_dades( $entrada ): array {
 	$net = array();
 	foreach ( tractat_camps_dades() as $clau => $camp ) {
-		$valor        = is_array( $entrada ) && isset( $entrada[ $clau ] ) ? trim( (string) $entrada[ $clau ] ) : '';
+		if ( ! is_array( $entrada ) || ! isset( $entrada[ $clau ] ) ) {
+			continue; // Un camp que no ve no és un camp buit: conserva el valor per defecte.
+		}
+		$valor        = trim( (string) $entrada[ $clau ] );
 		$net[ $clau ] = match ( true ) {
 			'url' === $camp[2]             => esc_url_raw( $valor ),
 			'email' === $camp[2]           => sanitize_email( $valor ),
