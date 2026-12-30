@@ -238,7 +238,7 @@
 @keyframes saluda{from{transform:none}to{transform:translateY(-2.5%) rotate(-2.5deg)}}
 @keyframes puja{from{opacity:0;transform:translateY(1.75rem)}to{opacity:1;transform:none}}
 /* Sense transparència: en una captura de la pàgina sencera, el que encara no s'ha mirat també ix. */
-@keyframes munta{from{transform:translateY(3.5rem)}to{transform:none}}
+@keyframes munta{from{transform:translateY(1.4rem)}to{transform:none}}
 @keyframes torxa{0%,100%{opacity:.75}18%{opacity:1}34%{opacity:.68}52%{opacity:.95}71%{opacity:.8}86%{opacity:1}}
 @keyframes purnes{to{transform:translateY(-50%)}}
 @keyframes pendo{from{transform:scaleY(.12)}to{transform:none}}
