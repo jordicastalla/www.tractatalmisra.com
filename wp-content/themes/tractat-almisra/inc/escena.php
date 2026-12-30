@@ -80,3 +80,23 @@ add_filter(
 	15,
 	2
 );
+
+/** Botó per a tornar dalt: una fletxa d'arquer. Va dins del peu; el CSS el deixa fix en el cantó i el JavaScript el trau quan ja s'ha baixat. */
+function tractat_amunt(): string {
+	return '<a class="amunt" href="#top" aria-label="' . esc_attr__( 'Torna al principi de la pàgina', 'tractat-almisra' ) . '">'
+		. '<svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M12 1.5 17 9.2l-3.9-1.4V16l2.9 2.2v4.3L12 19.6l-4 2.9v-4.3l2.9-2.2V7.8L7 9.2Z"/></svg></a>';
+}
+
+add_filter(
+	'render_block_core/template-part',
+	static function ( string $html, array $bloc ): string {
+		if ( 'footer' !== ( $bloc['attrs']['slug'] ?? '' ) || is_admin() ) {
+			return $html;
+		}
+		wp_enqueue_style( 'tractat-amunt' );
+		wp_enqueue_script( 'tractat-amunt' );
+		return (string) preg_replace_callback( '#</footer>\s*$#', static fn() => tractat_amunt() . '</footer>', $html, 1 );
+	},
+	10,
+	2
+);

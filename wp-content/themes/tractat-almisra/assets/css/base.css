@@ -138,7 +138,8 @@ a:hover{text-decoration-thickness:2px}
 .cap .molles ol{justify-content:center}
 .cap .molles li+li::before{color:var(--wp--preset--color--or-clar)}
 .fulla:is(.fulla--ampla,.fulla--elenc)>.tractat-sincronitzat,.fulla--ampla .wp-block-post-content>:not(.alignwide,.alignfull){max-width:var(--wp--style--global--wide-size)!important}
-.fulla:is(.fulla--ampla,.fulla--elenc)>.tractat-sincronitzat>:is(p,h2,h3,ul,details),.fulla--ampla .wp-block-post-content>:is(p,h2,h3,ul,blockquote){box-sizing:border-box;padding-inline-end:max(0px,100% - 44rem)}
+.fulla:is(.fulla--ampla,.fulla--elenc)>.tractat-sincronitzat>:is(p,h2,h3,ul,details),.fulla--ampla .wp-block-post-content>:is(p,h2,h3,ul,blockquote){box-sizing:border-box;padding-inline-end:max(0px,min(100%,var(--wp--style--global--wide-size)) - 44rem)}
+/* (El percentatge és de l'amplària de la finestra, no del bloc: per això el min().) */
 .cap h1{margin-block:.32em 0}
 /* Capçalera amb il·lustració pròpia: el títol baix, amb contorn de tinta, com en la coberta */
 .cap--imatge{position:relative;isolation:isolate;justify-content:flex-end;min-height:clamp(27rem,44vw,40rem);background:var(--wp--preset--color--nit)}
@@ -196,7 +197,7 @@ a:hover{text-decoration-thickness:2px}
 
 /* Peu: el campament al capvespre, al peu del Puig */
 .peu{--peu-alt:max(18rem,33vw);padding-block:calc(var(--peu-alt) + 1rem) 2rem;margin-top:0;background:var(--wp--preset--color--nit)}
-.peu__imatge{position:absolute;inset:-1px 0 auto;width:100%;height:var(--peu-alt);object-fit:cover;object-position:76% 100%;-webkit-mask:linear-gradient(#000 88%,#0000);mask:linear-gradient(#000 88%,#0000)}
+.peu__imatge{position:absolute;inset:-1px 0 auto;width:100%;height:var(--peu-alt);object-fit:cover;object-position:76% 100%;--fosa:linear-gradient(#0000,rgb(0 0 0/.07) 3%,rgb(0 0 0/.28) 8%,rgb(0 0 0/.6) 14%,rgb(0 0 0/.87) 20%,#000 27%,#000 84%,rgb(0 0 0/.75) 90%,rgb(0 0 0/.25) 96%,#0000);-webkit-mask:var(--fosa);mask:var(--fosa)}
 /* En pantalles estretes, el campament passa de punta a punta mentres es baixa */
 @media (max-width:48rem) and (prefers-reduced-motion:no-preference){
 	@supports (animation-timeline:view()){
@@ -227,4 +228,4 @@ a:hover{text-decoration-thickness:2px}
 
 @media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
 @media (prefers-reduced-motion:reduce){*,::before,::after{transition-duration:.01ms!important;animation-duration:.01ms!important}}
-@media print{.lloc-capcalera,.lloc-peu,.filtres,.veines{display:none}body{background:#fff}}
+@media print{.lloc-capcalera,.lloc-peu,.filtres,.veines{display:none}body{background:#fff}*,::before,::after{animation:none!important}}

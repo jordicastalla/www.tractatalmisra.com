@@ -1,16 +1,25 @@
 /* Galeries sense retallar: cada fila s'ajusta amb la proporció real de les fotos. I el visor. */
 .wp-block-gallery.has-nested-images{display:flex;flex-wrap:wrap;gap:clamp(.5rem,1vw,.9rem);align-items:flex-start;--alt:17rem}
-.wp-block-gallery.has-nested-images figure.wp-block-image:not(#individual-image){width:auto!important;flex:var(--ar,1.4) 1 calc(var(--ar,1.4)*var(--alt));margin:0;display:block;max-width:calc(var(--ar,1.4)*var(--alt)*1.75)}
+.wp-block-gallery.has-nested-images figure.wp-block-image:not(#individual-image){width:auto!important;flex:var(--ar,1.4) 1 calc(var(--ar,1.4)*var(--alt) + 2*var(--marc,0px));margin:0;display:block;max-width:calc(var(--ar,1.4)*var(--alt)*1.75 + 2*var(--marc,0px))}
 .wp-block-gallery.has-nested-images figure.wp-block-image:not(#individual-image) img{width:100%;height:auto;aspect-ratio:var(--ar);display:block;object-fit:contain}
 .wp-block-gallery.has-nested-images figure.wp-block-image:has(figcaption) figcaption{position:static;background:none;color:inherit;padding:0;text-shadow:none;text-align:start;max-height:none;overflow:visible;-webkit-mask:none;mask:none;margin-top:.6rem;font-size:var(--wp--preset--font-size--petita)}
 .wp-block-gallery.has-nested-images figure.wp-block-image:has(figcaption)::before{content:none}
 .galeria-arxiu a,.ampliable a,[data-gran]{cursor:zoom-in}
 .wp-block-gallery.galeria-gran{gap:clamp(1.25rem,3vw,2.5rem);--alt:22rem}
-.wp-block-gallery.galeria-gran img{box-shadow:0 0 0 1px var(--filet)}
-@media (min-width:48rem){.wp-block-gallery.galeria-parella{flex-wrap:nowrap}.wp-block-gallery.has-nested-images.galeria-parella figure.wp-block-image:not(#individual-image){flex:var(--ar,1) 1 0;max-width:none}}
+@media (min-width:48rem){.wp-block-gallery.galeria-parella{flex-wrap:nowrap}.wp-block-gallery.has-nested-images.galeria-parella figure.wp-block-image:not(#individual-image){flex:var(--ar,1) 1 calc(2*var(--marc,0px));max-width:none}}
 .wp-block-gallery.galeria-portada{--alt:15rem}
 @media (min-width:60rem){.wp-block-gallery.galeria-portada{flex-wrap:nowrap}.wp-block-gallery.has-nested-images.galeria-portada figure.wp-block-image:not(#individual-image){flex:var(--ar,1.4) 1 0;max-width:none}}
 @media (max-width:40rem){.wp-block-gallery.has-nested-images{--alt:9.5rem}.wp-block-gallery.galeria-gran{--alt:16rem}}
+
+/* La lletra capital no toca la galeria encara que el text siga curt */
+p:has(+.wp-block-gallery){display:flow-root}
+p+.wp-block-gallery.galeria-arxiu{margin-top:1.75rem!important}
+/* Marc d'arxiu: roig i daurat, amb una flor en cada cantó. Va per fora de la imatge: no en tapa res. */
+.galeria-arxiu.galeria-arxiu{--marc:.7rem}
+.galeria-arxiu.galeria-gran{--marc:1.05rem}
+.wp-block-gallery.has-nested-images.galeria-arxiu figure.wp-block-image:not(#individual-image) img{box-sizing:border-box;aspect-ratio:auto var(--ar);border:var(--marc) solid var(--wp--preset--color--sang);border-image:url(../img/marc.svg) 24/var(--marc) round;box-shadow:0 .5rem 1.1rem -.35rem rgb(30 25 21/.5);transition:transform .25s,box-shadow .25s}
+@media (hover:hover) and (prefers-reduced-motion:no-preference){.wp-block-gallery.has-nested-images.galeria-arxiu figure.wp-block-image:not(#individual-image) a:hover img{transform:translateY(-.3rem);box-shadow:0 1.1rem 1.6rem -.5rem rgb(30 25 21/.55)}}
+@media (max-width:40rem){.galeria-arxiu.galeria-arxiu{--marc:.55rem}.galeria-arxiu.galeria-gran{--marc:.8rem}}
 
 /* Portada de l'arxiu */
 .graella-arxiu{display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(2rem,4vw,3.5rem) clamp(1.25rem,3vw,2.5rem);margin-top:clamp(2rem,4vw,3rem)!important}

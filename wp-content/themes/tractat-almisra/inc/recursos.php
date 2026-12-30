@@ -34,13 +34,13 @@ function tractat_components(): array {
 add_action(
 	'init',
 	static function () {
-		foreach ( array_merge( array( 'base' ), array_keys( tractat_components() ) ) as $c ) {
+		foreach ( array_merge( array( 'base', 'amunt' ), array_keys( tractat_components() ) ) as $c ) {
 			$cami = "assets/css/$c.css";
 			wp_register_style( "tractat-$c", get_theme_file_uri( $cami ), 'base' === $c ? array() : array( 'tractat-base' ), TRACTAT_TEMA_VERSIO );
 			// Amb «path», WordPress inclou els fitxers menuts dins de la pàgina i s'estalvia la petició.
 			wp_style_add_data( "tractat-$c", 'path', get_theme_file_path( $cami ) );
 		}
-		foreach ( array( 'menu', 'lightbox', 'filtres' ) as $s ) {
+		foreach ( array( 'menu', 'lightbox', 'filtres', 'amunt' ) as $s ) {
 			wp_register_script(
 				"tractat-$s",
 				get_theme_file_uri( "assets/js/$s.js" ),

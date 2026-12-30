@@ -103,13 +103,16 @@
 .corona__nom{margin:0;font-family:var(--wp--preset--font-family--titulars);font-size:clamp(1.5rem,1.05rem + 1.7vw,2.5rem);line-height:1.08;color:var(--wp--preset--color--or-clar)}
 .corona>.wp-block-post-template{margin-top:1.75rem!important}
 
-/* El segell de 1976 i el vers */
-.franja--segell{overflow-x:clip;display:grid;align-items:center;min-height:clamp(30rem,50vw,44rem)}
-.franja--segell .segell__text{width:100%;box-sizing:border-box;padding-inline-end:46%;position:relative;z-index:1}
+/* El segell de 1976 i el vers. En la imatge original (1871 × 1368) el segell és baix a la dreta: centre (1619, 1114) i radi 210.
+   Només se'n mostra eixe tros, amb la vora esvaïda i un poc de marge. */
+.franja--segell{--d:clamp(19rem,38vw,38rem);--r:max(1rem,50vw - 46rem);overflow-x:clip;display:grid;align-items:center;min-height:calc(var(--d) + 9rem)}
+.franja--segell .segell__text{width:100%;box-sizing:border-box;padding-inline-end:calc(var(--d) + var(--r) + 1.5rem - max(var(--marge),50vw - 38rem));position:relative;z-index:1}
 .franja--segell .is-style-llibret p{font-size:clamp(2.6rem,1.6rem + 3.1vw,4.6rem);line-height:.98;color:var(--wp--preset--color--sang)}
 .franja--segell .is-style-llibret cite{max-width:34ch}
-.gravat{position:absolute;inset:0;margin:0!important;max-width:none!important;overflow:clip;mix-blend-mode:darken;pointer-events:none}
-.gravat.gravat img{position:absolute;right:max(0px,50vw - 46rem);top:50%;height:218%;width:auto;max-width:none;transform:translateY(-50%);transform-origin:87% 50%;-webkit-mask:linear-gradient(90deg,#0000 30%,#000 55%);mask:linear-gradient(90deg,#0000 30%,#000 55%)}
+.gravat.gravat{position:absolute;top:50%;right:var(--r);width:var(--d);aspect-ratio:1;margin:0!important;max-width:none!important;transform:translateY(var(--ty,-50%));mix-blend-mode:darken;pointer-events:none}
+.gravat.gravat img{width:100%;height:100%;object-fit:cover;border-radius:50%}
+.gravat.gravat:has(img[src*=Fons-Tractat-Galeria]){clip-path:inset(-10.5%)}
+.gravat.gravat img[src*=Fons-Tractat-Galeria]{position:absolute;right:-10%;bottom:-10.48%;width:auto;height:325.7%;max-width:none;border-radius:0;-webkit-mask:radial-gradient(circle calc(var(--d)*.6) at 86.53% 81.43%,#000 92%,#0000);mask:radial-gradient(circle calc(var(--d)*.6) at 86.53% 81.43%,#000 92%,#0000)}
 
 /* Dos cartells en gran, partits en diagonal com les vinyetes */
 .diptic{--s:3.4rem;--b:5px;--c:.7rem;display:grid;grid-template-columns:1fr 1fr;grid-auto-rows:clamp(17rem,33vw,31rem);margin-bottom:clamp(3rem,6vw,5rem)!important}
@@ -167,7 +170,7 @@
 .franja--butlleti{overflow-x:clip}
 .butlleti__pergami{position:absolute;inset:0;margin:0!important;max-width:none!important;pointer-events:none}
 .butlleti__pergami.butlleti__pergami img{position:absolute;left:max(-3rem,50vw - 44rem);top:50%;height:min(118%,30rem);width:auto;max-width:none;transform:translateY(-54%)}
-@media (min-width:64rem){.franja--butlleti .butlleti{box-sizing:border-box;padding-inline-start:34%}}
+@media (min-width:64rem){.franja--butlleti .butlleti{box-sizing:border-box;padding-inline-start:min(34%,28rem)}}
 @media (max-width:63.99rem){.butlleti__pergami{display:none}}
 
 @media (max-width:64rem){
@@ -195,10 +198,9 @@
 	.vinyeta.vinyeta--globus figcaption{inset:auto 3% 2.5% auto;padding:1.2em 1.6em 1.35em;font-size:min(2.1rem,5.1vw)}
 	.vinyeta--globus figcaption::before,.vinyeta--globus figcaption::after{left:calc(40% - 1em);top:-1.9em;width:2em;height:2.55em;clip-path:polygon(40% 0,100% 76%,0 76%)}
 	.vinyeta--globus figcaption::after{clip-path:polygon(40% 17%,88% 78%,88% 100%,11% 100%,11% 78%)}
-	.franja--segell{padding-bottom:calc(92vw + var(--estrip));min-height:0}
+	.franja--segell{--d:min(84vw,27rem);--ty:0%;padding-bottom:calc(var(--d) + var(--estrip) + 2.5rem);min-height:0}
 	.franja--segell .segell__text{padding-inline-end:0}
-	.gravat{inset:auto 0 0;height:calc(96vw + var(--estrip))}
-	.gravat.gravat img{right:4vw;top:50%;height:255vw}
+	.gravat.gravat{inset:auto auto calc(var(--estrip) + .5rem) calc(50% - var(--d)/2)}
 }
 /* En vertical, la foto ocupa la part de dalt perquè es vegen els dos reis i l'encaixada sencers */
 @media (max-width:781px) and (orientation:portrait){
@@ -222,11 +224,11 @@
 	.portada::before{animation:torxa 3.4s ease-in-out infinite}
 	.portada::after{animation:purnes 22s linear infinite}
 	@supports (animation-timeline:view()){
-		.vinyeta,.franja__cap>*,.corona .wp-block-post,.franja--tractat .wp-block-column,.franja--museu .wp-block-column,.noticies-portada .wp-block-post{animation:puja linear both;animation-timeline:view();animation-range:entry 0% entry 55%}
+		.vinyeta,.franja__cap>*,.corona .wp-block-post,.franja--tractat .wp-block-column,.franja--museu .wp-block-column,.noticies-portada .wp-block-post{animation:munta linear both;animation-timeline:view();animation-range:entry 0% entry 55%}
 		.corona::before{animation:pendo linear both;animation-timeline:view();animation-range:entry 10% cover 34%}
 		.corones::before{animation:espasa linear both;animation-timeline:view();animation-range:entry 0% cover 26%}
 		.banda--senyera img{animation:escena linear both;animation-timeline:view();animation-range:entry 0% cover 55%}
-		.gravat.gravat img{animation:segell linear both;animation-timeline:view();animation-range:cover 12% cover 38%}
+		.gravat.gravat{animation:segell linear both;animation-timeline:view();animation-range:cover 12% cover 38%}
 	}
 }
 @keyframes escena{from{transform:scale(1.09)}to{transform:none}}
@@ -235,8 +237,10 @@
 @keyframes ma-dreta{from{opacity:0;transform:translate(70%,-10%) rotate(24deg)}40%{opacity:1}to{opacity:1;transform:none}}
 @keyframes saluda{from{transform:none}to{transform:translateY(-2.5%) rotate(-2.5deg)}}
 @keyframes puja{from{opacity:0;transform:translateY(1.75rem)}to{opacity:1;transform:none}}
+/* Sense transparència: en una captura de la pàgina sencera, el que encara no s'ha mirat també ix. */
+@keyframes munta{from{transform:translateY(3.5rem)}to{transform:none}}
 @keyframes torxa{0%,100%{opacity:.75}18%{opacity:1}34%{opacity:.68}52%{opacity:.95}71%{opacity:.8}86%{opacity:1}}
 @keyframes purnes{to{transform:translateY(-50%)}}
 @keyframes pendo{from{transform:scaleY(.12)}to{transform:none}}
 @keyframes espasa{from{opacity:0;transform:translate(-50%,-7%)}to{opacity:1;transform:translate(-50%,0)}}
-@keyframes segell{from{transform:translateY(-50%) scale(1.12) rotate(-7deg)}to{transform:translateY(-50%)}}
+@keyframes segell{from{transform:translateY(var(--ty,-50%)) scale(1.1) rotate(-14deg)}to{transform:translateY(var(--ty,-50%))}}
